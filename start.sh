@@ -1,52 +1,46 @@
 #!/bin/bash
-# AUBIEETERNAL v11 — Self-contained: Swarm + Streamlit + GitHub push
-# Everything runs inside the Docker container. No SSH needed ever.
-
-# ── Load API keys from StartOS persistent volume ──────────────────────────────
 [ -f /mnt/data/api_keys.env ] && source /mnt/data/api_keys.env
-export XAI_API_KEY OPENAI_API_KEY ANTHROPIC_API_KEY GITHUB_TOKEN
+echo "🔄 Pulling latest code..."
 
-# ── Clone or pull latest code from GitHub ─────────────────────────────────────
-if [ ! -d /mnt/data/repo ]; then
-    echo "📦 First run — cloning repo..."
-    git clone https://github.com/hodlmateo/AUBIEETERNAL /mnt/data/repo 2>&1
-else
-    echo "🔄 Pulling latest code..."
-    cd /mnt/data/repo && git pull --rebase --autostash 2>&1
-fi
-
-# ── Configure git for pushing swarm outputs back to GitHub ────────────────────
-if [ -n "$GITHUB_TOKEN" ]; then
+# ── Self-healing git clone ──────────────────────────────────────────────────
+if [ -d /mnt/data/repo/.git ]; then
     cd /mnt/data/repo
-    git config user.email "swarm@aubie-host"
-    git config user.name "AUBIEETERNAL Swarm v4.1"
-    # Embed token in remote URL so push works without interactive auth
-    git remote set-url origin \
-        https://${GITHUB_TOKEN}@github.com/hodlmateo/AUBIEETERNAL.git
-    echo "✅ Git push configured with GitHub token"
+    git config --global user.email "aubie@eternal.ai"
+    git config --global user.name "AUBIEETERNAL"
+    git remote set-url origin https://${GITHUB_TOKEN}@github.com/hodlmateo/AUBIEETERNAL.git
+    git config --global --add safe.directory /mnt/data/repo
+    if ! git fetch origin 2>/dev/null || ! git reset --hard origin/main 2>/dev/null; then
+        echo "⚠️  Git repo corrupt — nuking and re-cloning..."
+        cd /mnt/data
+        rm -rf repo
+        git clone https://${GITHUB_TOKEN}@github.com/hodlmateo/AUBIEETERNAL.git repo
+        cd repo
+    fi
 else
-    echo "⚠️  No GITHUB_TOKEN — swarm will run but not push to GitHub"
+    echo "📦 First run — cloning repo..."
+    mkdir -p /mnt/data
+    git clone https://${GITHUB_TOKEN}@github.com/hodlmateo/AUBIEETERNAL.git /mnt/data/repo
+    cd /mnt/data/repo
+    git config --global user.email "aubie@eternal.ai"
+    git config --global user.name "AUBIEETERNAL"
+    git remote set-url origin https://${GITHUB_TOKEN}@github.com/hodlmateo/AUBIEETERNAL.git
 fi
 
-# ── Launch swarm in background ─────────────────────────────────────────────────
+# ── Clear Python bytecode cache ─────────────────────────────────────────────
+# Without this, Python runs stale .pyc files and ignores updated source code
+echo "🧹 Clearing Python cache..."
+find /mnt/data/repo -name "*.pyc" -delete 2>/dev/null
+find /mnt/data/repo -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null
+echo "✅ Cache cleared — swarm will run fresh source"
+
+echo "✅ Git push configured with GitHub token"
 SWARM_PATH="/mnt/data/repo/swarm/swarm_v4_1.py"
-if [ -f "$SWARM_PATH" ]; then
-    echo "🦅 Launching swarm from $SWARM_PATH..."
-    nohup python3 "$SWARM_PATH" > /tmp/swarm.log 2>&1 &
-    echo "✅ Swarm PID: $!"
-else
-    echo "⚠️  Swarm file not found at $SWARM_PATH — skipping swarm launch"
-fi
-
-# ── Launch Streamlit (foreground — keeps container alive) ─────────────────────
-APP_PATH="/mnt/data/repo/app.py"
-if [ ! -f "$APP_PATH" ]; then
-    APP_PATH="/work/app.py"
-    echo "⚠️  Using baked-in app.py (repo app.py not found)"
-fi
-
-echo "🚀 Launching Streamlit on port 80 from $APP_PATH..."
-exec streamlit run "$APP_PATH" \
+echo "🦅 Launching swarm from $SWARM_PATH..."
+nohup python3 -B "$SWARM_PATH" > /mnt/data/swarm.log 2>&1 &
+echo "✅ Swarm PID: $!"
+tail -f /mnt/data/swarm.log &
+echo "🚀 Launching Streamlit on port 80..."
+exec python3 -B -m streamlit run /mnt/data/repo/app.py \
     --server.port=80 \
     --server.address=0.0.0.0 \
     --server.headless=true
