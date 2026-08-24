@@ -1,4 +1,12 @@
 // -----------------------------------------------------------------------
+// >>> LIVE, DEPLOYED COPY <<< On the robot this is ~/spotmicro_dog/sketch/ -
+// edited there directly (or synced from this repo checkout) and flashed via
+// `arduino-app-cli app restart spotmicro_dog`. Do NOT confuse with
+// ~/ArduinoApps/spotmicro_dog/sketch/ on the robot - that's a stale,
+// unregistered leftover from initial app setup, NOT what actually runs
+// (confirmed 2026-08-17: it was missing rest()/lean()/the IWDG watchdog/
+// current servo calibration - i.e. genuinely old, not a mirror).
+// -----------------------------------------------------------------------
 // SpotMicro dog - MCU sketch (STM32U585 / Zephyr side of the UNO Q)
 //
 // Hardware:
@@ -11,8 +19,23 @@
 //       channels 6-8  = RL
 //       channels 9-11 = RR
 //   - Modulino Movement (LSM6DSOX IMU) on Wire1 (Qwiic connector)
-//   - 3x HC-SR04 ultrasonic on digital GPIO (2 front, 1 back)
+//   - 2x Modulino Distance (ToF) on Wire1/hub ports 4-5 (distRightEar,
+//     distLeftEar) - the SONAR_COUNT/sonarTrigPins/sonarEchoPins array
+//     further down is DEAD CODE: HC-SR04-style GPIO trig/echo pins that
+//     were only ever placeholders, never actually wired to real hardware
+//     (confirmed 2026-08-18) - a 360 LiDAR is expected 2026-08-19 for a
+//     planned 3D-mapping feature, which may replace this array entirely
+//     rather than it ever getting real HC-SR04s.
 //   - ILI9341 TFT (face) + XPT2046 resistive touch (CS=D4, IRQ=D3)
+//   - 2x PAM8302A-class mono Class D amp + speaker boards (5V/GND power),
+//     signal on pins 5 (left) / 6 (right) - reuses the otherwise-unwired
+//     sonarEchoPins slots above, see test_speakers() for the diagnostic
+//   - MAX9814 electret mic module (onboard AGC, low THD), 5V/GND power,
+//     OUT -> A0, GAIN pin left floating (module default = 60dB) - analog-pin
+//     replacement for the old USB EMEET mic, see test_mic() for the diagnostic
+//   - FHL-LD19 360deg LiDAR (12m range, UART), 5V/GND power, TX -> D0
+//     (Serial1 RX - see LD19 section for why D0 has real UART despite the
+//     digital-pin-gpios table), PWM -> D3 (held LOW, internal speed control)
 //
 // Bridge RPCs exposed to the Linux/Python side:
 //   set_servo(channel, angle), read_imu(), read_sonar(sensor_id),
@@ -20,7 +43,15 @@
 //   stand(), sit(), rest(), lean(x, y), walk_forward(), turn_left(), turn_right(),
 //   face_talk(), face_idle(), face-text(text), touch_check(),
 //   face_config(eyeShape, mouthShape, eyeColor565, mouthColor565), flashlight(on),
-//   sonar_front_left(), sonar_front_right(), sonar_right_ear(), sonar_left_ear()
+//   sonar_front_left(), sonar_front_right(), sonar_right_ear(), sonar_left_ear(),
+//   play_pong(on) - idle "find your own fun" Pong attract-mode demo
+//   test_speakers() - diagnostic beep on the 2x PAM8302A-class amp+speaker
+//     boards wired to pins 5 (left) / 6 (right)
+//   test_mic() - diagnostic peak-to-peak read of the MAX9814 mic on A0
+//   test_lidar() - running count of valid LD19 packets received so far
+//     (serviceLidar(), called from loop(), does the actual draining/parsing)
+//   get_lidar_scan() - live 360deg scan, 36 buckets @ 10deg resolution, CSV
+//     of integer cm distances (-1 = no reading), for the phone UI radar view
 //
 // loop() also runs updateProximityPulse() (face.ino) unconditionally - it
 // pulses a red TFT border when any range sensor sees an object under 20cm,
@@ -169,21 +200,24 @@ const int KNEE_SWING_DEG   = 60;
 const int THIGH_STANCE_DEG = 70;   // leg driving the body forward, planted
 const int KNEE_STANCE_DEG  = 100;
 
-// Per-leg stand calibration, measured live via set_servo against the
-// physical assembly during hip/thigh/knee bring-up on 2026-08-13. FL/FR/RL
-// hips and RR's hip still use the generic HIP_NEUTRAL_DEG default (not yet
-// found to need an override). RR's knee was previously calibrated to 42 on
-// 2026-08-09, but its horn has since been re-seated during this session's
-// rewiring - 140 is the new correct value, not a typo.
-const int FL_THIGH_STAND_DEG = 140;
-const int FL_KNEE_STAND_DEG  = 60;
-const int FR_HIP_STAND_DEG   = 70;
-const int FR_THIGH_STAND_DEG = 50;
-const int FR_KNEE_STAND_DEG  = 120;
+// Per-leg stand calibration. Re-measured live on 2026-08-14 via the phone
+// UI's Custom Poses tool (hand-jogged to a proper fully-erect stand, saved,
+// then read back via get_servo_angles) - supersedes the 2026-08-13 values,
+// which no longer matched the assembly after the servo/hip troubleshooting
+// earlier today.
+// UPDATE 2026-08-16: FR's hip override dropped back to the generic 90 -
+// all four hip horns were freshly re-centered by hand (rear hips were
+// drifting/binding, suspected servo fault), so every hip - FL/FR/RL/RR -
+// now shares HIP_NEUTRAL_DEG instead of FR having its own offset.
+const int FL_THIGH_STAND_DEG = 98;
+const int FL_KNEE_STAND_DEG  = 142;
+const int FR_HIP_STAND_DEG   = 90;
+const int FR_THIGH_STAND_DEG = 92;
+const int FR_KNEE_STAND_DEG  = 44;
 const int RL_THIGH_STAND_DEG = 132;
-const int RL_KNEE_STAND_DEG  = 25;
+const int RL_KNEE_STAND_DEG  = 130;
 const int RR_THIGH_STAND_DEG = 50;
-const int RR_KNEE_STAND_DEG  = 140;
+const int RR_KNEE_STAND_DEG  = 61;
 
 const int STAND_POSE[12] = {
   HIP_NEUTRAL_DEG,  FL_THIGH_STAND_DEG, FL_KNEE_STAND_DEG,   // FL
@@ -192,32 +226,54 @@ const int STAND_POSE[12] = {
   HIP_NEUTRAL_DEG,  RR_THIGH_STAND_DEG, RR_KNEE_STAND_DEG    // RR
 };
 
-// Confirmed live on 2026-08-13: the generic THIGH_SIT_DEG/KNEE_SIT_DEG fold
-// didn't match this assembly, so sit() now targets the same calibrated pose
-// as stand() - same per-leg constants, so recalibrating stand's angles
-// keeps sit() in sync automatically rather than needing a second pass.
+// Re-measured live on 2026-08-14 via the phone UI's Custom Poses tool -
+// now a genuinely distinct pose from STAND_POSE (previously sit() just
+// mirrored stand() - see git history - because the generic fold values
+// didn't match this assembly and no one had re-tuned a real sit yet).
 const int SIT_POSE[12] = {
-  HIP_NEUTRAL_DEG,  FL_THIGH_STAND_DEG, FL_KNEE_STAND_DEG,   // FL
-  FR_HIP_STAND_DEG, FR_THIGH_STAND_DEG, FR_KNEE_STAND_DEG,   // FR
-  HIP_NEUTRAL_DEG,  RL_THIGH_STAND_DEG, RL_KNEE_STAND_DEG,   // RL
-  HIP_NEUTRAL_DEG,  RR_THIGH_STAND_DEG, RR_KNEE_STAND_DEG    // RR
+  90,  157, 66,    // FL
+  90,  25,  142,   // FR
+  90,  167, 104,   // RL
+  90,  15,  180    // RR
 };
 
 // Folded resting pose (legs tucked, minimal load-bearing) - measured live
-// via set_servo/get_servo_angles against the physical assembly on
-// 2026-08-14, the same way STAND_POSE/SIT_POSE were. This is the boot
-// default now (see setup()): the robot no longer auto-stands on power-up,
-// it eases into this pose instead and waits for an explicit stand/sit
-// command. Not derived from the per-leg *_STAND_DEG constants above since
-// each leg's hand-tucked fold direction doesn't follow a uniform offset
-// from its stand angle (confirmed live: FL/RL knees fold to 0, FR/RR knees
-// fold to 180 - opposite ends, matching their mirrored horn seating).
+// via set_servo/get_servo_angles against the physical assembly, the same
+// way STAND_POSE/SIT_POSE were. This is the boot default now (see
+// setup()): the robot no longer auto-stands on power-up, it eases into
+// this pose instead and waits for an explicit stand/sit command. Not
+// derived from the per-leg *_STAND_DEG constants above since each leg's
+// hand-tucked fold direction doesn't follow a uniform offset from its
+// stand angle. Re-measured 2026-08-14 (second pass, supersedes the first
+// 2026-08-14 values) to a pose the user preferred better in practice.
 const int REST_POSE[12] = {
-  90,  180, 0,     // FL
-  70,  0,   180,   // FR
-  90,  180, 0,     // RL
-  90,  0,   180    // RR
+  90,  105, 127,   // FL
+  90,  81,  59,    // FR
+  90,  137, 116,   // RL
+  90,  45,  75     // RR
 };
+
+// Crouched walking stance - measured live on 2026-08-14 via the phone UI's
+// Custom Poses tool (hand-jogged to a ready-to-step crouch, like the
+// SpotMicro reference videos, rather than walking from the fully-erect
+// STAND_POSE). This is the STANCE baseline for walk_forward() below.
+const int WALK_NEUTRAL_POSE[12] = {
+  90,  160, 50,     // FL
+  90,  25,  154,    // FR
+  90,  155, 35,     // RL
+  90,  28,  157     // RR
+};
+
+// Same left/right mirroring confirmed for STAND_POSE/REST_POSE (FL/RL share
+// one servo-horn convention, FR/RR the opposite) - comparing this crouch to
+// STAND_POSE per leg shows thigh/knee both shift the same side-signed
+// direction going stand->crouch, so SWING (foot lifted, reaching forward)
+// is built as a further step in that same direction from WALK_NEUTRAL_POSE,
+// scaled down from the full crouch depth. Magnitude is a first guess -
+// unverified against the physical robot, same caveat as turn_left/right.
+const int WALK_SIDE_SIGN[4] = { 1, -1, 1, -1 };  // FL, FR, RL, RR
+const int WALK_SWING_THIGH_DELTA = 20;  // reach forward during swing
+const int WALK_SWING_KNEE_DELTA  = -25; // more bent (higher lift) during swing
 
 // Basic 2-phase trot: diagonal pairs (FL,RR) and (FR,RL) alternate
 // swing/stance. GAIT_KEYFRAME[phase][channel].
@@ -229,15 +285,21 @@ void buildGaitKeyframes() {
     for (int leg = 0; leg < 4; leg++) {
       bool isDiag1 = (leg == 0 || leg == 3);  // FL, RR
       bool swinging = (isDiag1 == diag1SwingForward);
-      // Hip target is each leg's own calibrated STAND_POSE hip angle, not a
-      // flat HIP_NEUTRAL_DEG - FR's hip was specifically calibrated to 70
-      // (FR_HIP_STAND_DEG), not the generic 90 the others use. Using the
-      // flat constant here previously meant FR's hip snapped 20deg off its
-      // calibrated position on every gait step (confirmed live via
-      // get_servo_angles - FR hip target was 90 mid-turn instead of 70).
+      int thighBase = WALK_NEUTRAL_POSE[leg * 3 + 1];
+      int kneeBase  = WALK_NEUTRAL_POSE[leg * 3 + 2];
+      int thigh = swinging ? thighBase + WALK_SIDE_SIGN[leg] * WALK_SWING_THIGH_DELTA : thighBase;
+      int knee  = swinging ? kneeBase  + WALK_SIDE_SIGN[leg] * WALK_SWING_KNEE_DELTA  : kneeBase;
+      // Hip target is each leg's own calibrated STAND_POSE hip angle. All
+      // four hips share HIP_NEUTRAL_DEG (90) as of 2026-08-16 - FR previously
+      // had its own override, dropped after all hip horns were re-centered
+      // by hand (rear hips were drifting/binding, suspected servo fault).
+      // In practice this is currently moot anyway - beginGaitStep() (see
+      // below) freezes all 4 hips at their current position during any
+      // gait step regardless of what's written here, per live request
+      // while a hip servo is suspected faulty.
       GAIT_KEYFRAME[phase][leg * 3 + 0] = STAND_POSE[leg * 3 + 0];
-      GAIT_KEYFRAME[phase][leg * 3 + 1] = swinging ? THIGH_SWING_DEG : THIGH_STANCE_DEG;
-      GAIT_KEYFRAME[phase][leg * 3 + 2] = swinging ? KNEE_SWING_DEG : KNEE_STANCE_DEG;
+      GAIT_KEYFRAME[phase][leg * 3 + 1] = constrain(thigh, 0, 180);
+      GAIT_KEYFRAME[phase][leg * 3 + 2] = constrain(knee, 0, 180);
     }
   }
 }
@@ -288,7 +350,13 @@ void buildTurnKeyframes() {
 
 // ---- Non-blocking pose/gait transition engine (runs from loop()) -------
 
-const unsigned long POSE_TRANSITION_MS = 350;
+// Was 350ms - fine for the old, smaller-swing calibration, but with the
+// 2026-08-14 hand-tuned STAND_POSE some channels now travel 100+ degrees
+// between poses (e.g. rest->stand), and 350ms across that distance moved
+// fast enough to nearly tip the robot over (reported live). Slowed down
+// substantially for stand()/sit()/rest()/the post-gait settle - walking's
+// own per-step timing (GAIT_STEP_MS) is unrelated and untouched.
+const unsigned long POSE_TRANSITION_MS = 900;
 const unsigned long GAIT_STEP_MS       = 300;
 const int GAIT_STEPS_PER_CALL          = 4;  // half-steps advanced per walk_forward()
 
@@ -327,7 +395,19 @@ void beginGaitStep(const int* keyframe, unsigned long durationMs) {
   memcpy(gaitStepPose, keyframe, sizeof(gaitStepPose));
   for (int leg = 0; leg < 4; leg++) {
     int hipCh = leg * 3;
-    gaitStepPose[hipCh] = (int)round(currentAngle[hipCh]);
+    int hipAngle = (int)round(currentAngle[hipCh]);
+    gaitStepPose[hipCh] = hipAngle;
+    // updateTransition() skips writeServoAngle() whenever the interpolated
+    // angle equals currentAngle - and since the hip target here is
+    // deliberately set to currentAngle itself (frozen, not driven to a new
+    // position), that check never trips for hips, so they never get an
+    // actual PWM write and sit with no holding torque instead of being held
+    // firmly like every other joint (confirmed live 2026-08-16: hips limp
+    // on boot, everything else firm - this fires on every gait step/settle
+    // too, not just boot, since they all go through beginGaitStep()).
+    // Writing it explicitly here restores holding torque without changing
+    // the freeze itself.
+    writeServoAngle(hipCh, hipAngle);
   }
   beginTransition(gaitStepPose, durationMs);
 }
@@ -340,7 +420,10 @@ void onTransitionComplete() {
       beginGaitStep(activeGaitKeyframe[gaitPhase], GAIT_STEP_MS);
     } else {
       walking = false;
-      beginGaitStep(STAND_POSE, POSE_TRANSITION_MS);
+      // Settles back into the crouched walk stance, not a pop-up to full
+      // stand - changed live 2026-08-14 after the erect settle was
+      // reported as a jarring transition right after a walk sequence ends.
+      beginGaitStep(WALK_NEUTRAL_POSE, POSE_TRANSITION_MS);
     }
   }
 }
@@ -451,6 +534,183 @@ float readSonarCm(int sensorId) {
   unsigned long duration_us = safePulseIn(echo, HIGH, 30000UL);  // 30ms timeout ~5m range
   if (duration_us == 0) return -1.0f;                             // no echo / out of range
   return duration_us / 58.0f;
+}
+
+// ---- Speaker test (2x PAM8302A-class amp+speaker boards) ----------------
+// Added 2026-08-18. Signal pins reuse sonarEchoPins[0]/[2] (5 and 6) above -
+// confirmed safe: the real distance sensors are the Modulino Distance (ToF,
+// Qwiic/Wire1) boards read via distRightEar/distLeftEar in setup(), not
+// these HC-SR04-style trig/echo pins, which per the TODO on SONAR_COUNT
+// above were only ever placeholders never actually wired to hardware.
+// tone()/noTone() on this core (Tone.cpp) call pinMode(OUTPUT) internally
+// per-call and run off an independent Zephyr k_timer per pin, so this
+// doesn't block loop() or fight the pinMode(INPUT) the dead sonar setup
+// code still does on these same pins at boot.
+const uint8_t SPEAKER_L_PIN = 5;
+const uint8_t SPEAKER_R_PIN = 6;
+
+// One-shot diagnostic: beeps the left channel, then the right, then both
+// together, so each amp/speaker can be confirmed working independently
+// before relying on them. Intentionally blocking (~1.1s total) - this is a
+// manually-triggered diagnostic, not part of the hot loop, same allowance
+// as other one-off bring-up commands in this file.
+bool test_speakers() {
+  tone(SPEAKER_L_PIN, 440, 300);   // A4, left only
+  delay(350);
+  tone(SPEAKER_R_PIN, 440, 300);   // A4, right only
+  delay(350);
+  tone(SPEAKER_L_PIN, 523, 400);   // C5, both together
+  tone(SPEAKER_R_PIN, 523, 400);
+  delay(450);
+  return true;
+}
+
+// ---- Mic test (MAX9814 electret w/ onboard AGC) --------------------------
+// Added 2026-08-19. VCC->5V, GND->GND, OUT->A0, GAIN pin left floating
+// (module default gain, 60dB). Analog-pin replacement for the old USB EMEET
+// mic, part of moving audio I/O off USB entirely - see test_speakers() above
+// for the amp/speaker half of the same effort.
+const uint8_t MIC_PIN = A0;
+
+// One-shot diagnostic: samples OUT over a short window and returns the
+// peak-to-peak swing seen around the module's biased-DC output. Silence
+// reads near 0; speech/clapping near the mic should show a clear swing.
+// Intentionally blocking (~50ms) - same one-off diagnostic allowance as
+// test_speakers(), not part of the hot loop.
+float test_mic() {
+  uint16_t lo = 65535, hi = 0;
+  unsigned long start = millis();
+  while (millis() - start < 50) {
+    uint16_t v = analogRead(MIC_PIN);
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  return (float)(hi - lo);
+}
+
+// ---- LD19 LiDAR (360 deg, 12m DTOF, UART) --------------------------------
+// Added 2026-08-19. VCC->5V, GND->GND, TX->D0, PWM->D3. D0/D1 look like
+// plain GPIO in this board's digital-pin-gpios/pwm devicetree tables, but
+// usart1's pinctrl (checked directly in the compiled board .dts) claims
+// those same physical pins for its UART alternate function, and the core's
+// zephyrSerial.h naming logic resolves usart1 to the Arduino object
+// "Serial1" - so Serial1.begin() below is real hardware UART on D0/D1, not
+// a placeholder. PWM pin left as a floating INPUT (true Hi-Z) in setup()
+// rather than driven with a real signal - the datasheet says internal/fixed
+// motor speed control kicks in when this pin is "not connected or Hi-Z",
+// avoiding the need to generate a precise external 20-50kHz PWM. A driven
+// LOW output is a different electrical state and was tried first (wrong -
+// see 2026-08-19 debugging session).
+//
+// Packet format: 230400 baud 8N1, 47-byte packets, 12 points each:
+//   [0]      header, always 0x54
+//   [1]      verlen, always 0x2C (low 5 bits = 12 points)
+//   [2-3]    speed, deg/s, LSB first
+//   [4-5]    start_angle, 0.01 deg units, LSB first
+//   [6-41]   12x (distance_mm: 2 bytes LSB first, intensity: 1 byte)
+//   [42-43]  end_angle, 0.01 deg units, LSB first
+//   [44-45]  timestamp_ms, LSB first
+//   [46]     CRC8 of bytes [0-45]
+// CRC8 (poly 0x4D, MSB-first, init 0) is computed bit-by-bit rather than
+// from a hardcoded 256-entry lookup table copied off the internet, to avoid
+// trusting a possibly-mistyped table - verified this exact algorithm by
+// hand against the datasheet's own published first few table entries
+// (0x00, 0x4D, 0x9A for input bytes 0, 1, 2) before trusting it.
+const uint8_t LIDAR_PWM_PIN = 3;
+const uint8_t LIDAR_PACKET_LEN = 47;
+
+// 2026-08-19 debugging saga (see git history / session notes for the full
+// story): a raw Zephyr uart_err_check() workaround and a D0/D1 loopback
+// test were both tried and removed again - turned out the real cause of
+// "zero bytes ever received" was a bad physical connection (crimp/wire),
+// not software. Confirmed fixed via an isolated test app (ld19_test, no
+// I2C/servo/TFT load) once the wiring was corrected: ~415 valid
+// packets/sec, 99.5% valid-framing rate, no errors, no hangs. This is that
+// same, now-proven-working approach ported into the main sketch.
+uint8_t lidarCrc8(const uint8_t *data, uint8_t len) {
+  uint8_t crc = 0;
+  for (uint8_t i = 0; i < len; i++) {
+    crc ^= data[i];
+    for (uint8_t bit = 0; bit < 8; bit++) {
+      crc = (crc & 0x80) ? (uint8_t)((crc << 1) ^ 0x4D) : (uint8_t)(crc << 1);
+    }
+  }
+  return crc;
+}
+
+long lidarBytesSeen = 0;
+long lidarValidPackets = 0;
+float lidarNearestDistanceMm = -1;
+
+// Live 360-degree scan, 36 buckets at 10-degree resolution (coarser than
+// the LD19's native ~1-degree resolution, deliberately - keeps
+// get_lidar_scan()'s CSV payload under the Bridge's ~235-byte String limit
+// in a single RPC call, no chunking needed). Each bucket always holds the
+// MOST RECENT reading for that angular slice - there's no "full revolution
+// complete" concept here, it's continuously live-updating, same idea as a
+// radar sweep display. -1 = no reading yet for that bucket.
+// NOTE: angle 0 = whatever direction the LD19 is physically mounted facing
+// (per its own datasheet, "front of sensor" = 0deg/x-axis, clockwise) - not
+// yet calibrated against the robot's own front-facing direction.
+const int LIDAR_SCAN_BUCKETS = 36;
+float lidarScanCm[LIDAR_SCAN_BUCKETS];
+
+// Drains whatever's currently buffered on Serial1 - bounded by however much
+// has actually arrived since the last call, never waits. Called once per
+// loop() iteration (see loop() below) so the main sketch's servo/TFT/I2C
+// work never blocks on LiDAR data, and the LD19's continuous stream gets
+// serviced in small increments instead of one big blocking scan (the
+// approach that caused a hang before real data was flowing).
+void serviceLidar() {
+  uint8_t buf[LIDAR_PACKET_LEN];
+  while (Serial1.available() > 0) {
+    if (Serial1.peek() != 0x54) { Serial1.read(); lidarBytesSeen++; continue; }
+    if (Serial1.available() < LIDAR_PACKET_LEN) break;  // rest hasn't arrived yet
+    for (int i = 0; i < LIDAR_PACKET_LEN; i++) buf[i] = Serial1.read();
+    lidarBytesSeen += LIDAR_PACKET_LEN;
+    if (buf[1] != 0x2C) continue;
+    if (lidarCrc8(buf, LIDAR_PACKET_LEN - 1) != buf[LIDAR_PACKET_LEN - 1]) continue;
+    lidarValidPackets++;
+
+    uint16_t startAngleRaw = buf[4] | (buf[5] << 8);   // 0.01 deg units
+    uint16_t endAngleRaw = buf[42] | (buf[43] << 8);  // was buf[40]/[41] (bug, inside data[11] instead) - fixed 2026-08-19
+    int32_t angleSpan = (int32_t)endAngleRaw - (int32_t)startAngleRaw;
+    if (angleSpan < 0) angleSpan += 36000;  // wrapped past 360deg
+    int32_t stepAngle = angleSpan / 11;     // 12 points, 11 gaps
+
+    uint16_t nearestMm = 0xFFFF;
+    for (int p = 0; p < 12; p++) {
+      uint16_t distMm = buf[6 + p * 3] | (buf[7 + p * 3] << 8);
+      if (distMm == 0) continue;  // no return at this point
+      if (distMm < nearestMm) nearestMm = distMm;
+
+      int32_t pointAngleRaw = (startAngleRaw + stepAngle * p) % 36000;
+      int bucket = (pointAngleRaw / 100) / 10;
+      if (bucket >= 0 && bucket < LIDAR_SCAN_BUCKETS) {
+        lidarScanCm[bucket] = distMm / 10.0f;
+      }
+    }
+    if (nearestMm != 0xFFFF) lidarNearestDistanceMm = nearestMm;
+  }
+}
+
+// Returns all 36 scan buckets as a comma-separated string of integer cm
+// values (-1 = no reading yet), e.g. "120,-1,340,...". Instant - just
+// formats the buffer serviceLidar() (loop()) keeps current, no scanning.
+String get_lidar_scan() {
+  char out[220];
+  int pos = 0;
+  for (int i = 0; i < LIDAR_SCAN_BUCKETS; i++) {
+    int cm = (lidarScanCm[i] < 0) ? -1 : (int)lidarScanCm[i];
+    pos += snprintf(out + pos, sizeof(out) - pos, "%d%s", cm, (i < LIDAR_SCAN_BUCKETS - 1) ? "," : "");
+  }
+  return String(out);
+}
+
+// Diagnostic: reports the running valid-packet count - instant, no
+// blocking scan, since serviceLidar() in loop() keeps it current.
+float test_lidar() {
+  return (float)lidarValidPackets;
 }
 
 // ---- Modulino Movement (LSM6DSOX IMU, Wire1 / Qwiic) --------------------
@@ -582,9 +842,38 @@ String diag_info() {
          String(distRightPresent) + "," + String(distLeftPresent);
 }
 
-// Returns "ax,ay,az,gx,gy,gz" (accel in g, gyro in deg/s). Packed as a CSV
-// string because RouterBridge return types are documented as simple
-// scalars (String/int/float/bool) - not structs or arrays.
+// Every MEMS gyro has a small constant manufacturing offset - confirmed live
+// 2026-08-19: gx read a steady +0.55 deg/s with the chassis sitting
+// perfectly still (not noise - identical across repeated samples), which
+// integrated over time looks exactly like continuous rotation ("it keeps
+// looking like it's moving") even though the robot is stationary (just
+// tilted, per imu()'s accel-based pitch/roll, which is unaffected by this).
+// Fix: sample the gyro at boot, while nothing should be moving yet, and
+// subtract that measured bias from every read_imu() call after.
+float gyroBiasX = 0.0f, gyroBiasY = 0.0f, gyroBiasZ = 0.0f;
+
+void calibrateGyroBias() {
+  if (!imuPresent) return;
+  const int N = 50;
+  float sumX = 0, sumY = 0, sumZ = 0;
+  for (int i = 0; i < N; i++) {
+    movementImu.update();
+    if (movementImu) {
+      sumX += movementImu.getRoll();
+      sumY += movementImu.getPitch();
+      sumZ += movementImu.getYaw();
+    }
+    delay(10);
+  }
+  gyroBiasX = sumX / N;
+  gyroBiasY = sumY / N;
+  gyroBiasZ = sumZ / N;
+}
+
+// Returns "ax,ay,az,gx,gy,gz" (accel in g, gyro in deg/s, bias-corrected -
+// see calibrateGyroBias() above). Packed as a CSV string because
+// RouterBridge return types are documented as simple scalars
+// (String/int/float/bool) - not structs or arrays.
 // NOTE: ModulinoMovement's getRoll()/getPitch()/getYaw() are, per the
 // library's own source, raw gyroscope readings (gx,gy,gz), not fused
 // orientation angles - there's no on-board sensor fusion here.
@@ -599,7 +888,8 @@ String read_imu() {
   char buf[96];
   snprintf(buf, sizeof(buf), "%.4f,%.4f,%.4f,%.4f,%.4f,%.4f",
            movementImu.getX(), movementImu.getY(), movementImu.getZ(),
-           movementImu.getRoll(), movementImu.getPitch(), movementImu.getYaw());
+           movementImu.getRoll() - gyroBiasX, movementImu.getPitch() - gyroBiasY,
+           movementImu.getYaw() - gyroBiasZ);
   return String(buf);
 }
 
@@ -807,6 +1097,11 @@ void setup() {
   Bridge.provide_safe("get_servo_angles", get_servo_angles);
   Bridge.provide_safe("princess_mode", princess_mode);
   Bridge.provide_safe("flower_explosion", flower_explosion);
+  Bridge.provide_safe("play_pong", play_pong);
+  Bridge.provide_safe("test_speakers", test_speakers);
+  Bridge.provide_safe("test_mic", test_mic);
+  Bridge.provide_safe("test_lidar", test_lidar);
+  Bridge.provide_safe("get_lidar_scan", get_lidar_scan);
   Bridge.provide_safe("photo_chunk_start", photo_chunk_start);
   Bridge.provide_safe("photo_chunk", photo_chunk);
   Bridge.provide_safe("photo_render", photo_render);
@@ -820,6 +1115,7 @@ void setup() {
   // handles hub port select/clear internally.
   Modulino.begin(Wire1);
   imuPresent = movementImu.begin();
+  calibrateGyroBias();  // ~500ms, robot must be stationary here - see comment above the function
   distRightPresent = distRightEar.begin();
   distLeftPresent = distLeftEar.begin();
 
@@ -831,24 +1127,40 @@ void setup() {
   if (pca9685Present) {
     pca9685Init();
   }
+
+  Serial1.begin(230400);
+  for (int i = 0; i < LIDAR_SCAN_BUCKETS; i++) lidarScanCm[i] = -1;
+  // Datasheet: internal/fixed-speed motor control triggers on "not connected
+  // or Hi-Z" - a driven-LOW pin is NOT the same electrical state and may
+  // read as an (invalid, edge-less) external speed command instead, which
+  // could stall the LiDAR in an unlocked-speed state that never starts
+  // streaming data even while the motor visibly spins. Leave truly floating.
+  pinMode(LIDAR_PWM_PIN, INPUT);
+
   buildGaitKeyframes();
   buildTurnKeyframes();
-  // Boot settles into REST_POSE (legs folded, minimal load), NOT
-  // STAND_POSE - standing should only ever happen from an explicit stand
-  // command, not automatically on every power-up. This avoids stressing
-  // the servos (holding the body weight up unattended) and avoids the
-  // "twisted on boot" failure mode where the true starting angle is
-  // unknown and a full stand transition fights whatever position the legs
-  // happened to be left in. There's still no position feedback, so assume
-  // a neutral 90 and ease toward REST_POSE over BOOT_SETTLE_MS via the
-  // existing transition engine (updateTransition(), driven from loop())
-  // rather than slamming to the target in one write.
+  // Boot settles into WALK_NEUTRAL_POSE (the crouched, ready-to-step
+  // stance), NOT the fully-erect STAND_POSE - standing should only ever
+  // happen from an explicit stand command, not automatically on every
+  // power-up, to avoid the servos taking the body's full weight unattended
+  // and the "twisted on boot" failure mode where the true starting angle is
+  // unknown and a big transition fights whatever position the legs
+  // happened to be left in. Was REST_POSE (fully folded) until 2026-08-14,
+  // changed to the walk stance per live request now that it's a
+  // functional, tested pose in its own right. Uses beginGaitStep (not
+  // beginTransition directly) so the hips - suspected-faulty servo,
+  // replacements on order - stay frozen at the assumed neutral 90 rather
+  // than being actively driven, same treatment as every other gait-related
+  // move tonight. There's still no position feedback, so assume a neutral
+  // 90 and ease toward the target over BOOT_SETTLE_MS via the existing
+  // transition engine (updateTransition(), driven from loop()) rather than
+  // slamming to the target in one write.
   const unsigned long BOOT_SETTLE_MS = 800;
   for (int i = 0; i < 12; i++) {
     currentAngle[i] = 90;
   }
   standActive = false;
-  beginTransition(REST_POSE, BOOT_SETTLE_MS);
+  beginGaitStep(WALK_NEUTRAL_POSE, BOOT_SETTLE_MS);
 
   for (int i = 0; i < SONAR_COUNT; i++) {
     pinMode(sonarTrigPins[i], OUTPUT);
@@ -865,4 +1177,5 @@ void loop() {
   updateProximityPulse();
   updateTiltOverlay();
   updateCrazyJitter();
+  serviceLidar();
 }
