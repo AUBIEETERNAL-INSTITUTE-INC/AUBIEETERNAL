@@ -17,7 +17,7 @@ import socket as _socket
 def _resolve_data_dir() -> Path:
     """Resolve /mnt/data (StartOS) or ~/.aubieeternal/main (local)."""
     try:
-        _socket.gethostbyname("ollama.startos")
+        _socket.gethostbyname("localhost")
         return Path("/mnt/data")
     except Exception:
         p = Path(os.path.expanduser("~/.aubieeternal/main"))

@@ -1,0 +1,18 @@
+[Unit]
+Description=aubieeternal Build (Grok Build web UI on the Ryzen rig)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aubieeternal
+WorkingDirectory=~/AUBIEETERNAL/aubieeternal_build
+Environment="PATH=~/.local/bin:~/.grok/bin:~/AUBIEETERNAL/venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="HOME=~"
+Environment="GROK=~/.local/bin/grok"
+ExecStart=~/AUBIEETERNAL/venv/bin/uvicorn server:app --host 0.0.0.0 --port 8840
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
