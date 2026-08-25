@@ -52,7 +52,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 async function updateBadge() {
   try {
     const data = await chrome.aubie-host.get('serverUrl');
-    const url  = (data.serverUrl || 'http://localhost:8502') + '/status';
+    const url  = (data.serverUrl || 'http://127.0.0.1:8502') + '/status';
     const res  = await fetch(url, { signal: AbortSignal.timeout(3000) });
     if (res.ok) {
       const status = await res.json();

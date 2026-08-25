@@ -8,7 +8,7 @@ Type=simple
 User=aubieeternal
 WorkingDirectory=~/AUBIEETERNAL/AUBIEETERNAL_extension
 Environment="PATH=~/AUBIEETERNAL/venv/bin:/usr/local/bin:/usr/bin:/bin"
-ExecStart=~/AUBIEETERNAL/venv/bin/uvicorn api_server:app --host 127.0.0.1 --port 8502
+ExecStart=~/AUBIEETERNAL/venv/bin/uvicorn api_server:app --host 0.0.0.0 --port 8502
 Restart=always
 RestartSec=5
 
