@@ -1322,7 +1322,7 @@ HTML = r"""<!DOCTYPE html>
   <button class="tab-btn" id="tbtn-qr" onclick="switchTab('qr')">
     <span class="tab-icon">🔒</span>Scan QR
   </button>
-  <button class="tab-btn" id="tbtn-portal" onclick="window.open('https://localhost/portal','_blank')">
+  <button class="tab-btn" id="tbtn-portal" onclick="window.open('https://localhost:8443/','_blank')">
     <span class="tab-icon">🖥️</span>Portal
   </button>
 </div>
