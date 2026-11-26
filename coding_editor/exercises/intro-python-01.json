@@ -1,0 +1,85 @@
+{
+ "lesson_id": "intro-python-01",
+ "exercises": [
+  {
+   "id": "print-hello",
+   "concept": "print shows a message",
+   "prompt": "Make the program show exactly this message on the screen: Hello, Aubie!  Capital letters and punctuation count.",
+   "starter": "# Use print to show the message\n",
+   "solution": "print(\"Hello, Aubie!\")\n",
+   "tests": [
+    {
+     "id": "message",
+     "kind": "stdout",
+     "expect": "Hello, Aubie!",
+     "feedback": "The message should be exactly: Hello, Aubie!  Check the capital letters, the comma and the exclamation mark."
+    },
+    {
+     "id": "one-line",
+     "kind": "stdout_lines",
+     "expect": 1,
+     "feedback": "The program should show one line only."
+    }
+   ]
+  },
+  {
+   "id": "coin-box",
+   "concept": "a variable is a labeled box",
+   "prompt": "Make a variable called coins that holds 7. Then add 5 more to it using coins itself, and print the result. The screen should show 12.",
+   "starter": "# 1. make the box called coins hold 7\n# 2. put coins + 5 back in the box\n# 3. print coins\n",
+   "solution": "coins = 7\ncoins = coins + 5\nprint(coins)\n",
+   "tests": [
+    {
+     "id": "shows-12",
+     "kind": "stdout",
+     "expect": "12",
+     "feedback": "The screen should show 12. Did you print coins at the end?"
+    },
+    {
+     "id": "box-holds-12",
+     "kind": "call",
+     "call": "coins",
+     "expect": 12,
+     "feedback": "After your code runs, the box called coins should hold 12."
+    }
+   ]
+  },
+  {
+   "id": "double-helper",
+   "concept": "a function is a small helper you make",
+   "prompt": "Make a helper called double. It takes one number n and gives back that number times 2. Use return to hand the answer back.",
+   "starter": "def double(n):\n    # give back n times 2\n    pass\n",
+   "solution": "def double(n):\n    return n * 2\n",
+   "tests": [
+    {
+     "id": "four",
+     "kind": "call",
+     "call": "double(4)",
+     "expect": 8,
+     "feedback": "double(4) should give back 8. Did you use return?"
+    },
+    {
+     "id": "zero",
+     "kind": "call",
+     "call": "double(0)",
+     "expect": 0,
+     "feedback": "double(0) should give back 0."
+    },
+    {
+     "id": "negative",
+     "kind": "call",
+     "call": "double(-3)",
+     "expect": -6,
+     "feedback": "double(-3) should give back -6."
+    },
+    {
+     "id": "decimal",
+     "kind": "call",
+     "call": "double(2.5)",
+     "expect": 5,
+     "feedback": "double(2.5) should give back 5."
+    }
+   ]
+  }
+ ]
+}

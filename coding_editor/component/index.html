@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice coding</title>
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<style>
+  :root { --bg:#ffffff; --fg:#1f2430; --muted:#5b6475; --line:#d6dbe6; --ok:#0b7a3b; --bad:#a3261d; --panel:#f4f6fb; }
+  body { margin:0; padding:2px 2px 12px; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--fg); background:var(--bg); }
+  .ex { border:1px solid var(--line); border-radius:10px; padding:14px; margin:0 0 16px; background:var(--bg); }
+  .ex h3 { margin:0 0 4px; font-size:17px; } .concept { color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .CodeMirror { height:auto; min-height:110px; border:1px solid var(--line); border-radius:6px; font:14px/1.45 ui-monospace,Menlo,Consolas,monospace; }
+  .bar { display:flex; gap:10px; align-items:center; margin:10px 0 6px; flex-wrap:wrap; }
+  button { font:inherit; padding:7px 16px; border-radius:8px; border:1px solid #2b5fd9; background:#2b5fd9; color:#fff; cursor:pointer; }
+  button.alt { background:transparent; color:var(--fg); border-color:var(--line); }
+  button:disabled { opacity:.55; cursor:default; }
+  .status { color:var(--muted); font-size:13px; }
+  .tests { list-style:none; margin:8px 0 0; padding:0; } .tests li { padding:6px 10px; margin:4px 0; border-radius:6px; background:var(--panel); }
+  .tests li.pass { border-left:4px solid var(--ok); } .tests li.fail { border-left:4px solid var(--bad); }
+  .badge { font-weight:600; } .pass .badge { color:var(--ok); } .fail .badge { color:var(--bad); }
+  .fb { display:block; color:var(--muted); font-size:13px; }
+  pre.out, .err { white-space:pre-wrap; margin:8px 0 0; padding:8px 10px; border-radius:6px; background:var(--panel); font:13px ui-monospace,Menlo,Consolas,monospace; }
+  .err { border-left:4px solid var(--bad); } .done { color:var(--ok); font-weight:600; margin-top:8px; }
+  #fatal { display:none; padding:12px; border:1px solid var(--bad); border-radius:8px; }
+</style></head>
+<body>
+<div id="fatal"></div>
+<div id="root"></div>
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/mode-python.js"></script>
+<script>
+"use strict";
+// ---- minimal Streamlit component protocol (no build step, no external library) ----
+const send = (type, data) => window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, data), "*");
+const setHeight = () => send("streamlit:setFrameHeight", { height: document.documentElement.scrollHeight + 4 });
+const reportRun = (value) => send("streamlit:setComponentValue", { value, dataType: "json" });
+
+const RUN_TIMEOUT_MS = 10000;
+let worker = null, nextId = 1, pending = new Map(), editors = {}, built = false;
+
+function startWorker() {
+  worker = new Worker("worker.js", { type: "module" });
+  worker.onmessage = (e) => { const p = pending.get(e.data.id); if (p) { pending.delete(e.data.id); clearTimeout(p.timer); p.resolve(e.data); } };
+  worker.onerror = () => { for (const [id, p] of pending) { clearTimeout(p.timer); p.resolve({ ok: false, error: "The Python helper could not start in this browser." }); } pending.clear(); };
+}
+function call(message) {
+  return new Promise((resolve) => {
+    if (!worker) startWorker();
+    const id = nextId++;
+    const timer = setTimeout(() => {            // a loop that never ends: stop the helper and start a fresh one next time
+      pending.delete(id); worker.terminate(); worker = null; pending.forEach(p => p.resolve({ ok: false, error: "timeout" })); pending.clear();
+      resolve({ ok: false, error: "timeout" });
+    }, RUN_TIMEOUT_MS * (message.type === "warm" ? 6 : 1));
+    pending.set(id, { resolve, timer });
+    worker.postMessage(Object.assign({ id }, message));
+  });
+}
+
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+
+function build(args) {
+  const root = document.getElementById("root");
+  root.textContent = "";
+  args.exercises.forEach((ex, n) => {
+    const box = el("div", "ex"); box.appendChild(el("h3", "", "Exercise " + (n + 1) + ": " + ex.concept));
+    box.appendChild(el("p", "", ex.prompt));
+    const ta = document.createElement("textarea"); ta.value = ex.starter; box.appendChild(ta);
+    const bar = el("div", "bar"), run = el("button", "", "Run"), reset = el("button", "alt", "Start over"), status = el("span", "status", "");
+    bar.append(run, reset, status); box.appendChild(bar);
+    const results = el("div", ""); box.appendChild(results);
+    root.appendChild(box);
+    const cm = CodeMirror.fromTextArea(ta, { mode: "python", lineNumbers: true, indentUnit: 4, viewportMargin: Infinity,
+      extraKeys: { Tab: (c) => c.replaceSelection("    ", "end"), "Ctrl-Enter": () => run.click() } });
+    cm.on("change", setHeight); editors[ex.id] = cm;
+    reset.onclick = () => { cm.setValue(ex.starter); results.textContent = ""; status.textContent = ""; setHeight(); };
+    run.onclick = async () => {
+      run.disabled = true; status.textContent = "Running..."; results.textContent = ""; setHeight();
+      const res = await call({ type: "run", code: cm.getValue(), tests: ex.tests });
+      run.disabled = false; status.textContent = "";
+      if (!res.ok) {
+        results.appendChild(el("div", "err", res.error === "timeout"
+          ? "That took too long, so we stopped it. Look for a loop that never ends, then press Run again."
+          : "Python could not run just now. Please try again, or ask a grown-up."));
+        setHeight(); return;
+      }
+      const r = res.result;
+      if (r.error) results.appendChild(el("div", "err", r.error));
+      const list = el("ul", "tests");
+      r.results.forEach((t, i) => {
+        const li = el("li", t.passed ? "pass" : "fail");
+        li.appendChild(el("span", "badge", (t.passed ? "Passed" : "Not yet") + " — check " + (i + 1)));
+        if (!t.passed) {
+          if (t.feedback) li.appendChild(el("span", "fb", t.feedback));
+          if (t.got) li.appendChild(el("span", "fb", "Your code gave: " + t.got));
+        }
+        list.appendChild(li);
+      });
+      results.appendChild(list);
+      if (r.stdout) { results.appendChild(el("div", "status", "What your program printed:")); results.appendChild(el("pre", "out", r.stdout)); }
+      if (r.ok) results.appendChild(el("div", "done", "All checks passed. Nice work!"));
+      setHeight();
+      // Only these counts leave the page. The learner's code and output are never sent anywhere.
+      reportRun({ lesson: args.lesson_id, exercise: ex.id, passed: r.passed, total: r.total,
+                  run: Math.random().toString(36).slice(2) + Date.now().toString(36) });
+    };
+  });
+  built = true; setHeight();
+}
+
+function applyTheme(theme) {
+  if (!theme) return; const s = document.documentElement.style;
+  if (theme.backgroundColor) s.setProperty("--bg", theme.backgroundColor);
+  if (theme.textColor) s.setProperty("--fg", theme.textColor);
+  if (theme.secondaryBackgroundColor) s.setProperty("--panel", theme.secondaryBackgroundColor);
+}
+
+window.addEventListener("message", (event) => {
+  if (!event.data || event.data.type !== "streamlit:render") return;
+  const { args, theme } = event.data; applyTheme(theme);
+  if (typeof WebAssembly !== "object" || typeof Worker !== "function") {
+    const f = document.getElementById("fatal"); f.style.display = "block";
+    f.textContent = "This browser cannot run the coding practice. Try a newer version of Chrome, Firefox, Safari or Edge."; setHeight(); return;
+  }
+  if (!built) { build(args); call({ type: "warm" }); }      // get Python ready in the background
+});
+new ResizeObserver(setHeight).observe(document.body);
+send("streamlit:componentReady", { apiVersion: 1 });
+</script></body></html>

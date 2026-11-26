@@ -35,7 +35,7 @@ def test_list_shows_the_three_lessons_grouped_with_filters_and_the_education_not
     at = _run()
     text = _text(at)
     assert "Lesson Library" in text and "What is Money" in text and "education, not financial advice" in text
-    assert [b.label for b in at.button] == ["Open lesson"] * 3
+    assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * 4   # 3 money lessons + 1 coding lesson
     assert list(at.radio[0].options) == ["All", "Younger learners", "Older stretch notes"]
     for label in ("Lesson 1:", "Lesson 2:", "Lesson 4:"):
         assert label in text
@@ -73,4 +73,4 @@ def test_the_back_button_returns_to_the_list():
     at = _run()
     at.button(key="ll_open_what-is-money-04").click().run()
     at.button(key="ll_back").click().run()
-    assert [b.label for b in at.button] == ["Open lesson"] * 3
+    assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * 4   # 3 money lessons + 1 coding lesson

@@ -222,6 +222,13 @@ def _vocab(context: str) -> frozenset:
     return frozenset(stem(w) for w in re.findall(r"[a-z]{3,}", context.lower()))
 
 
+def _foreign_name(question: str, vocab: frozenset) -> bool:
+    """True if the question has a capitalised word, after its first word, that the lesson never uses (a place, a person, a brand)."""
+    words = re.findall(r"[A-Za-z']+", question)
+    return any(re.fullmatch(r"[A-Z][a-z]{2,}", w) and w.lower() not in _COMMON_STARTERS and stem(w.lower()) not in vocab
+               for w in words[1:])
+
+
 def topic_check(question: str, context: str) -> str:
     """'on_topic' | 'off_topic' | 'not_in_lesson' (money-related but nothing in the lesson matches)."""
     if _OFF_TOPIC.search(normalize(question)):
@@ -231,6 +238,8 @@ def topic_check(question: str, context: str) -> str:
     if not qterms:
         return "on_topic" if _FOLLOWUP.search(normalize(question)) else "off_topic"
     present = sum(1 for t in qterms if t in vocab)
+    if present < 2 and _foreign_name(question, vocab):           # "the capital of France": one shared word cannot carry a question about something else
+        present = 0
     if present >= 2 or (present and present / len(qterms) >= 0.5):   # two shared terms, or at least half of what was asked, is in the lesson
         return "on_topic"
     if present:                                                  # mostly about things the lesson does not mention

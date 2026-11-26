@@ -10,6 +10,7 @@ import streamlit as st
 
 import lesson_library as ll
 import lesson_tutor as lt
+from coding_editor import ui as coding_ui
 
 TITLE = "Lesson Library"
 NOTE_EDUCATION = "This is education, not financial advice. All money in these lessons is pretend."
@@ -24,6 +25,8 @@ FOOTER = "AUBIEETERNAL Institute: a free learning program for families. https://
 _STATE_OPEN = "ll_open"
 _STATE_BAND = "ll_band"
 _STATE_LIMITER = "ll_limiter"
+_STATE_PROGRESS = "ll_progress"
+NOTE_CODING = "This is education. Coding practice runs in your own browser."
 
 
 def _limiter() -> lt.RateLimiter:
@@ -33,6 +36,9 @@ def _limiter() -> lt.RateLimiter:
 
 
 def _render_list(lessons: list[ll.Lesson]) -> None:
+    if st.button("Family progress", key="ll_progress_btn"):
+        st.session_state[_STATE_PROGRESS] = True
+        st.rerun()
     band = st.radio("Show lessons for", ll.FILTERS, horizontal=True, key=_STATE_BAND)
     shown = ll.filter_lessons(lessons, band)
     if not shown:
@@ -67,7 +73,7 @@ def _render_reading(lesson: ll.Lesson) -> None:
 def _render_tutor(lesson: ll.Lesson) -> None:
     st.subheader("Ask the tutor")
     st.caption(NOTE_SCOPE)
-    st.caption(NOTE_EDUCATION)
+    st.caption(NOTE_EDUCATION if lesson.series == ll.SERIES else NOTE_CODING)
     st.caption(NOTE_ADULT)
     st.caption(NOTE_PRIVACY)
     reply_key = f"ll_reply_{lesson.id}"
@@ -89,16 +95,19 @@ def _render_lesson(lesson: ll.Lesson) -> None:
         st.rerun()
     st.header(lesson.label)
     st.caption(f"{lesson.series} | {lesson.age_text}" if lesson.age_text else lesson.series)
-    st.caption(NOTE_EDUCATION)
-    try:
-        st.video(str(lesson.video_path))
-    except Exception:  # noqa: BLE001 - a missing or unreadable video must not hide the reading
-        st.warning(NOTE_NO_VIDEO)
+    st.caption(NOTE_EDUCATION if lesson.series == ll.SERIES else NOTE_CODING)
+    if lesson.video_path is not None:
+        try:
+            st.video(str(lesson.video_path))
+        except Exception:  # noqa: BLE001 - a missing or unreadable video must not hide the reading
+            st.warning(NOTE_NO_VIDEO)
     try:
         _render_reading(lesson)
     except ll.LessonLibraryError:
         st.warning("This lesson's reading could not be loaded right now.")
         return
+    st.divider()
+    coding_ui.render_practice(lesson)
     st.divider()
     _render_tutor(lesson)
 
@@ -107,12 +116,17 @@ def render(active: str = "") -> None:
     """The whole Lesson Library page. ``active`` is the portal's active tab name (unused; kept for the hook)."""
     st.header(f"\U0001F4D6 {TITLE}")
     try:
-        lessons = ll.catalog()
+        lessons = ll.library()
     except ll.LessonLibraryError:
         st.error(NOTE_UNAVAILABLE)
         return
     chosen = next((item for item in lessons if item.id == st.session_state.get(_STATE_OPEN)), None)
-    if chosen is None:
+    if chosen is None and st.session_state.get(_STATE_PROGRESS):
+        if st.button("← All lessons", key="ll_progress_back"):
+            st.session_state[_STATE_PROGRESS] = False
+            st.rerun()
+        coding_ui.render_family_progress(lessons)
+    elif chosen is None:
         st.caption(NOTE_EDUCATION)
         _render_list(lessons)
     else:

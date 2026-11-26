@@ -31,6 +31,13 @@ _PHASE1 = (
 )
 
 
+# Coding lessons (phase 2). Same pack format; no video yet, so the page shows the reading and the practice.
+CODING_SERIES = "Intro to Python"
+_CODING = (
+    ("intro-python-01", 1, "lessons/intro-python/lesson-01-first-python-program.md"),
+)
+
+
 class LessonLibraryError(Exception):
     """A listed lesson file is missing or unreadable. Fails loudly instead of showing a half page."""
 
@@ -42,7 +49,7 @@ class Lesson:
     number: int
     title: str
     md_path: Path
-    video_path: Path
+    video_path: Path | None
     script_path: Path | None
     younger: str          # e.g. "Younger learners (about ages 5-10)"
     older: str            # e.g. "Older stretch notes (about ages 11-12)"
@@ -122,8 +129,27 @@ def catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def coding_catalog(root: Path | None = None) -> list[Lesson]:
+    """The coding lessons (phase 2): markdown pack only, no video."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md in _CODING:
+        md_path = base / md
+        if not md_path.is_file():
+            raise LessonLibraryError(f"{lid}: missing {md_path.relative_to(base)}")
+        text = _read(md_path)
+        younger, older = _age_labels(text)
+        lessons.append(Lesson(lid, CODING_SERIES, number, _title(text, number), md_path, None, None, younger, older))
+    return lessons
+
+
+def library(root: Path | None = None) -> list[Lesson]:
+    """Everything the Lesson Library page lists: the phase-1 lessons, then the coding lessons."""
+    return catalog(root) + coding_catalog(root)
+
+
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
-    for lesson in catalog(root):
+    for lesson in library(root):
         if lesson.id == lesson_id:
             return lesson
     raise LessonLibraryError(f"unknown lesson id: {lesson_id!r}")
