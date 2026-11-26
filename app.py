@@ -998,6 +998,7 @@ with st.sidebar:
             "🔮 Oracle",
         ],
         "👨‍👩‍👧 Family": [
+            "📖 Lesson Library",
             "🥽 Family Co-Learning",
             "🧬 Family Lattice",
             "👨‍👩‍👧 Parent Guide",
@@ -1187,6 +1188,16 @@ else:
 st.markdown("<br>", unsafe_allow_html=True)
 
 active = st.session_state.active_tab
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TAB: LESSON LIBRARY (separate module; app.py stays thin)
+# ══════════════════════════════════════════════════════════════════════════════
+if "Lesson Library" in active:
+    try:
+        import lesson_library_ui
+        lesson_library_ui.render(active)
+    except Exception:
+        st.error("The Lesson Library is not available right now. Please try again later.")
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB: ORACLE (Chat)
