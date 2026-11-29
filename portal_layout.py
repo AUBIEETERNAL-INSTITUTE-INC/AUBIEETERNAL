@@ -1,8 +1,7 @@
 """Institute portal layout: Home hero, light library panel, and a two-column lesson page.
 
-Feature flag: AUBIE_PORTAL_LIBRARY_LAYOUT. OFF by default so the live portal is unchanged until a grown-up
-turns it on. "1"/"true"/"on"/"yes" turns it on; "0"/"false"/"off"/"no" turns it off. DEFAULT_ON is the
-one-line switch.
+Feature flag: AUBIE_PORTAL_LIBRARY_LAYOUT. ON by default. "0"/"false"/"off"/"no" still turns it off.
+"1"/"true"/"on"/"yes" turns it on; missing or blank uses DEFAULT_ON.
 
 This is a rearrangement of screens the Institute already has. The gold star A logo, the name
 AUBIEETERNAL Institute, and https://aubieeternal-institute.org are the only brand on these screens.
@@ -14,7 +13,7 @@ import os
 from pathlib import Path
 
 FLAG_ENV = "AUBIE_PORTAL_LIBRARY_LAYOUT"
-DEFAULT_ON = False
+DEFAULT_ON = True
 _aubie_disk_mtime = Path(__file__).stat().st_mtime
 SITE_NAME = "AUBIEETERNAL Institute"
 SITE_URL = "https://aubieeternal-institute.org"

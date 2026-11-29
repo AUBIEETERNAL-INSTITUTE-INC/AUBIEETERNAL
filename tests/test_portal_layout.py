@@ -1,4 +1,4 @@
-"""The Institute library layout (flag AUBIE_PORTAL_LIBRARY_LAYOUT, default off)."""
+"""The Institute library layout (flag AUBIE_PORTAL_LIBRARY_LAYOUT, default on)."""
 
 from __future__ import annotations
 
@@ -63,10 +63,10 @@ def _library():
     lesson_library_ui.render("Lesson Library")
 
 
-def test_flag_is_off_by_default_and_env_can_turn_it_on():
-    assert pl.DEFAULT_ON is False
-    assert pl.enabled({}) is False
-    assert pl.enabled({pl.FLAG_ENV: "  "}) is False
+def test_flag_is_on_by_default_and_env_can_turn_it_off():
+    assert pl.DEFAULT_ON is True
+    assert pl.enabled({}) is True
+    assert pl.enabled({pl.FLAG_ENV: "  "}) is True
     assert pl.FLAG_ENV == "AUBIE_PORTAL_LIBRARY_LAYOUT"
     for on in ("1", "true", "on", "yes", "TRUE"):
         assert pl.enabled({pl.FLAG_ENV: on}) is True
@@ -228,8 +228,8 @@ def test_home_shows_institute_hero_tracks_and_shortcuts(monkeypatch):
     assert all("Grok" not in t and "Ollie" not in t and "University" not in t for t in labels)
 
 
-def test_flag_off_library_is_the_original_list():
-    assert os.environ.get(pl.FLAG_ENV) in (None, "", "0", "false", "off", "no")
+def test_flag_off_library_is_the_original_list(monkeypatch):
+    monkeypatch.setenv(pl.FLAG_ENV, "0")
     at = AppTest.from_function(_library, default_timeout=30).run()
     assert not at.exception, at.exception
     text = _text(at)
