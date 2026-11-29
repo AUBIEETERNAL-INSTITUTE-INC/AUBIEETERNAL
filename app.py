@@ -973,6 +973,21 @@ with st.sidebar:
     if not hasattr(_fp_mod, "verify_grownup"):
         _il_mods.reload(_fp_mod)
     from portal_nav import try_unlock_admin as _pnav_gate_unlock  # grown-up passcode gate for Admin view
+    # The portal re-reads app.py every run but keeps other modules. After a layout merge, a stale
+    # lesson_library_ui would hide the new list, and a stale portal_layout would keep the old DEFAULT_ON.
+    import sys as _sys_mods
+    _ll_live = _sys_mods.modules.get("lesson_library_ui")
+    if _ll_live is not None and not hasattr(_ll_live, "_render_list_layout"):
+        _il_mods.reload(_ll_live)
+    _pl_live = _sys_mods.modules.get("portal_layout")
+    if _pl_live is not None:
+        from pathlib import Path as _pl_guard_path
+        try:
+            _pl_disk = _pl_guard_path(_pl_live.__file__).stat().st_mtime
+        except (OSError, TypeError, AttributeError):
+            _pl_disk = None
+        if _pl_disk is not None and getattr(_pl_live, "_aubie_disk_mtime", None) != _pl_disk:
+            _il_mods.reload(_pl_live)
     # ── Categorized Navigation ────────────────────────────────────────────────
     # Family-facing nav is always shown. Builder / jargon tabs live under
     # "Behind the scenes" and only appear when Admin view is on (default off).
@@ -1217,7 +1232,8 @@ if "Lesson Library" in active:
         import sys as _ll_sys
         from pathlib import Path as _ll_path
         _ll_dir = _ll_path(__file__).resolve().parent
-        _ll_sys.path.insert(0, str(_ll_dir))
+        if str(_ll_dir) not in _ll_sys.path:
+            _ll_sys.path.insert(0, str(_ll_dir))
         _ll_mod = _ll_sys.modules.get("lesson_library_ui")
         if _ll_mod is not None and _ll_path(getattr(_ll_mod, "__file__", "")).resolve().parent != _ll_dir:
             del _ll_sys.modules["lesson_library_ui"]

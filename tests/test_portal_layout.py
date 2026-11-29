@@ -245,3 +245,19 @@ def test_continue_lesson_uses_session_then_progress():
     chosen = lessons[2]
     assert pl.continue_lesson(lessons, {"ll_open": chosen.id}) is chosen
     assert pl.continue_lesson(lessons, {pl.STATE_CONTINUE: chosen.id}) is chosen
+
+
+def test_live_portal_reloads_stale_layout_modules():
+    """The long-running portal keeps imported modules; app.py must reload stale layout copies."""
+    assert 'if _ll_live is not None and not hasattr(_ll_live, "_render_list_layout"):' in APP
+    assert "_il_mods.reload(_ll_live)" in APP
+    assert 'getattr(_pl_live, "_aubie_disk_mtime", None) != _pl_disk' in APP
+    assert "_il_mods.reload(_pl_live)" in APP
+    unlock = "from portal_nav import try_unlock_admin as _pnav_gate_unlock"
+    assert APP.index(unlock) < APP.index("_il_mods.reload(_ll_live)")
+
+
+def test_lesson_library_path_insert_is_guarded():
+    assert "if str(_ll_dir) not in _ll_sys.path:" in APP
+    assert "            _ll_sys.path.insert(0, str(_ll_dir))" in APP
+

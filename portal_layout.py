@@ -15,6 +15,7 @@ from pathlib import Path
 
 FLAG_ENV = "AUBIE_PORTAL_LIBRARY_LAYOUT"
 DEFAULT_ON = False
+_aubie_disk_mtime = Path(__file__).stat().st_mtime
 SITE_NAME = "AUBIEETERNAL Institute"
 SITE_URL = "https://aubieeternal-institute.org"
 TAGLINE = "A free learning program for families."
