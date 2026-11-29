@@ -1,0 +1,76 @@
+{
+ "lesson_id": "intro-python-01",
+ "lesson_md": "lessons/intro-python/lesson-01-first-python-program.md",
+ "steps": [
+  {
+   "id": "q-print-hi", "kind": "quiz", "xp": 5,
+   "prompt": "What does print(\"Hi\") show on the screen?",
+   "choices": ["Hi", "print(\"Hi\")", "\"Hi\" with the quote marks"],
+   "answer": 0,
+   "why": "The quote marks tell Python the words are a message. The quote marks are not shown.",
+   "hint": "Re-read Idea 1. Are the quote marks shown on the screen, or do they only tell Python something?",
+   "source": ["The quote marks are not shown.", "The word `print` tells Python to show something on the screen."]
+  },
+  {
+   "id": "q-coins", "kind": "quiz", "xp": 5,
+   "prompt": "If coins = 7 and then coins = coins + 5, what is in the box called coins?",
+   "choices": ["7", "12", "75"],
+   "answer": 1,
+   "why": "Python works out the right side first, then puts that number back in the box.",
+   "hint": "Python works out the right side of the equals sign first. What is in coins before that line runs?",
+   "never_say": ["12", "twelve"],
+   "source": ["Python works out the right side first (7 plus 5 is 12), then puts 12 in the box."]
+  },
+  {
+   "id": "m-words", "kind": "match", "xp": 10,
+   "prompt": "Match each Python word to its job.",
+   "pairs": [["print", "Shows something on the screen"], ["def", "Starts making a helper"], ["return", "Hands the answer back"]],
+   "hint": "Look at Idea 1 and Idea 3. One word shows things, one word makes a helper, and one word hands something back.",
+   "source": ["The word `print` tells Python to show something on the screen.", "The word `def` means \"I am making a helper\".", "It hands the answer back to whoever used the function."]
+  },
+  {
+   "id": "s-right-side", "kind": "sort", "xp": 10,
+   "prompt": "Tap what Python does with coins = coins + 5 in the right order (coins already holds 7).",
+   "order": ["Look at what is in coins right now (7)", "Work out the right side: 7 plus 5 is 12", "Put 12 back in the box called coins"],
+   "hint": "Python always works out the right side of the equals sign before it changes the box.",
+   "source": ["Python works out the right side first (7 plus 5 is 12), then puts 12 in the box."]
+  },
+  {
+   "id": "ch-triple", "kind": "challenge", "xp": 15,
+   "prompt": "Mini challenge: make a new helper, like double, that multiplies by 3.",
+   "hint": "Start from the double helper in the reading. Which number would you change?",
+   "source": ["def double(n):", "Now `double(4)` gives back 8."],
+   "exercise": {
+    "id": "ch-triple",
+    "concept": "a function is a small helper you make",
+    "title": "Triple helper",
+    "prompt": "Make a helper called triple. It takes one number n and gives back that number times 3. Use return to hand the answer back.",
+    "starter": "def triple(n):\n    # give back n times 3\n    pass\n",
+    "solution": "def triple(n):\n    return n * 3\n",
+    "tests": [
+     {"id": "four", "kind": "call", "call": "triple(4)", "expect": 12, "feedback": "triple(4) should give back 12. Did you use return?"},
+     {"id": "zero", "kind": "call", "call": "triple(0)", "expect": 0, "feedback": "triple(0) should give back 0."},
+     {"id": "two", "kind": "call", "call": "triple(2)", "expect": 6, "feedback": "triple(2) should give back 6."}
+    ]
+   }
+  },
+  {
+   "id": "ch-token-box", "kind": "challenge", "xp": 15,
+   "prompt": "Mini challenge: change what is in a labeled box using what is already in it.",
+   "hint": "Use the same pattern as coins = coins + 5 in the reading, with a new box name.",
+   "source": ["You can change what is in the box using what is already in it.", "Pretend coins are fine to practice with; nothing here is real money."],
+   "exercise": {
+    "id": "ch-token-box",
+    "concept": "a variable is a labeled box",
+    "title": "Token box",
+    "prompt": "Make a variable called tokens that holds 3. Then add 4 more using tokens itself, and print tokens. The screen should show 7. These are pretend tokens.",
+    "starter": "# 1. tokens holds 3\n# 2. put tokens + 4 back in the box\n# 3. print tokens\n",
+    "solution": "tokens = 3\ntokens = tokens + 4\nprint(tokens)\n",
+    "tests": [
+     {"id": "shows-7", "kind": "stdout", "expect": "7", "feedback": "The screen should show 7. Did you print tokens at the end?"},
+     {"id": "box-holds-7", "kind": "call", "call": "tokens", "expect": 7, "feedback": "After your code runs, the box called tokens should hold 7."}
+    ]
+   }
+  }
+ ]
+}

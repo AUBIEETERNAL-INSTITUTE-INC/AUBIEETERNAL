@@ -1,0 +1,39 @@
+{
+ "lesson_id": "what-is-money-01",
+ "lesson_md": "lessons/what-is-money/lesson-01-what-money-is.md",
+ "steps": [
+  {
+   "id": "q-three-jobs", "kind": "quiz", "xp": 5,
+   "prompt": "Which list shows the three everyday jobs money does?",
+   "choices": ["You can pay with it, measure with it, and save it for later", "It spoils, it melts, and it disappears", "It is only coins, only bills, and only shells"],
+   "answer": 0,
+   "why": "The lesson says money does three everyday jobs: you can pay with it, measure prices with it, and save it for later.",
+   "hint": "Find the part of the reading that says money does three everyday jobs. One is about trading, one is about prices, and one is about another day.",
+   "source": ["Money does three everyday jobs", "You can pay with it.", "You can measure with it.", "You can save it for later."]
+  },
+  {
+   "id": "q-missing-match", "kind": "quiz", "xp": 5,
+   "prompt": "Maya has lemonade and wants stickers. Jordan has stickers but wants a soccer ball. Why can't they trade straight away?",
+   "choices": ["Jordan does not want lemonade, so the match is missing", "Stickers are not allowed in trades", "Maya has too much lemonade"],
+   "answer": 0,
+   "why": "Both people have to want what the other has. Jordan wants a soccer ball, not lemonade, so the match is missing.",
+   "hint": "Ask: what does Jordan want? Does Maya have it?",
+   "never_say": ["does not want lemonade"],
+   "source": ["Jordan does **not** want lemonade. Jordan wants a soccer ball.", "Maya and Jordan cannot make a direct trade."]
+  },
+  {
+   "id": "m-weak-spot", "kind": "match", "xp": 10,
+   "prompt": "Each thing below is weak at one job that useful money needs. Match each thing to what it is weak at.",
+   "pairs": [["A sandwich", "Durable (it does not keep well)"], ["A cow", "Divisible (hard to split into small amounts)"], ["A private IOU only one friend will take", "Widely accepted (few people will take it)"]],
+   "hint": "Think about each thing for a week. Which one would spoil? Which one is hard to cut into small pieces? Which one would most people say no to?",
+   "source": ["A sandwich is great for lunch, but it does not keep well", "A cow is not easily divided.", "a private IOU only one friend will take (not widely accepted)"]
+  },
+  {
+   "id": "s-trade-story", "kind": "sort", "xp": 10,
+   "prompt": "Tap the steps of Maya's sticker story in the order they happen.",
+   "order": ["Maya and Jordan cannot trade lemonade for stickers", "Sam pays Maya 2 pretend tokens for a cup of lemonade", "Maya pays Jordan 2 tokens and gets the stickers", "Jordan keeps the 2 tokens toward the soccer ball"],
+   "hint": "Maya needs tokens before she can pay for the stickers. Where do her first tokens come from?",
+   "source": ["Maya and Jordan cannot make a direct trade.", "Sam wants lemonade and will pay **2 pretend tokens**.", "Maya pays Jordan 2 tokens and gets the stickers.", "Jordan could **save** the 2 tokens toward the ball."]
+  }
+ ]
+}

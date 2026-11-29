@@ -10,6 +10,8 @@ import streamlit as st
 
 import lesson_library as ll
 import lesson_tutor as lt
+import lesson_interactive
+import lesson_interactive_ui
 from coding_editor import ui as coding_ui
 
 TITLE = "Lesson Library"
@@ -106,6 +108,12 @@ def _render_lesson(lesson: ll.Lesson) -> None:
     except ll.LessonLibraryError:
         st.warning("This lesson's reading could not be loaded right now.")
         return
+    if lesson_interactive.enabled():
+        st.divider()
+        try:
+            lesson_interactive_ui.render(lesson, _limiter())
+        except Exception:  # noqa: BLE001 - the activities must never hide the reading or the tutor
+            st.warning(lesson_interactive_ui.NOTE_UNAVAILABLE)
     st.divider()
     coding_ui.render_practice(lesson)
     st.divider()
@@ -126,6 +134,8 @@ def render(active: str = "") -> None:
             st.session_state[_STATE_PROGRESS] = False
             st.rerun()
         coding_ui.render_family_progress(lessons)
+        if lesson_interactive.enabled():
+            lesson_interactive_ui.render_badges()
     elif chosen is None:
         st.caption(NOTE_EDUCATION)
         _render_list(lessons)

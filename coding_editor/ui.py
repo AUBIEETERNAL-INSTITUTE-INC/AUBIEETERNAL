@@ -47,19 +47,25 @@ def accept_run(value, lesson_id: str, exercises: list[dict], seen: set, *, path:
     return progress.record_attempt(lesson_id, value["exercise"], value["passed"], value["total"], path=path)
 
 
-def render_practice(lesson) -> None:
-    """The editor + Run button for a lesson that has exercises. Does nothing for lessons without any."""
-    try:
-        exercises = ex.for_lesson(lesson.id)
-    except ex.ExerciseError:
-        st.warning(NOTE_UNAVAILABLE)
-        return
+def render_practice(lesson, exercises: list[dict] | None = None, *, key_suffix: str = "",
+                    heading: str = "Practice coding") -> None:
+    """The editor + Run button for a lesson that has exercises. Does nothing for lessons without any.
+
+    ``exercises`` lets the interactive lesson steps reuse this SAME in-browser component and progress log for a
+    mini challenge (already validated by the caller); by default the lesson's own exercise file is used."""
+    if exercises is None:
+        try:
+            exercises = ex.for_lesson(lesson.id)
+        except ex.ExerciseError:
+            st.warning(NOTE_UNAVAILABLE)
+            return
     if not exercises:
         return
-    st.subheader("Practice coding")
+    if heading:
+        st.subheader(heading)
     st.caption(NOTE_LOCAL)
     value = _get_component()(lesson_id=lesson.id, exercises=ex.client_payload(exercises),
-                             key=f"cl_editor_{lesson.id}", default=None)
+                             key=f"cl_editor_{lesson.id}{key_suffix}", default=None)
     seen = st.session_state.setdefault(_STATE_SEEN, set())
     try:
         accept_run(value, lesson.id, exercises, seen)

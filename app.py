@@ -990,6 +990,7 @@ with st.sidebar:
         "🎮 Games": [
             "🃏 Flash Cards",
             "🌊 Cash Flow Quest",
+            "🎲 Family Games",
             "🦅 Sovereign Life",
             "💰 Sovereign Cashflow",
             "🔧 Sovereign Builder",
@@ -7645,6 +7646,14 @@ if "Cash Flow Quest" in active:
     except Exception as _e_cfq:
         st.error(f"Cash Flow Quest error: {_e_cfq}")
         import traceback; st.code(traceback.format_exc())
+
+
+if "Family Games" in active:
+    try:
+        import family_games_ui
+        family_games_ui.render(active)
+    except Exception:
+        st.error("Family Games are not available right now. Please try again later.")
 
 
 if "Sovereign Life" in active:
