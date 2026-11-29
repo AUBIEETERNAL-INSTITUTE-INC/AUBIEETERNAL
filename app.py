@@ -1007,8 +1007,6 @@ with st.sidebar:
             "📈 Parent Dashboard",
             "👵 Grandparent Wisdom",
             "👑 Family Dynasty",
-            "💬 Family Messaging",
-            "👥 Family Groups",
         ],
         "📚 Grokipedia": [
             "📚 Grokipedia",
@@ -1020,6 +1018,9 @@ with st.sidebar:
 
     _NAV_BEHIND = {
         "🛠️ Behind the scenes": [
+            # Grown-up only: messaging between families (Nostr). Kid view cannot open these (see portal_nav).
+            "💬 Family Messaging",
+            "👥 Family Groups",
             # Models & labs
             "🤖 AI Models",
             "🧠 Memory Palace",
@@ -1202,6 +1203,10 @@ else:
 st.markdown("<br>", unsafe_allow_html=True)
 
 active = st.session_state.active_tab
+import portal_nav as _pnav_gate  # grown-up gate: family messaging pages need Admin view (also blocks ?tab= links)
+if _pnav_gate.grownup_only(active) and not st.session_state.get("admin_view"):
+    st.info("This page is for grown-ups. A grown-up can turn on Admin view in the sidebar to open it.")
+    active = _pnav_gate.BLOCKED_ROUTE
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB: LESSON LIBRARY (separate module; app.py stays thin)

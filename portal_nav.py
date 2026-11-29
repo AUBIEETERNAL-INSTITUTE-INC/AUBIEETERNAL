@@ -58,8 +58,6 @@ GROUPS: dict[str, list[str]] = {
         "🧬 Family Lattice",
         "👵 Grandparent Wisdom",
         "👑 Family Dynasty",
-        "💬 Family Messaging",
-        "👥 Family Groups",
         "🏫 Community Mode",
     ],
     "🧭 Help": [
@@ -84,6 +82,13 @@ LABELS: dict[str, str] = {
     "🏫 Community Mode": "🏘️ Community Mode",
 }
 
+# Grown-up only: messaging between families (Nostr). These live in "Behind the scenes" (Admin view) and are
+# never placed in a family group, even if an older family dict still lists them. app.py also blocks the routes
+# (including ?tab= links) unless Admin view is on.
+GROWNUP_ONLY = ("💬 Family Messaging", "👥 Family Groups")
+GROWNUP_ONLY_ROUTES = ("Family Messaging", "Family Groups", "Family Messages")
+BLOCKED_ROUTE = "__grown_up_only__"
+
 # Pages reachable today only through a ?tab= link (no sidebar button). Kept here so the plan and tests see them.
 DEEP_LINK_ONLY = ("Family Messages", "Lattice Feed", "Legal HUD", "Swarm Evolution")
 
@@ -100,6 +105,11 @@ def route_name(entry: str) -> str:
     return entry.split(" ", 1)[1] if " " in entry else entry
 
 
+def grownup_only(active: str) -> bool:
+    """True when the active page is a grown-up-only messaging page (same substring match app.py routes use)."""
+    return any(r in (active or "") for r in GROWNUP_ONLY_ROUTES)
+
+
 def friendly_label(entry: str) -> str:
     return LABELS.get(entry, entry)
 
@@ -109,7 +119,7 @@ def grouped_categories(family: dict[str, list[str]], behind: dict[str, list[str]
     live = []
     for tabs in family.values():
         for t in tabs:
-            if t not in live:
+            if t not in live and t not in GROWNUP_ONLY:
                 live.append(t)
     behind_entries = {t for tabs in (behind or {}).values() for t in tabs}
     out: dict[str, list[str]] = {}
