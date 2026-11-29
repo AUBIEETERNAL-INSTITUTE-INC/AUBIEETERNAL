@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Aubie protects your child's privacy · AUBIEETERNAL Institute</title>
+<meta name="description" content="A short, plain guide for parents: what the free AUBIEETERNAL learning program stores, where it stays, and what is still coming." />
+<link rel="canonical" href="https://aubieeternal-institute.org/privacy.html" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="assets/pwa/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon-180.png" />
+<meta property="og:title" content="How Aubie protects your child's privacy" />
+<meta property="og:url" content="https://aubieeternal-institute.org/privacy.html" />
+<meta property="og:image" content="https://aubieeternal-institute.org/assets/share.jpg" />
+<style>
+:root{--bg:#060a0e;--bg2:#0b1520;--card:#0e1c2a;--border:rgba(0,201,255,0.14);--cyan:#00c9ff;--gold:#ffaa00;--green:#00e676;--text:#cde0ef;--muted:#94acc0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 32px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.logo{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--cyan);text-decoration:none}
+.logo em{color:var(--gold);font-style:normal}
+header.top nav a{margin-left:14px;font-size:14px}
+main{max-width:780px;margin:0 auto;padding:48px 24px 64px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;color:#fff;margin:0 0 12px}
+h2{font-size:22px;color:#fff;margin:36px 0 8px}
+h3{font-size:17px;color:#fff;margin:24px 0 6px}
+p,li{color:var(--text)}
+.lead{color:var(--muted);font-size:17px}
+.tag{display:inline-block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.06em;padding:1px 8px;border-radius:4px;margin-right:6px}
+.true{color:var(--green);border:1px solid rgba(0,230,118,.4)}
+.soon{color:var(--gold);border:1px solid rgba(255,170,0,.4)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card);color:#fff}
+code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.9em;background:var(--card);padding:1px 5px;border-radius:4px}
+footer{border-top:1px solid var(--border);background:var(--bg2);padding:32px 24px;text-align:center;font-size:13px;color:var(--muted)}
+footer p{margin:6px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">AUBIE<em>ETERNAL</em> · INSTITUTE</a>
+  <nav aria-label="Site">
+    <a href="./">Home</a><a href="./#self-hosted">Run it yourself</a><a href="aubie_ai_builds.html">Example builds</a><a href="./#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<!-- Web version of docs/PARENT_PRIVACY.md (the portal reads that file). Keep the two in step. -->
+<h1>How Aubie protects your child's privacy</h1>
+<p class="lead">A short, plain guide for parents. No scare talk. No legal fine print.</p>
+
+<h2>The short version</h2>
+<p>Aubie is meant to help your child learn <strong>on your own computer</strong>. We do not sell data. We do not build ads. We do not score your child's personality.</p>
+<p>Below, each promise is marked <span class="tag true">True today</span> (what the software actually does now) or <span class="tag soon">Coming soon</span> (designed, not fully built yet).</p>
+
+<h2>What is stored today <span class="tag true">True today</span></h2>
+<p>On a typical home install, learning progress lives in local files in the install's <code>families/</code> data folder. For each family account that can include:</p>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><td>XP, level, badges, streaks, quests done</td><td><code>families/&lt;id&gt;.json</code></td><td>Progress game stats</td></tr>
+<tr><td>Optional Memory Palace notes</td><td>same file, <code>memory_palace</code> list</td><td>Topic, short text, tags and time — only if something was saved</td></tr>
+<tr><td>Model and thinking preferences</td><td>same file</td><td>Which local model to use</td></tr>
+<tr><td>Live chat in Ask Aubie</td><td><strong>browser session only</strong></td><td>Clears when you close or refresh; not a permanent transcript store</td></tr>
+<tr><td>Family name and kid display name</td><td><code>family_registry.json</code></td><td>Needed to log in</td></tr>
+</tbody>
+</table>
+<p><strong>Not stored today as a permanent kid profile:</strong> full chat transcripts, emotion scores, personality scores, or ad IDs.</p>
+<p>Other Institute files on the machine (swarm logs, curriculum drafts and so on) are about the <strong>system</strong>, not a child's private chat. "Learning record" features (informal progress records, not official transcripts), if used, are separate records you choose to generate — not chat logs.</p>
+
+<h2>Our principles</h2>
+<h3>1. Stays on your computer</h3>
+<p><span class="tag true">True today</span> for family learning data: progress and Memory Palace notes are written on the local machine, not to a cloud AI vendor for training.</p>
+<p><span class="tag soon">Coming soon</span> a clearer one-screen export and delete for everything Aubie ever wrote about your child, including any future lesson memory fields.</p>
+<h3>2. Keep the minimum</h3>
+<p><span class="tag soon">Coming soon</span> per lesson, keep only four learning facts — last miss, help level, mastery score, one verified check — and delete raw chat after a set number of days.</p>
+<p><span class="tag true">True today</span> we do not yet enforce that four-field lesson memory. What exists is XP and progress, plus optional Memory Palace notes (which can be longer than four fields if someone saved them).</p>
+<h3>3. Parents see progress, not private transcripts</h3>
+<p><span class="tag true">True today</span> Parent Dashboard-style views show progress (XP, lessons, badges). Chat is session-based, so there is no permanent chat transcript library for parents to scroll.</p>
+<p><span class="tag soon">Coming soon</span> simple progress summaries that never include personality or emotion scores (we do not compute those today either).</p>
+<h3>4. Opt-in, visible, deletable</h3>
+<p><span class="tag true">True today</span> (partial): families create accounts locally; Memory Palace entries can be browsed in the portal.</p>
+<p><span class="tag soon">Coming soon</span> one parent button to delete all saved child learning data, and a kid-facing page, "What Aubie remembers about me."</p>
+<h3>5. Never for ads, ranking, or sharing without consent</h3>
+<p><span class="tag true">True today</span> the portal does not include ad SDKs or child ranking for advertisers. The open-source code is public; <strong>your family's local files are not uploaded by that fact alone</strong>.</p>
+<p><span class="tag soon">Coming soon</span> explicit consent gates before any optional share (for example, publishing a story you choose to share).</p>
+
+<h2>Kid view — "What Aubie remembers about me" <span class="tag soon">Coming soon</span></h2>
+<p>The idea: a simple screen your child can open that lists only the saved learning facts and notes, in kid language, with nothing creepy.</p>
+
+<h2>If you want something deleted today</h2>
+<ol>
+<li>Open the family account on your computer.</li>
+<li>Clear or edit Memory Palace notes in the portal.</li>
+<li>Remove or reset the family file in the local <code>families/</code> data folder if you want a full wipe (advanced).</li>
+</ol>
+<p><span class="tag soon">Coming soon</span> a single "Delete my child's Aubie data" button that does this safely.</p>
+
+<h2>Questions</h2>
+<p>See <strong>Getting help</strong> in the portal, or email <a href="mailto:aubieeternal_institute@pm.me">aubieeternal_institute@pm.me</a>. We would rather answer a privacy question twice than leave a parent guessing.</p>
+</main>
+<footer>
+  <p>AUBIEETERNAL INSTITUTE, INC. · Florida Not For Profit Corporation · Englewood, FL</p>
+  <p><a href="mailto:aubieeternal_institute@pm.me">aubieeternal_institute@pm.me</a> · <a href="privacy.html">Privacy for parents</a> · <a href="https://aubieeternal-institute.org/">aubieeternal-institute.org</a></p>
+</footer>
+</body>
+</html>

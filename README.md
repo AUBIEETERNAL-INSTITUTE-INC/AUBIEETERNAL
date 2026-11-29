@@ -25,6 +25,16 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ---
 
+## What's new
+
+**Nov 29, 2026: website fixes from the November site audit**
+
+- One homepage. `index.html` is now the Institute homepage, with the "Run it yourself" download steps and a contact section on the same page. `aubie_homepage.html` forwards to it, so old links still work.
+- Search and sharing: each public page has a canonical link to aubieeternal-institute.org, matching title, description and share tags, and EducationalOrganization structured data. New `robots.txt`, `sitemap.xml`, `favicon.ico` and a friendly `404.html`.
+- Parents' privacy guide as a web page: `privacy.html` (the web copy of `docs/PARENT_PRIVACY.md`).
+- Easier to read: lighter grey text that meets WCAG AA contrast, underlined footer links, and no Google Fonts download, so pages show sooner and visitors' browsers make no request to Google for fonts.
+- Pointing aubieeternal-institute.org at these pages is a DNS and GitHub Pages settings step, not part of this change.
+
 ## Who This Is For
 
 A 7-year-old in an orphanage with a donated laptop. A teenager who dropped out. A parent learning alongside their kids. A PhD student going deeper than their university allows. A community center that wants real education for free. Works on any device. **Fully offline after one-time setup.**
