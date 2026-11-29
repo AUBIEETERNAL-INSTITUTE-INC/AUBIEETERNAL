@@ -36,7 +36,9 @@ def test_list_shows_the_three_lessons_grouped_with_filters_and_the_education_not
     text = _text(at)
     assert "Lesson Library" in text and "What is Money" in text and "education, not financial advice" in text
     assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * 5   # 3 money lessons + 1 coding lesson + 1 Digital Safety lesson
-    assert list(at.radio[0].options) == ["All", "Younger learners", "Older stretch notes"]
+    radios = {r.label: list(r.options) for r in at.radio}
+    assert radios["Show lessons for"] == ["All", "Younger learners", "Older stretch notes"]
+    assert radios["Tracks"][0] == "All" and "What is Money" in radios["Tracks"]
     for label in ("Lesson 1:", "Lesson 2:", "Lesson 4:"):
         assert label in text
     assert "Lesson 3" not in text and "aubieeternal-institute.org" in text
@@ -50,7 +52,8 @@ def test_a_lesson_page_has_the_video_the_reading_and_the_tutor_box_with_its_note
     assert "Ask the tutor" in text and "This tutor can only help with this lesson." in text
     assert "education, not financial advice" in text and "not a person" in text and "not for emergencies" in text
     assert "don't type names" in text
-    assert [e.label for e in at.expander][:2] == ["Read: for younger learners", "Read: for the grown-up guide"]
+    labels = [e.label for e in at.expander]
+    assert "Read: for younger learners" in labels and "Read: for the grown-up guide" in labels
     assert at.text_area(key="ll_q_what-is-money-01").max_chars == lt.MAX_CHARS
     assert any(b.label == "Ask" for b in at.button) and any(b.label.endswith("All lessons") for b in at.button)
     assert len(at.get("video")) == 1

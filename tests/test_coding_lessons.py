@@ -319,22 +319,35 @@ def _text(at):
     return "\n".join(parts + [e.proto.text for e in at.get("progress")])
 
 
+def _show_practice(at):
+    """The default-on library layout keeps the coding editor in the Practice mode."""
+    next(r for r in at.radio if r.label == "Show this part").set_value("Practice").run()
+    assert not at.exception, at.exception
+    return at
+
+
 def test_the_coding_lesson_page_has_the_editor_the_reading_and_the_tutor_box(private):
     at = AppTest.from_function(_lesson_page, default_timeout=30).run()
     at.button(key=f"ll_open_{LESSON_ID}").click().run()
     assert not at.exception, at.exception
+    assert "Ask the tutor" in _text(at)
+    assert "not financial advice" not in _text(at)                    # the money note belongs to the money lessons only
+    assert not at.get("video")
+    assert at.text_area(key=f"ll_q_{LESSON_ID}") is not None
+    at = _show_practice(at)
     text = _text(at)
     assert "Practice coding" in text and "never sent anywhere" in text and "Ask the tutor" in text
     assert "Finished 0 of 3 exercises" in text
-    assert "not financial advice" not in text                    # the money note belongs to the money lessons only
-    assert not at.get("video")
+    assert "not financial advice" not in text
     assert at.text_area(key=f"ll_q_{LESSON_ID}") is not None
 
 
 def test_money_lessons_get_no_coding_section(private):
     at = AppTest.from_function(_lesson_page, default_timeout=30).run()
     at.button(key="ll_open_what-is-money-01").click().run()
-    assert "Practice coding" not in _text(at) and len(at.get("video")) == 1
+    assert len(at.get("video")) == 1
+    at = _show_practice(at)
+    assert "Practice coding" not in _text(at)
 
 
 def test_family_progress_shows_completion_with_no_personal_data(private):

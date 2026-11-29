@@ -427,8 +427,15 @@ def _open(lesson_id):
     return at
 
 
+def _show_practice(at):
+    """Practice and Read are separate modes in the default-on library layout."""
+    next(r for r in at.radio if r.label == "Show this part").set_value("Practice").run()
+    assert not at.exception, at.exception
+    return at
+
+
 def test_the_lesson_page_shows_the_steps_and_a_quiz_gives_instant_feedback(private):
-    at = _open("what-is-money-02")
+    at = _show_practice(_open("what-is-money-02"))
     assert "Try it" in _text(at) and "0 of 5 steps done" in str([p.proto.text for p in at.get("progress")])
     step = pack("what-is-money-02").step("q-positive")
     radio = at.radio(key="li_pick_what-is-money-02_q-positive")
@@ -441,7 +448,7 @@ def test_the_lesson_page_shows_the_steps_and_a_quiz_gives_instant_feedback(priva
 
 
 def test_a_wrong_quiz_answer_is_explained_and_not_saved(private):
-    at = _open("what-is-money-02")
+    at = _show_practice(_open("what-is-money-02"))
     at.radio(key="li_pick_what-is-money-02_q-positive").set_value("Negative").run()
     at.button(key="li_check_what-is-money-02_q-positive").click().run()
     assert any(e.value.startswith("Not quite yet.") for e in at.info)
@@ -449,14 +456,14 @@ def test_a_wrong_quiz_answer_is_explained_and_not_saved(private):
 
 
 def test_match_and_sort_work_with_plain_widgets(private):
-    at = _open("what-is-money-02")
+    at = _show_practice(_open("what-is-money-02"))
     step = pack("what-is-money-02").step("m-bathtub")
     for i, (_, right) in enumerate(step["pairs"]):
         at.selectbox(key=f"li_m{i}_what-is-money-02_m-bathtub").set_value(right)
     at.run()
     at.button(key="li_check_what-is-money-02_m-bathtub").click().run()
     assert any(e.value == "Every match fits the lesson." for e in at.success)
-    at2 = _open("what-is-money-04")
+    at2 = _show_practice(_open("what-is-money-04"))
     s = pack("what-is-money-04").step("s-extra-notes")
     at2.multiselect(key="li_order_what-is-money-04_s-extra-notes").set_value(s["order"]).run()
     at2.button(key="li_check_what-is-money-04_s-extra-notes").click().run()
@@ -465,7 +472,7 @@ def test_match_and_sort_work_with_plain_widgets(private):
 
 def test_a_hint_button_with_the_model_off_shows_the_authored_hint(private, monkeypatch):
     monkeypatch.setattr(lt, "ollama_chat", lambda *a, **k: (_ for _ in ()).throw(ConnectionError("off")))
-    at = _open("what-is-money-02")
+    at = _show_practice(_open("what-is-money-02"))
     at.button(key="li_hint_what-is-money-02_m-bathtub_btn").click().run()
     assert not at.exception, at.exception
     step = pack("what-is-money-02").step("m-bathtub")
@@ -474,7 +481,7 @@ def test_a_hint_button_with_the_model_off_shows_the_authored_hint(private, monke
 
 def test_the_flag_off_hides_the_steps_and_keeps_the_rest(private, monkeypatch):
     monkeypatch.setenv(li.FLAG_ENV, "0")
-    at = _open("what-is-money-02")
+    at = _show_practice(_open("what-is-money-02"))
     text = _text(at)
     assert "Try it" not in text and "Ask the tutor" in text
 
@@ -488,7 +495,7 @@ def test_family_progress_shows_badges_and_lesson_xp(private):
 
 
 def test_the_coding_lesson_keeps_its_practice_and_adds_challenges(private):
-    at = _open("intro-python-01")
+    at = _show_practice(_open("intro-python-01"))
     text = _text(at)
     assert "Practice coding" in text and "Finished 0 of 3 exercises" in text and "Finished 0 of 2 exercises" in text
     assert "Mini challenge" in text
@@ -540,9 +547,13 @@ def test_the_other_lessons_keep_their_old_labels():
 def test_the_digital_safety_page_shows_reading_steps_and_its_own_note(private):
     at = _open(DS)
     text = _text(at)
-    assert "Try it" in text and "not legal or technical support" in text and "not financial advice" not in text
-    assert [e.label for e in at.expander][:3] == ["Read: for the whole family", "Read: app-by-app guides", "Read: for the grown-up guide"]
+    assert "not legal or technical support" in text and "not financial advice" not in text
+    labels = [e.label for e in at.expander]
+    assert "Read: for the whole family" in labels and "Read: app-by-app guides" in labels
+    assert "Read: for the grown-up guide" in labels
     assert not at.get("video")
+    at = _show_practice(at)
+    assert "Try it" in _text(at)
     step = pack(DS).step("q-rush-message")
     at.radio(key=f"li_pick_{DS}_q-rush-message").set_value(step["choices"][0]).run()
     at.button(key=f"li_check_{DS}_q-rush-message").click().run()
@@ -616,7 +627,7 @@ def test_the_parent_hud_shows_lesson_library_progress(fam, monkeypatch):
 
 def test_finishing_a_step_on_the_page_counts_in_family_progress(private):
     import family_profiles
-    at = _open("what-is-money-02")
+    at = _show_practice(_open("what-is-money-02"))
     step = pack("what-is-money-02").step("q-positive")
     at.radio(key="li_pick_what-is-money-02_q-positive").set_value(step["choices"][step["answer"]]).run()
     at.button(key="li_check_what-is-money-02_q-positive").click().run()
