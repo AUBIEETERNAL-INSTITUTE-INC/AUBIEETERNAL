@@ -96,11 +96,13 @@ def test_labels_only_rename_known_entries():
 
 
 # ---- flag ----
-def test_flag_is_off_by_default_and_parses():
-    assert portal_nav.DEFAULT_ON is False
-    assert portal_nav.grouped_nav_enabled({}) is False
+def test_flag_is_on_by_default_and_env_can_turn_it_off():
+    assert portal_nav.DEFAULT_ON is True
+    assert portal_nav.grouped_nav_enabled({}) is True
+    assert portal_nav.grouped_nav_enabled({"AUBIE_PORTAL_GROUPED_NAV": "  "}) is True
     assert portal_nav.grouped_nav_enabled({"AUBIE_PORTAL_GROUPED_NAV": "1"}) is True
-    assert portal_nav.grouped_nav_enabled({"AUBIE_PORTAL_GROUPED_NAV": "off"}) is False
+    for off in ("0", "false", "off", "no", "OFF"):
+        assert portal_nav.grouped_nav_enabled({"AUBIE_PORTAL_GROUPED_NAV": off}) is False
 
 
 def test_app_hooks_are_behind_the_flag_and_old_nav_is_untouched():

@@ -7,7 +7,8 @@ into six plain groups (Home, Learn, Play, Progress, Family, Help) and gives a fe
 Nothing is removed: every page name app.py knows keeps its route, so ?tab= links and old buttons still work.
 Any page this table does not know about lands in "More" at run time, so a new page can never vanish.
 
-Feature flag: AUBIE_PORTAL_GROUPED_NAV ("1"/"true"/"on" turns it on). DEFAULT_ON is the one-line switch.
+Feature flag: AUBIE_PORTAL_GROUPED_NAV. ON by default (Matthew, 2026-11-29); "0"/"false"/"off"/"no" turns it off.
+DEFAULT_ON is the one-line switch.
 Pure data and pure functions: no file, network or process access.
 """
 from __future__ import annotations
@@ -15,7 +16,7 @@ from __future__ import annotations
 import os
 
 FLAG_ENV = "AUBIE_PORTAL_GROUPED_NAV"
-DEFAULT_ON = False
+DEFAULT_ON = True
 
 # New page added by the campus prototype (rendered by campus_ui.py when the flag is on).
 CAMPUS_TAB = "🧭 Campus Map"
@@ -97,7 +98,7 @@ def grouped_nav_enabled(environ: dict | None = None) -> bool:
     raw = (os.environ if environ is None else environ).get(FLAG_ENV)
     if raw is None or not raw.strip():
         return DEFAULT_ON
-    return raw.strip().lower() in {"1", "true", "on", "yes"}
+    return raw.strip().lower() not in {"0", "false", "off", "no"}
 
 
 def route_name(entry: str) -> str:
