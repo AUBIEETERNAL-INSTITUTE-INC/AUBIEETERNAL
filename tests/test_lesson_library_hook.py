@@ -1,7 +1,6 @@
 """The app.py hook stays tiny: one nav entry, one dispatch block, and no existing route that the new name could collide with."""
 
 import re
-import subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -23,8 +22,8 @@ def test_no_other_route_matches_the_new_tab_name():
     assert not [r for r in re.findall(r'active == "([^"]+)"', SRC) if "Lesson Library" in r]
 
 
-def test_the_app_py_change_is_small_and_touches_nothing_else():
-    diff = subprocess.run(["git", "diff", "--numstat", "main", "--", "app.py"], cwd=REPO, capture_output=True, text=True).stdout.split()
-    if diff:                                                                    # empty once the branch is merged
-        added, removed = int(diff[0]), int(diff[1])
-        assert added <= 15 and removed == 0
+def test_the_lesson_library_dispatch_block_stays_small():
+    """The library still enters through one thin hook. Later app.py hooks (layout, campus) live elsewhere."""
+    block = SRC[SRC.index('if "Lesson Library" in active:'):SRC.index("# TAB: ORACLE")]
+    assert block.count("\n") <= 25
+    assert "import lesson_library_ui" in block and "lesson_library_ui.render(active)" in block

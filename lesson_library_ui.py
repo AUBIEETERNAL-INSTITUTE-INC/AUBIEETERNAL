@@ -13,6 +13,7 @@ import lesson_tutor as lt
 import lesson_interactive
 import lesson_interactive_ui
 from coding_editor import ui as coding_ui
+import portal_layout
 
 TITLE = "Lesson Library"
 NOTE_EDUCATION = "This is education, not financial advice. All money in these lessons is pretend."
@@ -39,7 +40,16 @@ def _limiter() -> lt.RateLimiter:
     return st.session_state[_STATE_LIMITER]
 
 
+def _open_lesson(lesson_id: str) -> None:
+    st.session_state[_STATE_OPEN] = lesson_id
+    st.session_state[portal_layout.STATE_CONTINUE] = lesson_id
+    st.rerun()
+
+
 def _render_list(lessons: list[ll.Lesson]) -> None:
+    if portal_layout.enabled():
+        _render_list_layout(lessons)
+        return
     if st.button("Family progress", key="ll_progress_btn"):
         st.session_state[_STATE_PROGRESS] = True
         st.rerun()
@@ -58,6 +68,50 @@ def _render_list(lessons: list[ll.Lesson]) -> None:
                 if st.button("Open lesson", key=f"ll_open_{lesson.id}"):
                     st.session_state[_STATE_OPEN] = lesson.id
                     st.rerun()
+
+
+def _render_filters(lessons: list[ll.Lesson]) -> None:
+    """Track chips, age-band chips, and the search box. Mounted on every library view so the keys stay live."""
+    series = [portal_layout.ALL_TRACKS] + list(dict.fromkeys(item.series for item in lessons))
+    st.radio("Tracks", series, horizontal=True, key=portal_layout.STATE_TRACK)
+    st.radio("Show lessons for", ll.FILTERS, horizontal=True, key=_STATE_BAND)
+    st.text_input("Find a lesson", key=portal_layout.STATE_SEARCH, placeholder="Search by title or track")
+
+
+def _render_list_layout(lessons: list[ll.Lesson]) -> None:
+    head, action = st.columns([3, 1])
+    with action:
+        if st.button("Family progress", key="ll_progress_btn"):
+            st.session_state[_STATE_PROGRESS] = True
+            st.rerun()
+    _render_filters(lessons)
+    track = st.session_state.get(portal_layout.STATE_TRACK) or portal_layout.ALL_TRACKS
+    band = st.session_state.get(_STATE_BAND) or ll.FILTERS[0]
+    query = st.session_state.get(portal_layout.STATE_SEARCH) or ""
+    shown = portal_layout.search_lessons(
+        portal_layout.filter_track(ll.filter_lessons(lessons, band), track),
+        query,
+    )
+    if not shown:
+        st.info("No lessons match that filter yet.")
+        return
+    for series_name in dict.fromkeys(item.series for item in shown):
+        st.subheader(series_name)
+        group = [item for item in shown if item.series == series_name]
+        for i in range(0, len(group), 2):
+            cols = st.columns(2)
+            for col, lesson in zip(cols, group[i:i + 2]):
+                with col:
+                    with st.container(border=True):
+                        st.markdown(f"**{lesson.label}**")
+                        st.caption(lesson.series)
+                        if lesson.age_text:
+                            st.caption(lesson.age_text)
+                        mark = portal_layout.progress_mark(lesson.id)
+                        if mark:
+                            st.caption(mark)
+                        if st.button("Open lesson", key=f"ll_open_{lesson.id}"):
+                            _open_lesson(lesson.id)
 
 
 def _render_reading(lesson: ll.Lesson) -> None:
@@ -104,7 +158,27 @@ def _render_tutor(lesson: ll.Lesson) -> None:
         (st.warning if reply.reason == "crisis" else st.info)(reply.text)
 
 
+def _render_video(lesson: ll.Lesson) -> None:
+    if lesson.video_path is not None:
+        try:
+            st.video(str(lesson.video_path))
+        except Exception:  # noqa: BLE001 - a missing or unreadable video must not hide the reading
+            st.warning(NOTE_NO_VIDEO)
+
+
+def _render_practice(lesson: ll.Lesson) -> None:
+    if lesson_interactive.enabled():
+        try:
+            lesson_interactive_ui.render(lesson, _limiter())
+        except Exception:  # noqa: BLE001 - the activities must never hide the reading or the tutor
+            st.warning(lesson_interactive_ui.NOTE_UNAVAILABLE)
+    coding_ui.render_practice(lesson)
+
+
 def _render_lesson(lesson: ll.Lesson) -> None:
+    if portal_layout.enabled():
+        _render_lesson_layout(lesson)
+        return
     if st.button("← All lessons", key="ll_back"):
         st.session_state[_STATE_OPEN] = None
         st.rerun()
@@ -133,8 +207,55 @@ def _render_lesson(lesson: ll.Lesson) -> None:
     _render_tutor(lesson)
 
 
+def _render_lesson_layout(lesson: ll.Lesson) -> None:
+    if st.button("← All lessons", key="ll_back"):
+        st.session_state[_STATE_OPEN] = None
+        st.rerun()
+    try:
+        catalog = ll.library()
+    except ll.LessonLibraryError:
+        catalog = [lesson]
+    prev_item, next_item = portal_layout.neighbors(catalog, lesson)
+    st.radio("Show this part", portal_layout.MODES, horizontal=True, key=portal_layout.STATE_MODE)
+    mode = st.session_state.get(portal_layout.STATE_MODE) or portal_layout.MODES[0]
+    main, side = st.columns([2, 1])
+    with main:
+        st.header(lesson.label)
+        st.caption(f"{lesson.series} | {lesson.age_text}" if lesson.age_text else lesson.series)
+        st.caption(_series_note(lesson))
+        if mode == "Read":
+            _render_video(lesson)
+            try:
+                _render_reading(lesson)
+            except ll.LessonLibraryError:
+                st.warning("This lesson's reading could not be loaded right now.")
+        elif mode == "Practice":
+            _render_practice(lesson)
+        else:
+            st.caption("Ask the tutor is in the side column on a wide screen, and just below on a phone.")
+    with side:
+        _render_tutor(lesson)
+        portal_layout.render_lesson_side_progress(lesson)
+        nav = st.columns(2)
+        with nav[0]:
+            if prev_item is not None and st.button(f"← Previous", key="ll_prev"):
+                _open_lesson(prev_item.id)
+        with nav[1]:
+            if next_item is not None and st.button("Next →", key="ll_next"):
+                _open_lesson(next_item.id)
+        if prev_item is not None:
+            st.caption(f"Previous: {prev_item.label}")
+        if next_item is not None:
+            st.caption(f"Next: {next_item.label}")
+
+
 def render(active: str = "") -> None:
     """The whole Lesson Library page. ``active`` is the portal's active tab name (unused; kept for the hook)."""
+    if portal_layout.enabled():
+        portal_layout.inject_page_css()
+        st.session_state.setdefault(portal_layout.STATE_TRACK, portal_layout.ALL_TRACKS)
+        st.session_state.setdefault(portal_layout.STATE_SEARCH, "")
+        st.session_state.setdefault(portal_layout.STATE_MODE, portal_layout.MODES[0])
     st.header(f"\U0001F4D6 {TITLE}")
     try:
         lessons = ll.library()
@@ -142,6 +263,9 @@ def render(active: str = "") -> None:
         st.error(NOTE_UNAVAILABLE)
         return
     chosen = next((item for item in lessons if item.id == st.session_state.get(_STATE_OPEN)), None)
+    if portal_layout.enabled() and (chosen is not None or st.session_state.get(_STATE_PROGRESS)):
+        with st.expander("Find another lesson", expanded=False):
+            _render_filters(lessons)
     if chosen is None and st.session_state.get(_STATE_PROGRESS):
         if st.button("← All lessons", key="ll_progress_back"):
             st.session_state[_STATE_PROGRESS] = False

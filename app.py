@@ -1170,7 +1170,12 @@ with st.sidebar:
         st.rerun()
 
 # ── Hero Header ───────────────────────────────────────────────────────────────
-st.markdown(f'''
+import portal_layout as _playout
+if _playout.enabled():
+    _playout.inject_chrome_css()
+    _playout.render_chrome()
+else:
+    st.markdown(f'''
 <div class="hero">
   <div class="hero-title">AUBIEETERNAL</div>
   <div class="hero-sub">Sovereign · Local-First · Hyperlattice · Powered by Local SI</div>
@@ -1184,7 +1189,7 @@ memories = len(load_memory_palace())
 badges = len(st.session_state.badges)
 stamps = len(load_runes())
 
-if q == 0 and xp == 0 and memories == 0 and badges == 0 and stamps == 0:
+if _playout.enabled() or (q == 0 and xp == 0 and memories == 0 and badges == 0 and stamps == 0):
     pass
 else:
     c1, c2, c3, c4, c5 = st.columns(5)
@@ -1213,6 +1218,14 @@ if _pnav_gate.grownup_only(active) and not st.session_state.get("admin_view"):
 # ══════════════════════════════════════════════════════════════════════════════
 if "Lesson Library" in active:
     try:
+        # Later tabs prepend another repo path to sys.path. Load this app's Lesson Library, not that one.
+        import sys as _ll_sys
+        from pathlib import Path as _ll_path
+        _ll_dir = _ll_path(__file__).resolve().parent
+        _ll_sys.path.insert(0, str(_ll_dir))
+        _ll_mod = _ll_sys.modules.get("lesson_library_ui")
+        if _ll_mod is not None and _ll_path(getattr(_ll_mod, "__file__", "")).resolve().parent != _ll_dir:
+            del _ll_sys.modules["lesson_library_ui"]
         import lesson_library_ui
         lesson_library_ui.render(active)
     except Exception:
@@ -2925,8 +2938,10 @@ elif "Provenance" in active:
     st.success("All on-chain assets are now publicly documented in PROVENANCE.md")
 
 # ── Footer ────────────────────────────────────────────────────────────────────
-st.markdown("<br><br>", unsafe_allow_html=True)
-st.markdown('''
+# Hidden when the library layout is on: family pages use the Institute footer instead.
+if not _playout.enabled():
+    st.markdown("<br><br>", unsafe_allow_html=True)
+    st.markdown('''
 <div style="text-align:center;font-family:Share Tech Mono,monospace;font-size:0.7rem;color:#223344;letter-spacing:0.2em;">
 AUBIEETERNAL · SOVEREIGN · LOCAL-FIRST · HUMAN + GROK + ON-CHAIN FOREVER
 </div>
@@ -10978,7 +10993,13 @@ if "Grokipedia" in active and "Epistemic" not in active:
 # Designed for: kids in orphanages, families with no prior tech education,
 # anyone on any device. Works with NO glasses, NO hardware, NO prior knowledge.
 # ══════════════════════════════════════════════════════════════════════════════
-if "Welcome" in active:
+if "Welcome" in active and _playout.enabled():
+    _playout.inject_page_css()
+    _playout.render_home()
+    with st.expander("Sign in or create your family"):
+        _family_login_block()
+
+if "Welcome" in active and not _playout.enabled():
     # Clean, warm, large-text welcome — no jargon
     st.markdown("""
     <style>
