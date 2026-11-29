@@ -29,6 +29,8 @@ _STATE_BAND = "ll_band"
 _STATE_LIMITER = "ll_limiter"
 _STATE_PROGRESS = "ll_progress"
 NOTE_CODING = "This is education. Coding practice runs in your own browser."
+NOTE_SAFETY = ("This is education, not legal or technical support. App menus change, so check the app's own Help Center "
+               "if a screen looks different. Never type a password, PIN, or code into a chat.")
 
 
 def _limiter() -> lt.RateLimiter:
@@ -60,8 +62,11 @@ def _render_list(lessons: list[ll.Lesson]) -> None:
 
 def _render_reading(lesson: ll.Lesson) -> None:
     parts = ll.sections(lesson)
-    with st.expander("Read: for younger learners", expanded=True):
+    with st.expander(parts.kid_title, expanded=True):
         st.markdown(parts.kid)
+    if parts.guides:
+        with st.expander("Read: app-by-app guides", expanded=False):
+            st.markdown(parts.guides)
     with st.expander("Read: for the grown-up guide", expanded=False):
         st.markdown(parts.adult)
     if parts.reflection:
@@ -72,10 +77,18 @@ def _render_reading(lesson: ll.Lesson) -> None:
             st.markdown(parts.activity)
 
 
+def _series_note(lesson: ll.Lesson) -> str:
+    if lesson.series == ll.SERIES:
+        return NOTE_EDUCATION
+    if lesson.series == ll.SAFETY_SERIES:
+        return NOTE_SAFETY
+    return NOTE_CODING
+
+
 def _render_tutor(lesson: ll.Lesson) -> None:
     st.subheader("Ask the tutor")
     st.caption(NOTE_SCOPE)
-    st.caption(NOTE_EDUCATION if lesson.series == ll.SERIES else NOTE_CODING)
+    st.caption(_series_note(lesson))
     st.caption(NOTE_ADULT)
     st.caption(NOTE_PRIVACY)
     reply_key = f"ll_reply_{lesson.id}"
@@ -97,7 +110,7 @@ def _render_lesson(lesson: ll.Lesson) -> None:
         st.rerun()
     st.header(lesson.label)
     st.caption(f"{lesson.series} | {lesson.age_text}" if lesson.age_text else lesson.series)
-    st.caption(NOTE_EDUCATION if lesson.series == ll.SERIES else NOTE_CODING)
+    st.caption(_series_note(lesson))
     if lesson.video_path is not None:
         try:
             st.video(str(lesson.video_path))

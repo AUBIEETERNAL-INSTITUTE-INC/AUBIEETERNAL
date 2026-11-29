@@ -1101,6 +1101,13 @@ with st.sidebar:
             pass
         st.rerun()
 
+    try:                                    # the Family Games menu entry follows the lesson-interactive flag
+        import lesson_interactive as _li_flag
+        _fg_on = _li_flag.enabled()
+    except Exception:
+        _fg_on = False
+    if not _fg_on:
+        _NAV_FAMILY["🎮 Games"] = [t for t in _NAV_FAMILY["🎮 Games"] if "Family Games" not in t]
     _NAV_CATEGORIES = dict(_NAV_FAMILY)
     if st.session_state.admin_view:
         _NAV_CATEGORIES.update(_NAV_BEHIND)

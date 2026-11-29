@@ -11179,7 +11179,14 @@ for the swarm to process. The **Child Rune Genesis lesson** is now unlocked.
             "xp":                 self.xp_earned,
             "rune_earned":        self.rune_earned,
             "messages":           self.session_messages[-5:],
+            "lesson_library":     self._lesson_library_summary(),
         }
+
+    def _lesson_library_summary(self) -> dict:
+        try:
+            return lesson_library_progress()
+        except Exception:  # noqa: BLE001 - the HUD must never fail because of the Lesson Library
+            return {}
 
     # ── Private helpers ───────────────────────────────────────────────────────
 
@@ -11347,6 +11354,71 @@ for the swarm to process. The **Child Rune Genesis lesson** is now unlocked.
 
 
 # ── Standalone test ───────────────────────────────────────────────────────────
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Lesson Library steps in family progress (interactive phase 2b)
+# ══════════════════════════════════════════════════════════════════════════════
+import copy as _copy
+import re as _re
+
+LESSON_LIBRARY_SOURCE = "lesson-library"
+_FAMILY_ID_RE = _re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+LESSON_LIBRARY_FIELDS = ("total_xp", "level", "cross_tool_activities", "badges", "lesson_library_xp", "last_updated")
+
+
+def lesson_library_progress(path=None) -> dict:
+    """Read-only: lesson XP, finished steps and badges from the Lesson Library's local file (no names; XP is computed)."""
+    import lesson_badges as _lb
+    import lesson_interactive as _li
+    packs = _li.all_packs()
+    state = _lb.load(path)
+    known = {f"{p.lesson_id}/{s['id']}" for p in packs for s in p.steps}
+    return {"lesson_xp": _lb.xp(state, packs), "steps_done": len(known & set(state["done"])),
+            "steps_total": len(known), "badges": [b.name for b in _lb.earned(state)]}
+
+
+def sync_lesson_library_progress(family_id: str = "default", *, path=None) -> dict:
+    """Count finished Lesson Library steps and lesson badges in the family progress record, each exactly ONCE.
+
+    Uses family_profiles' idempotent ``cross_tool_activities`` keys ("lesson-library:<lesson>/<step>",
+    "lesson-library:badge:<id>"), the same mechanism as award_cross_tool_reward, so running it again adds nothing.
+    It only changes total_xp, level, cross_tool_activities, badges and lesson_library_xp. It never touches
+    lessons_completed, coherence, runes, certifications or anything used for completion levels, and stores no names.
+    """
+    if not isinstance(family_id, str) or not _FAMILY_ID_RE.fullmatch(family_id):
+        return {"xp_added": 0, "badges_added": []}
+    import lesson_badges as _lb
+    import lesson_interactive as _li
+    from family_profiles import load_family_stats, save_family_stats
+    packs = _li.all_packs()
+    state = _lb.load(path)
+    # deep copy: load_family_stats returns a SHALLOW copy of DEFAULT_STATE for a new family, so appending to its
+    # lists would otherwise leak activity keys into every other new family in this process
+    stats = _copy.deepcopy(load_family_stats(family_id))
+    acts = stats.setdefault("cross_tool_activities", [])
+    xp_added, badges_added = 0, []
+    for p in packs:
+        for step in p.steps:
+            key = f"{p.lesson_id}/{step['id']}"
+            act = f"{LESSON_LIBRARY_SOURCE}:{key}"
+            if key in state["done"] and act not in acts:
+                acts.append(act)
+                xp_added += step["xp"]
+    for badge in _lb.earned(state):
+        act = f"{LESSON_LIBRARY_SOURCE}:badge:{badge.id}"
+        if act not in acts:
+            acts.append(act)
+            if badge.name not in stats.setdefault("badges", []):
+                stats["badges"].append(badge.name)
+                badges_added.append(badge.name)
+    if xp_added or badges_added:
+        stats["total_xp"] = stats.get("total_xp", 0) + xp_added
+        stats["level"] = max(1, stats["total_xp"] // 100 + 1)
+        stats["lesson_library_xp"] = stats.get("lesson_library_xp", 0) + xp_added
+        save_family_stats(stats, family_id)
+    return {"xp_added": xp_added, "badges_added": badges_added}
+
+
 if __name__ == "__main__":
     print("🦅 FamilyHUD test run")
     session = FamilySession("Gaby", 9, "Sarah", "Co-Learner")

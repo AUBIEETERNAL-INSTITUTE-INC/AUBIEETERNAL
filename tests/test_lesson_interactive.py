@@ -408,6 +408,9 @@ def private(monkeypatch, tmp_path):
     monkeypatch.setattr(lt, "HOT_FILE", tmp_path / "nohot")
     monkeypatch.setenv("AUBIE_CODING_PROGRESS_DIR", str(tmp_path / "coding"))
     monkeypatch.setenv("AUBIE_LESSON_PROGRESS_DIR", str(tmp_path / "lessons"))
+    import family_profiles
+    (tmp_path / "families").mkdir()
+    monkeypatch.setattr(family_profiles, "FAMILIES_DIR", tmp_path / "families")
     monkeypatch.delenv(li.FLAG_ENV, raising=False)
     return tmp_path
 
@@ -489,3 +492,145 @@ def test_the_coding_lesson_keeps_its_practice_and_adds_challenges(private):
     text = _text(at)
     assert "Practice coding" in text and "Finished 0 of 3 exercises" in text and "Finished 0 of 2 exercises" in text
     assert "Mini challenge" in text
+
+
+# ============================================================ phase 2b: Digital Safety in the Library
+DS = "digital-safety-meta-apps"
+
+
+def test_the_digital_safety_lesson_is_listed_with_audiences_not_ages():
+    lesson = ll.get(DS)
+    assert lesson.series == ll.SAFETY_SERIES and lesson.video_path is None
+    assert lesson.label == "Lesson 1: Using Facebook, Instagram, WhatsApp, and Messenger safely"
+    assert lesson in ll.filter_lessons(ll.library(), "Younger learners") and lesson in ll.filter_lessons(ll.library(), "Older stretch notes")
+    assert not BANNED_WORDS.search(lesson.label + lesson.age_text)
+
+
+def test_the_digital_safety_sections_map_to_the_right_labels():
+    s = ll.sections(ll.get(DS))
+    assert s.kid.startswith("## For the whole family") and "four habits" in s.kid
+    assert s.guides.startswith("## App-by-app guides") and "#### Messenger" in s.guides
+    assert s.adult.startswith("## For the grown-up guide") and "Family Center" in s.adult
+    assert s.activity.startswith("## Family activity") and "15 minutes" in s.activity
+    assert s.reflection.startswith("## Reflection questions") and "For teens" in s.reflection
+    assert "## Common mistakes" in s.extra and "## Check for understanding" in s.extra
+    assert s.kid_title == "Read: for the whole family"
+
+
+def test_the_digital_safety_reading_never_shows_answers_sources_or_internal_notes():
+    s = ll.sections(ll.get(DS))
+    everything = s.reading + s.extra
+    for hidden in ("**Answers**", "A1.", "Verified Sources", "DRAFT ONLY", "Gab" + "riela", "Mat" + "thew", "Gate 2"):
+        assert hidden not in everything, hidden
+
+
+def test_every_tutor_context_fits_the_local_model_window():
+    for lesson in ll.library():
+        assert len(ll.sections(lesson).tutor_context) <= ll.TUTOR_CONTEXT_MAX, lesson.id
+    s = ll.sections(ll.get(DS))
+    assert s.guides not in s.tutor_context and s.kid in s.tutor_context and "## Check for understanding" in s.tutor_context
+
+
+def test_the_other_lessons_keep_their_old_labels():
+    for lid in ("what-is-money-01", "intro-python-01"):
+        s = ll.sections(ll.get(lid))
+        assert s.kid_title == "Read: for younger learners" and s.guides == ""
+
+
+def test_the_digital_safety_page_shows_reading_steps_and_its_own_note(private):
+    at = _open(DS)
+    text = _text(at)
+    assert "Try it" in text and "not legal or technical support" in text and "not financial advice" not in text
+    assert [e.label for e in at.expander][:3] == ["Read: for the whole family", "Read: app-by-app guides", "Read: for the grown-up guide"]
+    assert not at.get("video")
+    step = pack(DS).step("q-rush-message")
+    at.radio(key=f"li_pick_{DS}_q-rush-message").set_value(step["choices"][0]).run()
+    at.button(key=f"li_check_{DS}_q-rush-message").click().run()
+    assert any(e.value.startswith("That matches the lesson.") for e in at.success)
+
+
+# ============================================================ phase 2b: lesson XP in family progress (family_hud)
+@pytest.fixture
+def fam(monkeypatch, tmp_path):
+    import family_profiles
+    d = tmp_path / "families"
+    d.mkdir()
+    monkeypatch.setattr(family_profiles, "FAMILIES_DIR", d)
+    return tmp_path
+
+
+def test_family_sync_counts_each_step_and_badge_once(fam):
+    import family_hud
+    import family_profiles
+    p = fam / "progress.json"
+    lb.mark_done("what-is-money-02", "m-bathtub", path=p)
+    lb.mark_done("what-is-money-02", "q-positive", path=p)
+    lb.award(li.all_packs(), path=p)
+    first = family_hud.sync_lesson_library_progress("default", path=p)
+    assert first["xp_added"] == 15 and set(first["badges_added"]) == {"🌱 First Check-in", "🧩 Match Maker"}
+    again = family_hud.sync_lesson_library_progress("default", path=p)
+    assert again == {"xp_added": 0, "badges_added": []}
+    stats = family_profiles.load_family_stats("default")
+    assert stats["total_xp"] == 15 and stats["lesson_library_xp"] == 15 and stats["level"] == 1
+    assert "lesson-library:what-is-money-02/m-bathtub" in stats["cross_tool_activities"]
+    lb.mark_done("what-is-money-02", "q-even-week", path=p)
+    assert family_hud.sync_lesson_library_progress("default", path=p)["xp_added"] == 5
+    assert family_profiles.load_family_stats("default")["total_xp"] == 20
+
+
+def test_family_sync_touches_only_xp_level_badges_and_activity_keys(fam):
+    import family_hud
+    import family_profiles
+    before = family_profiles.load_family_stats("default")
+    before.update({"lessons_completed": ["courage-1"], "coherence_history": [0.7], "certifications": ["x"], "total_xp": 40})
+    family_profiles.save_family_stats(before, "default")
+    before = family_profiles.load_family_stats("default")
+    p = fam / "progress.json"
+    lb.mark_done("intro-python-01", "ch-triple", path=p)
+    lb.award(li.all_packs(), path=p)
+    family_hud.sync_lesson_library_progress("default", path=p)
+    after = family_profiles.load_family_stats("default")
+    changed = {k for k in set(before) | set(after) if before.get(k) != after.get(k)}
+    assert changed <= set(family_hud.LESSON_LIBRARY_FIELDS), changed
+    assert after["lessons_completed"] == ["courage-1"] and after["total_xp"] == 55
+    assert not any(n in json.dumps(after) for n in ("kid_name", "parent_name"))
+
+
+def test_family_sync_ignores_bad_family_ids_and_never_touches_degrees(fam):
+    import family_hud
+    for bad in ("../x", "", "a b", None, "x" * 65):
+        assert family_hud.sync_lesson_library_progress(bad, path=fam / "p.json") == {"xp_added": 0, "badges_added": []}
+    src = (REPO / "family_hud.py").read_text()
+    block = src[src.index("def sync_lesson_library_progress"):src.index('if __name__ == "__main__":')]
+    assert "degree" not in block.replace("completion levels", "") .lower().replace("nothing used for completion levels", "")
+    assert "lessons_completed" not in block.split('"""')[2] and "eligib" not in block
+
+
+def test_the_parent_hud_shows_lesson_library_progress(fam, monkeypatch):
+    import family_hud
+    monkeypatch.setenv("AUBIE_LESSON_PROGRESS_DIR", str(fam))
+    lb.mark_done("what-is-money-01", "q-three-jobs")
+    hud = family_hud.FamilySession("A", 9, "B").get_parent_hud()["lesson_library"]
+    assert hud["lesson_xp"] == 5 and hud["steps_done"] == 1 and hud["steps_total"] >= 20
+
+
+def test_finishing_a_step_on_the_page_counts_in_family_progress(private):
+    import family_profiles
+    at = _open("what-is-money-02")
+    step = pack("what-is-money-02").step("q-positive")
+    at.radio(key="li_pick_what-is-money-02_q-positive").set_value(step["choices"][step["answer"]]).run()
+    at.button(key="li_check_what-is-money-02_q-positive").click().run()
+    stats = family_profiles.load_family_stats("default")
+    assert stats["lesson_library_xp"] == 5 and "lesson-library:what-is-money-02/q-positive" in stats["cross_tool_activities"]
+    at.button(key="li_check_what-is-money-02_q-positive").click().run()            # checking again adds nothing
+    assert family_profiles.load_family_stats("default")["lesson_library_xp"] == 5
+
+
+def test_family_sync_does_not_leak_into_other_new_families(fam):
+    import family_hud
+    import family_profiles
+    p = fam / "progress.json"
+    lb.mark_done("what-is-money-02", "m-bathtub", path=p)
+    assert family_hud.sync_lesson_library_progress("fam-a", path=p)["xp_added"] == 10
+    assert family_hud.sync_lesson_library_progress("fam-b", path=p)["xp_added"] == 10
+    assert family_profiles.DEFAULT_STATE["cross_tool_activities"] == []

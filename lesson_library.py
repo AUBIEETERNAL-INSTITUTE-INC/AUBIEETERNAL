@@ -38,6 +38,17 @@ _CODING = (
 )
 
 
+# Digital Safety lessons. A different pack layout (see _safety_sections); no video, no age numbers in the header.
+SAFETY_SERIES = "Digital Safety"
+_SAFETY = (
+    ("digital-safety-meta-apps", 1, "lessons/digital-safety/lesson-meta-apps-safety-and-privacy.md",
+     "Using Facebook, Instagram, WhatsApp, and Messenger safely"),
+)
+SAFETY_YOUNGER = "Younger learners with an adult guide"
+TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
+SAFETY_OLDER = "Teens and adults"
+
+
 class LessonLibraryError(Exception):
     """A listed lesson file is missing or unreadable. Fails loudly instead of showing a half page."""
 
@@ -70,16 +81,20 @@ class Sections:
     reflection: str
     activity: str
     extra: str           # learning goals, common mistakes, check questions (no answers)
+    guides: str = ""     # Digital Safety only: the app-by-app guides
+    kid_title: str = "Read: for younger learners"
 
     @property
     def reading(self) -> str:
         """What the page shows: the same learner-safe text, in lesson order."""
-        return "\n\n".join(part for part in (self.kid, self.adult, self.reflection, self.activity) if part)
+        return "\n\n".join(part for part in (self.kid, self.guides, self.adult, self.reflection, self.activity) if part)
 
     @property
     def tutor_context(self) -> str:
-        """The ONLY lesson text the tutor is ever given."""
-        return "\n\n".join(part for part in (self.reading, self.extra) if part)
+        """The ONLY lesson text the tutor is ever given. The long app-by-app guides are left out so the lesson, the
+        rules and the question always fit in the local model's context window (TUTOR_CONTEXT_MAX)."""
+        core = (self.kid, self.adult, self.reflection, self.activity, self.extra)
+        return "\n\n".join(part for part in core if part)
 
 
 _AGES = re.compile(r"about ages (\d+)\s*[–—-]\s*(\d+)")
@@ -143,9 +158,22 @@ def coding_catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def safety_catalog(root: Path | None = None) -> list[Lesson]:
+    """The Digital Safety lessons: markdown pack only, no video. Their header names audiences, not ages."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, title in _SAFETY:
+        md_path = base / md
+        if not md_path.is_file():
+            raise LessonLibraryError(f"{lid}: missing {md_path.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, SAFETY_SERIES, number, title, md_path, None, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
+
 def library(root: Path | None = None) -> list[Lesson]:
-    """Everything the Lesson Library page lists: the phase-1 lessons, then the coding lessons."""
-    return catalog(root) + coding_catalog(root)
+    """Everything the Lesson Library page lists: the phase-1 lessons, the coding lessons, then Digital Safety."""
+    return catalog(root) + coding_catalog(root) + safety_catalog(root)
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
@@ -198,8 +226,44 @@ def _between(text: str, start_marker: str, end_marker: str | None) -> str:
     return text[start:end if end >= 0 else len(text)]
 
 
+def _safety_sections(lesson: Lesson, text: str) -> Sections:
+    """Digital Safety layout: 1 overview, 2 app guides, 3 adult coach, 4 activity, 5 reflection + mistakes + check
+    questions, 6 sources. Section 6 and the check-question answers are never shown and never given to the tutor."""
+    flow = _between(text, "\n## Family Co-Learning Flow", None)
+    parts = {}
+    for head, body in _split(flow, 3):
+        low = head.lower()
+        if low.startswith("1."):
+            parts["kid"] = f"## For the whole family\n\n{body}"
+        elif low.startswith("2."):
+            parts["guides"] = f"## App-by-app guides\n\n{body}"
+        elif low.startswith("3."):
+            parts["adult"] = f"## For the grown-up guide\n\n{body}"
+        elif low.startswith("4."):
+            parts["activity"] = f"## Family activity\n\n{body}"
+        elif low.startswith("5."):
+            parts["five"] = body
+        # 6. Verified Sources is intentionally dropped
+    extra = []
+    for head, body in _split(parts.get("five", ""), 4):
+        low = head.lower()
+        if low.startswith("reflection"):
+            parts["reflection"] = f"## Reflection questions\n\n{body}"
+        elif low.startswith("three common mistakes"):
+            extra.append(f"## Common mistakes\n\n{body}")
+        elif low.startswith("check for understanding"):
+            extra.append(f"## Check for understanding\n\n{body.split('**Answers**')[0].strip()}")
+    if not parts.get("kid") or not parts.get("adult"):
+        raise LessonLibraryError(f"{lesson.id}: Digital Safety sections not found")
+    clean = {k: _clean(parts.get(k, "").replace("\n---", "\n")) for k in ("kid", "guides", "adult", "reflection", "activity")}
+    return Sections(kid=clean["kid"], adult=clean["adult"], reflection=clean["reflection"], activity=clean["activity"],
+                    extra=_clean("\n\n".join(extra)), guides=clean["guides"], kid_title="Read: for the whole family")
+
+
 def sections(lesson: Lesson) -> Sections:
     text = _read(lesson.md_path)
+    if lesson.series == SAFETY_SERIES:
+        return _safety_sections(lesson, text)
     flow = _between(text, "\n## Family Co-Learning Flow", "\n## Appendix")
     if not flow.strip():
         raise LessonLibraryError(f"{lesson.id}: no Family Co-Learning Flow section")

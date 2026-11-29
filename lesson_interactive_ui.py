@@ -16,7 +16,8 @@ from coding_editor import ui as coding_ui
 
 HEADING = "Try it"
 NOTE_STEPS = "Quick check-ins and activities from this lesson. Answers are checked on this computer."
-NOTE_SAVED = "Only finished steps and dates are kept on this computer. No names, no accounts, no answers."
+NOTE_SAVED = ("Only finished steps and dates are kept on this computer. No names, no accounts, no answers. "
+              "Lesson XP and badges also count in your family progress.")
 NOTE_UNAVAILABLE = "The activities for this lesson are not available right now. You can still read the lesson."
 NOTE_HINT_HELP = "A hint is a small nudge, not the answer."
 CHOOSE = "Choose..."
@@ -37,8 +38,23 @@ def _complete(lesson_id: str, step: dict, packs: list) -> None:
                     st.session_state["level"] = max(1, st.session_state["xp"] // 100 + 1)
             for badge in lb.award(packs):
                 st.toast(f"Badge earned: {badge.name}")
+            sync_family_progress()
     except OSError:
         pass                      # a full or read-only disk must never break the lesson page
+
+
+def _family_id() -> str:
+    fam = st.session_state.get("current_family")
+    return fam.get("family_id", "default") if isinstance(fam, dict) and fam.get("family_id") else "default"
+
+
+def sync_family_progress() -> None:
+    """Count newly finished steps and badges in the family progress record (family_hud), once each."""
+    try:
+        import family_hud
+        family_hud.sync_lesson_library_progress(_family_id())
+    except Exception:  # noqa: BLE001 - family progress is a bonus; it must never break the lesson page
+        pass
 
 
 def _show_feedback(key: str) -> None:
