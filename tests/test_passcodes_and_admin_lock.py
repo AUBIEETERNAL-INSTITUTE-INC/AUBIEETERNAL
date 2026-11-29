@@ -152,3 +152,9 @@ def test_kid_view_still_cannot_reach_messaging_or_deep_links():
     assert 'if _pnav_gate.grownup_only(active) and not st.session_state.get("admin_view"):' in APP
     for r in ("Family Messaging", "Family Groups", "Family Messages"):
         assert portal_nav.grownup_only(r)
+
+
+def test_live_portal_reloads_stale_modules_before_using_the_lock():
+    guard = 'if not hasattr(_fp_mod, "verify_grownup"):\n        _il_mods.reload(_fp_mod)'
+    assert guard in APP and 'if not hasattr(_pn_mod, "try_unlock_admin"):\n        _il_mods.reload(_pn_mod)' in APP
+    assert APP.index(guard) < APP.index("from portal_nav import try_unlock_admin as _pnav_gate_unlock")

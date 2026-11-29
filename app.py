@@ -965,6 +965,13 @@ with st.sidebar:
 
     st.markdown("---")
 
+    # A long-running portal can still hold older copies of these local modules after an update. Reload them once
+    # so the passcode lock never runs half-old (old plaintext logins stop at once; nothing is written).
+    import importlib as _il_mods, portal_nav as _pn_mod, family_profiles as _fp_mod
+    if not hasattr(_pn_mod, "try_unlock_admin"):
+        _il_mods.reload(_pn_mod)
+    if not hasattr(_fp_mod, "verify_grownup"):
+        _il_mods.reload(_fp_mod)
     from portal_nav import try_unlock_admin as _pnav_gate_unlock  # grown-up passcode gate for Admin view
     # ── Categorized Navigation ────────────────────────────────────────────────
     # Family-facing nav is always shown. Builder / jargon tabs live under
