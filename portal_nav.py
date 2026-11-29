@@ -111,6 +111,23 @@ def grownup_only(active: str) -> bool:
     return any(r in (active or "") for r in GROWNUP_ONLY_ROUTES)
 
 
+MAX_UNLOCK_TRIES = 5
+
+
+def try_unlock_admin(session, code: str, verify) -> bool:
+    """Turn on Admin view for this session only if `verify(code)` accepts a grown-up passcode.
+    After MAX_UNLOCK_TRIES wrong tries the session stays locked. Nothing is written to disk."""
+    tries = int(session.get("admin_unlock_tries", 0) or 0)
+    if tries >= MAX_UNLOCK_TRIES:
+        return False
+    if code and verify(code):
+        session["admin_view"] = True
+        session["admin_unlock_tries"] = 0
+        return True
+    session["admin_unlock_tries"] = tries + 1
+    return False
+
+
 def friendly_label(entry: str) -> str:
     return LABELS.get(entry, entry)
 

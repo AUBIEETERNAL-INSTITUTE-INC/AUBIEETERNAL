@@ -25,10 +25,11 @@ STREAMLIT_URL  = os.getenv("AUBIE_URL", "http://localhost:8501")
 FAMILIES_DIR   = Path(f"{_AUBIE_MNT_1}/families")
 ONBOARD_DIR    = Path(__file__).parent
 
+# Family profiles for gift cards. Passcodes are NOT stored here (rotated 2026-11-29); the operator
+# hands each family its passcode privately. The dict key is the family id, not a secret.
 GIFT_FAMILIES = {
     "alpha": {
         "display":    "Family Alpha",
-        "code":       "REMOVED",
         "kid":        "Explorer",
         "age":        9,
         "parent":     "Parent",
@@ -37,7 +38,6 @@ GIFT_FAMILIES = {
     },
     "beta": {
         "display":    "Family Beta",
-        "code":       "REMOVED",
         "kid":        "Scout",
         "age":        10,
         "parent":     "Parent",
@@ -46,7 +46,6 @@ GIFT_FAMILIES = {
     },
     "gamma": {
         "display":    "Family Gamma",
-        "code":       "REMOVED",
         "kid":        "Sage",
         "age":        8,
         "parent":     "Parent",
@@ -55,7 +54,6 @@ GIFT_FAMILIES = {
     },
     "delta": {
         "display":    "Family Delta",
-        "code":       "REMOVED",
         "kid":        "Nova",
         "age":        11,
         "parent":     "Parent",
@@ -138,7 +136,7 @@ def setup_family(code: str, kid_name: str = "", parent_name: str = "",
 
     print(f"\n✅ Family '{fam['display']}' set up!")
     print(f"   Directory: {fam_dir}")
-    print(f"   Login code: {code}")
+    print("   Passcode: handed to the family privately (never printed here)")
     print(f"   Gift card: {card_path}")
     print(f"   Glasses config: {fam_dir}/halo_config.json")
 
@@ -162,8 +160,8 @@ def _generate_gift_card(fam: dict, code: str, fid: str) -> str:
 ║  1. Open this URL on any device:                         ║
 ║     {url:<54}║
 ║                                                          ║
-║  2. Enter your family login code:                        ║
-║     ▶  {code.upper():<51}◀  ║
+║  2. Enter the passcode your Institute contact gave you    ║
+║     privately (it is not printed on this card).          ║
 ║                                                          ║
 ║  3. Select Kid or Parent role                            ║
 ║  4. Pick today's lesson and start learning!              ║
@@ -220,7 +218,7 @@ def setup_all():
 
     print("\n✅ All 4 families ready!")
     print(f"\nStreamlit URL: {STREAMLIT_URL}")
-    print("\nLogin codes:")
+    print("\nFamilies (passcodes are handed over privately):")
     for code, fam in GIFT_FAMILIES.items():
         print(f"  {fam['emoji']} {fam['display']:20} → {code}")
     print("\nWar Eagle Eternal 🦅❤️")

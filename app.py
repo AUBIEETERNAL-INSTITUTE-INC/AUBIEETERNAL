@@ -965,6 +965,7 @@ with st.sidebar:
 
     st.markdown("---")
 
+    from portal_nav import try_unlock_admin as _pnav_gate_unlock  # grown-up passcode gate for Admin view
     # ── Categorized Navigation ────────────────────────────────────────────────
     # Family-facing nav is always shown. Builder / jargon tabs live under
     # "Behind the scenes" and only appear when Admin view is on (default off).
@@ -1068,39 +1069,26 @@ with st.sidebar:
         ],
     }
 
-    # Admin view toggle — default off; persist on this computer
-    from pathlib import Path as _NavPath
-    _ADMIN_PREFS = _NavPath(f"{_AUBIE_MNT_1}/portal_ui_prefs.json")
+    # Admin view — grown-ups only. Off by default, kept for this browser session only (never read from or
+    # written to any prefs file), and unlocked with the grown-up (operator) passcode, checked against its hash.
     if "admin_view" not in st.session_state:
-        _av = False
-        try:
-            if _ADMIN_PREFS.exists():
-                _av = bool(json.loads(_ADMIN_PREFS.read_text()).get("admin_view", False))
-        except Exception:
-            _av = False
-        st.session_state.admin_view = _av
-
+        st.session_state.admin_view = False
     _admin_on = st.checkbox(
         "Admin view",
         value=bool(st.session_state.admin_view),
-        help="Show builder and technical tabs under Behind the scenes. Off by default for families.",
+        help="Grown-ups only: shows builder and technical tabs. Needs the grown-up passcode each visit.",
         key="admin_view_checkbox",
     )
-    if _admin_on != bool(st.session_state.admin_view):
-        st.session_state.admin_view = _admin_on
-        try:
-            _ADMIN_PREFS.parent.mkdir(parents=True, exist_ok=True)
-            _prev = {}
-            if _ADMIN_PREFS.exists():
-                try:
-                    _prev = json.loads(_ADMIN_PREFS.read_text())
-                except Exception:
-                    _prev = {}
-            _prev["admin_view"] = bool(_admin_on)
-            _ADMIN_PREFS.write_text(json.dumps(_prev, indent=2))
-        except Exception:
-            pass
+    if not _admin_on and st.session_state.admin_view:
+        st.session_state.admin_view = False
         st.rerun()
+    if _admin_on and not st.session_state.admin_view:
+        _gp = st.text_input("Grown-up passcode", type="password", key="admin_view_passcode")
+        if st.button("Unlock Admin view", key="admin_view_unlock"):
+            from family_profiles import verify_grownup as _verify_grownup
+            if _pnav_gate_unlock(st.session_state, _gp, _verify_grownup):
+                st.rerun()
+            st.error("That passcode did not unlock Admin view.")
 
     try:                                    # the Family Games menu entry follows the lesson-interactive flag
         import lesson_interactive as _li_flag
