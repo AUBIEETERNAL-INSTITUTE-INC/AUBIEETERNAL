@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T07:26:09.876012-05:00",
+  "updated": "2026-11-29T08:26:56.075072-05:00",
   "version": "4.1",
   "wonder_index": 0.5,
   "mets": 200000000071.5,
@@ -8,7 +8,7 @@
   "rune_confirmations": 0,
   "child_rune_ready": false,
   "hormetic_pulses": 8,
-  "lattice_cycle": 5488,
+  "lattice_cycle": 5608,
   "session_insights": 0,
   "synthesis": {
     "last_run_date": "2026-11-29",
@@ -177,7 +177,7 @@
       "path": "insights/daily/"
     },
     "epistemic_commons": {
-      "last": "2026-11-28",
+      "last": "2026-11-29",
       "next": "08:00 America/New_York"
     },
     "curriculum": {
@@ -195,6 +195,6 @@
     }
   },
   "grokipedia_entries": 42,
-  "gpu": "GPU: 59C / soft 78C / hard 85C | power 38.57 W | util 0% | fan 56% | VRAM 5448/12288 MiB | peak this process 70C",
+  "gpu": "GPU: 73C / soft 78C / hard 85C | power 166.42 W | util 96% | fan 54% | VRAM 5448/12288 MiB | peak this process 70C",
   "war_eagle": true
 }
