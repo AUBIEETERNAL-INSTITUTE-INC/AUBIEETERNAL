@@ -188,6 +188,40 @@ CATALOG = [
             },
         ],
     },
+    {
+        "track_id": "math-hall",
+        "track": "➗ Math Hall",
+        "color": "#3f7fbf",
+        "lessons": [
+            {
+                "key": "math-hall-1",
+                "title": "Math Hall — Lesson 1: Groups of ten",
+                "age": "Younger learners",
+                "xp": 20,
+                "markdown": "math-hall/lesson-01-groups-of-ten.md",
+                "allow_existing_pack": False,
+                "videos": [],
+            },
+            {
+                "key": "math-hall-2",
+                "title": "Math Hall — Lesson 2: Adding and taking away on a number line",
+                "age": "Younger learners",
+                "xp": 20,
+                "markdown": "math-hall/lesson-02-number-line.md",
+                "allow_existing_pack": False,
+                "videos": [],
+            },
+            {
+                "key": "math-hall-3",
+                "title": "Math Hall — Lesson 3: Fair shares",
+                "age": "Younger learners",
+                "xp": 20,
+                "markdown": "math-hall/lesson-03-fair-shares.md",
+                "allow_existing_pack": False,
+                "videos": [],
+            },
+        ],
+    },
 ]
 
 
