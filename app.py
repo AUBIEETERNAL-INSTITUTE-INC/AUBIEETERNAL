@@ -1111,6 +1111,10 @@ with st.sidebar:
     _NAV_CATEGORIES = dict(_NAV_FAMILY)
     if st.session_state.admin_view:
         _NAV_CATEGORIES.update(_NAV_BEHIND)
+    import portal_nav as _pnav  # campus prototype: grouped sidebar, flag AUBIE_PORTAL_GROUPED_NAV (default off)
+    _pnav_on = _pnav.grouped_nav_enabled()
+    if _pnav_on:
+        _NAV_CATEGORIES = _pnav.grouped_categories(_NAV_FAMILY, _NAV_BEHIND if st.session_state.admin_view else None)
 
     # Expand/collapse state per category
     if "nav_open" not in st.session_state:
@@ -1146,6 +1150,8 @@ with st.sidebar:
                     _label = "💬 Ask Aubie"
                 elif _cat.startswith("🆘") and _tab_name == "Parent Guide":
                     _label = "🆘 Getting help"
+                if _pnav_on:
+                    _label = _pnav.friendly_label(_tab)
                 _is_active_tab = (_active_now in _tab or _tab_name in _active_now)
                 _btn_style = "primary" if _is_active_tab else "secondary"
                 if st.button(
@@ -7661,6 +7667,10 @@ if "Family Games" in active:
         family_games_ui.render(active)
     except Exception:
         st.error("Family Games are not available right now. Please try again later.")
+
+if active == "Campus Map" and _pnav.grouped_nav_enabled():  # campus prototype (walkable map page)
+    import campus_ui
+    campus_ui.render()
 
 
 if "Sovereign Life" in active:
