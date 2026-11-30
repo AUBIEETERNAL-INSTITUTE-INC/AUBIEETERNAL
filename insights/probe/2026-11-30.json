@@ -194,7 +194,7 @@
       },
       "grokipedia_grow": {
         "next": "02:15 America/New_York (user timer)",
-        "pending_path": "/mnt/main/grokipedia_pending.json"
+        "pending_path": "/mnt/data/grokipedia_pending.json"
       }
     },
     "grokipedia_entries": 42,
