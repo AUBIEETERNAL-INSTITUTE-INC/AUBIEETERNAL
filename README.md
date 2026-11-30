@@ -27,6 +27,11 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Nov 30, 2026: lesson videos on the public site**
+
+- The lesson videos page (`aubie_ai_video.html`) now lists each confirmed What is Money lesson video in series order, with a short summary written from the caption. Lesson 1 stays on the page. Lesson 2, Cash Flow, is added (posted on Facebook on November 12, 2026).
+- The homepage nav and footer now link to that page.
+
 **Nov 29, 2026: privacy cleanup**
 
 - Removed private home-network details from the code and docs: local network names, private IP addresses, private VPN names and addresses, and personal folder paths. They are replaced with safe placeholders (`localhost`, `127.0.0.1`, `aubie-host`, `~`, `/mnt/data`).
