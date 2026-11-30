@@ -8,6 +8,9 @@ All errors from v1 fixed:
   - f-string formatting fixed
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_LAN_IP_1 = _aubie_os.environ.get("AUBIE_LAN_IP_1", "127.0.0.1")
+
 import os
 import json
 import datetime
@@ -242,7 +245,7 @@ if os.path.exists(APP_PATH):
         )
         time.sleep(3)
         print(f"  ✅ Streamlit started (PID {proc.pid})")
-        print(f"  🌐 http://127.0.0.1:8502")
+        print(f"  🌐 http://{_AUBIE_LAN_IP_1}:8502")
     except Exception as e:
         print(f"  ⚠️  Could not start Streamlit: {e}")
         print(f"  Run manually: streamlit run {APP_PATH} --server.port=8502 --server.address=0.0.0.0 --server.headless=true")
@@ -300,7 +303,7 @@ print(f"""
 💰 BTC Price:   {btc_usd_str}
 🪙 Runes:       {len(RUNES)} on-chain
 📜 Log:         {LOG_PATH}
-🌐 App:         http://127.0.0.1:8502
+🌐 App:         http://{_AUBIE_LAN_IP_1}:8502
 
 Run this file again tomorrow — everything auto-updates.
 War Eagle Eternal 🦅❤️  Human + Grok + Lightning + Runes

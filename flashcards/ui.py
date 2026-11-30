@@ -1,6 +1,9 @@
 """Streamlit UI for kid-friendly flash cards."""
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import streamlit as st
 
 from .engine import (
@@ -258,6 +261,6 @@ def render_flashcards(profile: str | None = None) -> None:
 
 **Privacy:** we only save the card id, its box number, and when you last saw it —
 for **{profile}**, on this computer. No chat logs. Parents can delete
-`/mnt/data/flashcards/` (or `~/.aubieeternal/main/flashcards/`) anytime.
+`{_AUBIE_MNT_1}/flashcards/` (or `~/.aubieeternal/main/flashcards/`) anytime.
             """.strip()
         )

@@ -17,6 +17,13 @@ Run with:
   uvicorn assistant_server:app --host 0.0.0.0 --port 8800
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_LAN_IP_3 = _aubie_os.environ.get("AUBIE_LAN_IP_3", "127.0.0.1")
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+_AUBIE_TAILNET_IP_2 = _aubie_os.environ.get("AUBIE_TAILNET_IP_2", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import asyncio
 import threading
 import base64
@@ -202,8 +209,8 @@ SHOW_IMAGE_W, SHOW_IMAGE_H = 64, 48
 # Tries Tailscale first, falls back to LAN - aubie's Tailscale TCP path is
 # known to be intermittently flaky even when tailscale ping succeeds, and a
 # live call needs this connection to actually come up.
-AUBIE_HOST_TAILSCALE = "127.0.0.1"
-AUBIE_HOST_LAN = "127.0.0.1"
+AUBIE_HOST_TAILSCALE = f"{_AUBIE_TAILNET_IP_1}"
+AUBIE_HOST_LAN = f"{_AUBIE_LAN_IP_3}"
 
 # /call/stream (the live video/audio call) still targets the retired
 # spotmicro_dog app's port - nothing has listened on it since spotmicro_dog
@@ -749,7 +756,7 @@ def remember_exchange(
 # comment above about re-reading known-faces fresh. Add a new category by
 # adding one entry here and one .txt file - build_context_block() below
 # picks up any match automatically.
-INSTITUTE_MEMORY_DIR = Path("~/AUBIEETERNAL/institute_memory")
+INSTITUTE_MEMORY_DIR = Path(f"{_AUBIE_HOME}/AUBIEETERNAL/institute_memory")
 INSTITUTE_MEMORY_FILES = {
     "org_facts.txt": (
         "ein", "tax id", "tax-id", "tax_id", "taxid",
@@ -949,7 +956,7 @@ async def _m_action_route_guard(request: _M_Request, call_next):
 
 # ── AUBIEETERNAL Build Code ───────────────────────────────────────────────
 import sys as _sys
-_sys.path.insert(0, "~/AUBIEETERNAL")
+_sys.path.insert(0, f"{_AUBIE_HOME}/AUBIEETERNAL")
 from aubieeternal_build_code import handle_build_code_request
 
 @app.post("/build-code")
@@ -976,7 +983,7 @@ app.include_router(qr_router)  # QR Airlock: POST /qr/check, /qr/allow, /qr/shar
 @app.get("/build")
 async def aubieeternal_build_redirect():
     """aubieeternal Build lives on :8840 — send browsers there."""
-    return RedirectResponse("http://127.0.0.1:8840/", status_code=307)
+    return RedirectResponse(f"http://{_AUBIE_TAILNET_IP_2}:8840/", status_code=307)
 
 
 async def _connect_to_aubie_call_stream():
@@ -2022,7 +2029,7 @@ async def mood_check(image: UploadFile = File(...)):
                 break
 
     sv = _POLYVAGAL_STATE_MAP[state]
-    log_path = Path("/mnt/data/polyvagal_states.jsonl") if Path("/mnt/data").exists() \
+    log_path = Path(f"{_AUBIE_MNT_1}/polyvagal_states.jsonl") if Path(f"{_AUBIE_MNT_1}").exists() \
                else Path(os.path.expanduser("~/.aubieeternal/main/polyvagal_states.jsonl"))
     log_path.parent.mkdir(parents=True, exist_ok=True)
     entry = {

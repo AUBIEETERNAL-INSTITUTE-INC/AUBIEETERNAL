@@ -24,6 +24,10 @@ Nightly: ask local Qwen for a short "how to get better" note from the day's log.
 """
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+
 import argparse
 import json
 import os
@@ -46,7 +50,7 @@ LESSONS = DIR / "lessons.md"
 GROK_RULE = HOME / ".grok" / "rules" / "self-audit.md"
 MONITOR_LOG = HOME / "scripts" / "aubie_monitor.log"   # stale since 2026-08-25; no longer read
 # Dog check (2026-10-29): read-only GET of the live dog_ui status. NEVER /api/crouch.
-DOG_STATUS_URL = "http://127.0.0.1:8430/api/status"
+DOG_STATUS_URL = f"http://{_AUBIE_TAILNET_IP_1}:8430/api/status"
 SESSIONS = HOME / ".grok" / "sessions"
 
 # Same local Proton Bridge account email_watch.py reads via IMAP (port 1143);
@@ -361,9 +365,9 @@ def check_anomaly_shape() -> dict | None:
 STALE_OUTPUT_THRESHOLD_HOURS = 48  # ~2 missed days before flagging, not 1
 
 INSIGHTS_DAILY_GLOB       = str(HOME / "AUBIEETERNAL" / "insights" / "daily" / "*.md")
-EMAIL_DIGEST_PATH         = Path("/mnt/data/email_digest/today.json")
+EMAIL_DIGEST_PATH         = Path(f"{_AUBIE_MNT_1}/email_digest/today.json")
 COMMONS_DAILY_GLOB        = str(HOME / "AUBIEETERNAL" / "epistemic_commons" / "daily" / "*.json")
-CURRICULUM_AUTOGEN_STATE  = Path("/mnt/data/curriculum_autogen_state.json")
+CURRICULUM_AUTOGEN_STATE  = Path(f"{_AUBIE_MNT_1}/curriculum_autogen_state.json")
 LATTICE_SIGNALS_GLOB      = str(HOME / "AUBIEETERNAL" / "lattice" / "signals" / "*.json")
 
 

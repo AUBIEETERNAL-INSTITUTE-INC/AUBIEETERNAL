@@ -15,12 +15,15 @@ Usage:
     invoice = wallet.create_reward_invoice(sats=100, memo="Courage Lesson XP")
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, json, requests, datetime
 from pathlib import Path
 
 # ── Config ────────────────────────────────────────────────────────────────────
-WALLET_DIR    = Path("/mnt/data/families")
-ENV_PATH      = Path("/mnt/data/api_keys.env")
+WALLET_DIR    = Path(f"{_AUBIE_MNT_1}/families")
+ENV_PATH      = Path(f"{_AUBIE_MNT_1}/api_keys.env")
 
 # Public APIs (no auth needed for watch-only)
 MEMPOOL_API   = "https://mempool.space/api"

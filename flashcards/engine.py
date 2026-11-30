@@ -5,6 +5,9 @@ No chat logs, no transcripts.
 """
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json
 import os
 import random
@@ -26,8 +29,8 @@ DECKS_PATH = Path(__file__).resolve().parent / "decks.json"
 
 
 def _resolve_data_dir() -> Path:
-    if Path("/mnt/data").exists():
-        return Path("/mnt/data")
+    if Path(f"{_AUBIE_MNT_1}").exists():
+        return Path(f"{_AUBIE_MNT_1}")
     p = Path(os.path.expanduser("~/.aubieeternal/main"))
     p.mkdir(parents=True, exist_ok=True)
     return p

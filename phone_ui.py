@@ -9,6 +9,15 @@ Tab 3: 🐕 Dog     — RC, Movement, Face, Tricks, Servos, Bluetooth
 Access: https://localhost/remote
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+_AUBIE_TAILNET_IP_2 = _aubie_os.environ.get("AUBIE_TAILNET_IP_2", "127.0.0.1")
+_AUBIE_TS_HOST_1 = _aubie_os.environ.get("AUBIE_TS_HOST_1", "localhost")
+_AUBIE_TS_HOST_2 = _aubie_os.environ.get("AUBIE_TS_HOST_2", "localhost")
+_AUBIE_TS_HOST_4 = _aubie_os.environ.get("AUBIE_TS_HOST_4", "localhost")
+_AUBIE_TS_HOST_5 = _aubie_os.environ.get("AUBIE_TS_HOST_5", "localhost")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, FileResponse, Response
 import asyncio
@@ -111,7 +120,7 @@ PWA_SW_JS = (
 # "say") send action names/fields that never matched the old aubie_dog.py's
 # schema either, even before 8420 died - pre-existing dead UI wiring,
 # unrelated to this migration, not fixed here.
-AUBIE_URL    = "http://127.0.0.1:8421"
+AUBIE_URL    = f"http://{_AUBIE_TAILNET_IP_1}:8421"
 OLLAMA_URL   = "http://localhost:11434"       # local Ollama LLM server
 # Qwen models the rig is known to use (tried in order)
 OLLAMA_MODELS = [
@@ -187,7 +196,7 @@ async def _ollama_chat(message: str, history: list[dict] | None = None, speaker:
 
     return {"error": "Ollama not available — check that the local LLM is running"}
 
-HTML = r"""<!DOCTYPE html>
+HTML = rf"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -203,7 +212,7 @@ HTML = r"""<!DOCTYPE html>
 <link rel="apple-touch-icon" sizes="180x180" href="/pwa/apple-touch-icon-180.png">
 <link rel="apple-touch-icon-precomposed" href="/pwa/apple-touch-icon-180.png">
 <style>
-  :root {
+  :root {{
     --bg:      #070b0f;
     --card:    #111820;
     --border:  #1e2d3d;
@@ -217,26 +226,26 @@ HTML = r"""<!DOCTYPE html>
     --sub:     #6c8499;
     --radius:  16px;
     --gap:     12px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }}
+  body {{
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     min-height: 100vh;
     padding-bottom: 80px;
-  }
+  }}
 
   /* ── Tab bar (fixed bottom) ── */
-  .tabbar {
+  .tabbar {{
     position: fixed;
     bottom: 0; left: 0; right: 0;
     display: flex;
     background: #0a1118;
     border-top: 1px solid var(--border);
     z-index: 100;
-  }
-  .tab-btn {
+  }}
+  .tab-btn {{
     flex: 1;
     padding: 12px 8px 16px;
     text-align: center;
@@ -252,17 +261,17 @@ HTML = r"""<!DOCTYPE html>
     gap: 4px;
     border: none;
     background: none;
-  }
-  .tab-btn .tab-icon { font-size: 22px; }
-  .tab-btn.active { color: var(--accent); }
-  .tab-btn.active .tab-icon { filter: drop-shadow(0 0 6px var(--accent)); }
+  }}
+  .tab-btn .tab-icon {{ font-size: 22px; }}
+  .tab-btn.active {{ color: var(--accent); }}
+  .tab-btn.active .tab-icon {{ filter: drop-shadow(0 0 6px var(--accent)); }}
 
   /* ── Tab panels ── */
-  .tab-panel { display: none; padding: 14px; }
-  .tab-panel.active { display: block; }
+  .tab-panel {{ display: none; padding: 14px; }}
+  .tab-panel.active {{ display: block; }}
 
   /* ── Header ── */
-  header {
+  header {{
     display: flex;
     align-items: center;
     gap: 10px;
@@ -271,34 +280,34 @@ HTML = r"""<!DOCTYPE html>
     background: var(--card);
     border-radius: var(--radius);
     border: 1px solid var(--border);
-  }
-  .logo { font-size: 20px; font-weight: 800; }
-  .logo span { color: var(--accent); }
-  .tagline { font-size: 10px; color: var(--sub); margin-top: 2px; }
-  .dot {
+  }}
+  .logo {{ font-size: 20px; font-weight: 800; }}
+  .logo span {{ color: var(--accent); }}
+  .tagline {{ font-size: 10px; color: var(--sub); margin-top: 2px; }}
+  .dot {{
     width: 9px; height: 9px; border-radius: 50%;
     background: var(--red); margin-left: auto; flex-shrink: 0;
     transition: background 0.4s;
-  }
-  .dot.online { background: var(--green); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+  }}
+  .dot.online {{ background: var(--green); animation: pulse 2s infinite; }}
+  @keyframes pulse {{ 0%,100%{{opacity:1}}50%{{opacity:.4}} }}
 
   /* ── Cards ── */
-  .card {
+  .card {{
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 14px;
     margin-bottom: var(--gap);
-  }
-  .card-title {
+  }}
+  .card-title {{
     font-size: 10px; font-weight: 700;
     letter-spacing: 1.5px; text-transform: uppercase;
     color: var(--sub); margin-bottom: 10px;
-  }
+  }}
 
   /* ── Inputs ── */
-  textarea, input[type=text], input[type=range] {
+  textarea, input[type=text], input[type=range] {{
     width: 100%;
     background: #0d1520;
     border: 1px solid var(--border);
@@ -310,164 +319,164 @@ HTML = r"""<!DOCTYPE html>
     resize: none;
     outline: none;
     transition: border-color 0.2s;
-  }
-  textarea:focus, input[type=text]:focus { border-color: var(--accent); }
-  select {
+  }}
+  textarea:focus, input[type=text]:focus {{ border-color: var(--accent); }}
+  select {{
     width: 100%; background: #0d1520; border: 1px solid var(--border);
     border-radius: 10px; color: var(--text); font-size: 14px;
     padding: 10px; outline: none;
-  }
+  }}
 
   /* ── Buttons ── */
-  .btn {
+  .btn {{
     border: none; border-radius: 12px;
     padding: 13px 16px; font-size: 14px; font-weight: 700;
     cursor: pointer; transition: transform 0.1s, opacity 0.15s;
     width: 100%; margin-top: 10px;
     display: flex; align-items: center; justify-content: center;
     gap: 7px; color: #fff;
-  }
-  .btn:active { transform: scale(0.96); opacity: 0.85; }
-  .btn-accent  { background: linear-gradient(135deg,#0072ff,#00c9ff); }
-  .btn-gold    { background: linear-gradient(135deg,#b8860b,#ffaa00); color:#000; }
-  .btn-green   { background: linear-gradient(135deg,#00843d,#00e676); color:#000; }
-  .btn-purple  { background: linear-gradient(135deg,#6a0dad,#bb86fc); }
-  .btn-red     { background: linear-gradient(135deg,#b71c1c,#ff5252); }
-  .btn-orange  { background: linear-gradient(135deg,#e65100,#ff9800); }
-  .btn-teal    { background: linear-gradient(135deg,#006064,#00bcd4); }
-  .btn-sm { padding: 11px 12px; font-size: 13px; border-radius: 10px; margin-top: 0; }
-  .btn-xs { padding: 9px 10px; font-size: 12px; border-radius: 9px; margin-top: 0; }
+  }}
+  .btn:active {{ transform: scale(0.96); opacity: 0.85; }}
+  .btn-accent  {{ background: linear-gradient(135deg,#0072ff,#00c9ff); }}
+  .btn-gold    {{ background: linear-gradient(135deg,#b8860b,#ffaa00); color:#000; }}
+  .btn-green   {{ background: linear-gradient(135deg,#00843d,#00e676); color:#000; }}
+  .btn-purple  {{ background: linear-gradient(135deg,#6a0dad,#bb86fc); }}
+  .btn-red     {{ background: linear-gradient(135deg,#b71c1c,#ff5252); }}
+  .btn-orange  {{ background: linear-gradient(135deg,#e65100,#ff9800); }}
+  .btn-teal    {{ background: linear-gradient(135deg,#006064,#00bcd4); }}
+  .btn-sm {{ padding: 11px 12px; font-size: 13px; border-radius: 10px; margin-top: 0; }}
+  .btn-xs {{ padding: 9px 10px; font-size: 12px; border-radius: 9px; margin-top: 0; }}
 
   /* ── Grid helpers ── */
-  .g2  { display:grid; grid-template-columns:1fr 1fr;       gap:8px; margin-top:10px; }
-  .g3  { display:grid; grid-template-columns:1fr 1fr 1fr;   gap:8px; margin-top:10px; }
-  .g4  { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:6px; margin-top:10px; }
+  .g2  {{ display:grid; grid-template-columns:1fr 1fr;       gap:8px; margin-top:10px; }}
+  .g3  {{ display:grid; grid-template-columns:1fr 1fr 1fr;   gap:8px; margin-top:10px; }}
+  .g4  {{ display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:6px; margin-top:10px; }}
 
   /* ── Response / code boxes ── */
-  .resp {
+  .resp {{
     background:#0d1520; border:1px solid var(--border);
     border-radius:10px; padding:11px; font-size:13px;
     line-height:1.6; min-height:50px; margin-top:10px;
     white-space:pre-wrap; word-break:break-word; display:none;
-  }
-  .resp.show { display:block; }
-  .resp.thinking { color:var(--sub); font-style:italic; }
-  .resp.error    { color:var(--red); border-color:var(--red); }
-  .resp.ok       { border-color:var(--green); }
-  .code-out {
+  }}
+  .resp.show {{ display:block; }}
+  .resp.thinking {{ color:var(--sub); font-style:italic; }}
+  .resp.error    {{ color:var(--red); border-color:var(--red); }}
+  .resp.ok       {{ border-color:var(--green); }}
+  .code-out {{
     background:#050d15; border:1px solid #1a3a1a;
     border-radius:10px; padding:11px;
     font-family:'Courier New',monospace; font-size:12px;
     line-height:1.5; margin-top:10px; white-space:pre-wrap;
     word-break:break-all; color:var(--green);
     max-height:320px; overflow-y:auto; display:none;
-  }
-  .code-out.show { display:block; }
+  }}
+  .code-out.show {{ display:block; }}
 
   /* ── Topic chips ── */
-  .topic-chip {
+  .topic-chip {{
     background:var(--card); border:1px solid var(--border);
     border-radius:12px; padding:12px 6px; font-size:12px;
     font-weight:600; cursor:pointer; text-align:center;
     color:var(--text); transition:border-color .2s,transform .1s;
     display:flex; flex-direction:column; align-items:center; gap:5px;
-  }
-  .topic-chip:active  { transform:scale(.95); }
-  .topic-chip:hover   { border-color:var(--accent); color:var(--accent); }
-  .topic-icon { font-size:20px; }
-  .person-chip.active { border-color:var(--gold); background:#1a1000; color:var(--gold); }
+  }}
+  .topic-chip:active  {{ transform:scale(.95); }}
+  .topic-chip:hover   {{ border-color:var(--accent); color:var(--accent); }}
+  .topic-icon {{ font-size:20px; }}
+  .person-chip.active {{ border-color:var(--gold); background:#1a1000; color:var(--gold); }}
 
   /* ── Mic ── */
-  .mic-ring {
+  .mic-ring {{
     width:76px; height:76px; border-radius:50%;
     border:3px solid var(--accent); background:#0d1520;
     display:flex; align-items:center; justify-content:center;
     font-size:30px; cursor:pointer; margin:0 auto;
     transition:all .2s;
-  }
-  .mic-ring.listening {
+  }}
+  .mic-ring.listening {{
     border-color:var(--red);
     box-shadow:0 0 0 10px rgba(255,82,82,.15);
     animation:mpulse 1s infinite;
-  }
-  @keyframes mpulse{0%,100%{box-shadow:0 0 0 10px rgba(255,82,82,.15)}50%{box-shadow:0 0 0 18px rgba(255,82,82,.04)}}
-  .mic-lbl { text-align:center; font-size:11px; color:var(--sub); margin-top:9px; }
+  }}
+  @keyframes mpulse{{0%,100%{{box-shadow:0 0 0 10px rgba(255,82,82,.15)}}50%{{box-shadow:0 0 0 18px rgba(255,82,82,.04)}}}}
+  .mic-lbl {{ text-align:center; font-size:11px; color:var(--sub); margin-top:9px; }}
 
   /* ── Build tab header ── */
-  .build-header {
+  .build-header {{
     background: linear-gradient(135deg,#0a1a00,#1a3d00);
     border: 1px solid #2a5c00;
     border-radius: var(--radius);
     padding: 14px 16px;
     margin-bottom: var(--gap);
     display: flex; align-items: center; gap: 10px;
-  }
-  .build-header .blogo { font-size: 20px; font-weight: 800; color: var(--gold); }
-  .build-header .bsub  { font-size: 10px; color: #708060; margin-top: 2px; }
+  }}
+  .build-header .blogo {{ font-size: 20px; font-weight: 800; color: var(--gold); }}
+  .build-header .bsub  {{ font-size: 10px; color: #708060; margin-top: 2px; }}
 
   /* ── Build iteration badge ── */
-  .iter-badge {
+  .iter-badge {{
     display: inline-flex; align-items: center; gap: 5px;
     background: #0d1f00; border: 1px solid #2a5c00;
     border-radius: 20px; padding: 4px 10px;
     font-size: 11px; color: var(--green); margin-top: 8px;
-  }
+  }}
 
   /* ── Dog tab ── */
-  .dog-header {
+  .dog-header {{
     background: linear-gradient(135deg,#1a0a00,#3d1f00);
     border: 1px solid #5c3000;
     border-radius: var(--radius);
     padding: 14px 16px;
     margin-bottom: var(--gap);
     display: flex; align-items: center; gap: 10px;
-  }
-  .dog-header .dlogo { font-size: 20px; font-weight: 800; color: var(--orange); }
-  .dog-header .dsub  { font-size: 10px; color: #a06030; margin-top: 2px; }
-  .dog-dot { width:9px;height:9px;border-radius:50%;background:var(--red);margin-left:auto; }
-  .dog-dot.online { background:var(--green); }
+  }}
+  .dog-header .dlogo {{ font-size: 20px; font-weight: 800; color: var(--orange); }}
+  .dog-header .dsub  {{ font-size: 10px; color: #a06030; margin-top: 2px; }}
+  .dog-dot {{ width:9px;height:9px;border-radius:50%;background:var(--red);margin-left:auto; }}
+  .dog-dot.online {{ background:var(--green); }}
 
   /* joystick */
-  .joystick-wrap {
+  .joystick-wrap {{
     display:flex; justify-content:center; align-items:center;
     padding: 10px 0;
-  }
-  #joystick-canvas {
+  }}
+  #joystick-canvas {{
     border-radius:50%;
     border:2px solid var(--border);
     background:#0d1520;
     touch-action:none;
     cursor:crosshair;
-  }
+  }}
 
   /* face grid */
-  .face-btn {
+  .face-btn {{
     border:1px solid var(--border); border-radius:10px;
     background:#0d1520; color:var(--text);
     padding:10px 4px; font-size:20px;
     cursor:pointer; text-align:center;
     transition:border-color .2s,transform .1s;
-  }
-  .face-btn:active { transform:scale(.9); }
-  .face-btn.active { border-color:var(--orange); background:#1a0d00; }
+  }}
+  .face-btn:active {{ transform:scale(.9); }}
+  .face-btn.active {{ border-color:var(--orange); background:#1a0d00; }}
 
   /* slider */
-  .slider-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-  .slider-row label { font-size:11px; color:var(--sub); width:60px; flex-shrink:0; }
-  .slider-row input { flex:1; }
-  .slider-row span   { font-size:11px; color:var(--text); width:30px; text-align:right; }
+  .slider-row {{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }}
+  .slider-row label {{ font-size:11px; color:var(--sub); width:60px; flex-shrink:0; }}
+  .slider-row input {{ flex:1; }}
+  .slider-row span   {{ font-size:11px; color:var(--text); width:30px; text-align:right; }}
 
   /* log */
-  #log {
+  #log {{
     font-family:'Courier New',monospace; font-size:11px;
     color:var(--sub); background:#050d15;
     border:1px solid var(--border); border-radius:10px;
     padding:9px; max-height:140px; overflow-y:auto; line-height:1.6;
-  }
-  .lok  { color:var(--green); } .lerr { color:var(--red); } .linf { color:var(--accent); }
+  }}
+  .lok  {{ color:var(--green); }} .lerr {{ color:var(--red); }} .linf {{ color:var(--accent); }}
 
   /* ── Today's Lesson ── */
-  .lesson-card {
+  .lesson-card {{
     background: linear-gradient(135deg,#0a1520,#001a2e);
     border: 1px solid var(--accent);
     border-radius: var(--radius);
@@ -475,127 +484,127 @@ HTML = r"""<!DOCTYPE html>
     margin-bottom: var(--gap);
     cursor: pointer;
     transition: transform .15s;
-  }
-  .lesson-card:active { transform:scale(.98); }
-  .lesson-tag { font-size:10px; color:var(--accent); font-weight:700; letter-spacing:1px; margin-bottom:6px; }
-  .lesson-title { font-size:17px; font-weight:700; color:var(--text); margin-bottom:6px; line-height:1.3; }
-  .lesson-desc { font-size:12px; color:var(--sub); line-height:1.5; }
-  .lesson-start { display:inline-block; margin-top:10px; background:var(--accent); color:#000;
-    font-weight:700; font-size:12px; padding:6px 16px; border-radius:20px; }
+  }}
+  .lesson-card:active {{ transform:scale(.98); }}
+  .lesson-tag {{ font-size:10px; color:var(--accent); font-weight:700; letter-spacing:1px; margin-bottom:6px; }}
+  .lesson-title {{ font-size:17px; font-weight:700; color:var(--text); margin-bottom:6px; line-height:1.3; }}
+  .lesson-desc {{ font-size:12px; color:var(--sub); line-height:1.5; }}
+  .lesson-start {{ display:inline-block; margin-top:10px; background:var(--accent); color:#000;
+    font-weight:700; font-size:12px; padding:6px 16px; border-radius:20px; }}
 
   /* ── Research ── */
-  .research-result { font-size:14px; color:var(--text); line-height:1.8; margin-top:10px;
+  .research-result {{ font-size:14px; color:var(--text); line-height:1.8; margin-top:10px;
     background:#050d15; border:1px solid var(--border); border-radius:10px;
-    padding:14px; max-height:420px; overflow-y:auto; white-space:pre-wrap; }
+    padding:14px; max-height:420px; overflow-y:auto; white-space:pre-wrap; }}
 
   /* ── Greet Mode ── */
-  .greet-ring {
+  .greet-ring {{
     width:110px; height:110px; border-radius:50%; margin:0 auto 12px;
     border:3px solid var(--border); background:#050d15;
     display:flex; align-items:center; justify-content:center;
     font-size:48px; position:relative; overflow:hidden; transition:.3s;
-  }
-  .greet-ring.watching { border-color:var(--green); box-shadow:0 0 0 12px rgba(0,230,118,.1); animation:gpulse 1.5s infinite; }
-  .greet-ring.recognized { border-color:var(--gold); box-shadow:0 0 0 16px rgba(255,170,0,.15); }
-  @keyframes gpulse{0%,100%{box-shadow:0 0 0 12px rgba(0,230,118,.1)}50%{box-shadow:0 0 0 22px rgba(0,230,118,.04)}}
-  .greet-name { font-size:22px; font-weight:800; color:var(--gold); text-align:center; margin-bottom:4px; }
-  .greet-msg  { font-size:13px; color:var(--sub); text-align:center; line-height:1.5; }
+  }}
+  .greet-ring.watching {{ border-color:var(--green); box-shadow:0 0 0 12px rgba(0,230,118,.1); animation:gpulse 1.5s infinite; }}
+  .greet-ring.recognized {{ border-color:var(--gold); box-shadow:0 0 0 16px rgba(255,170,0,.15); }}
+  @keyframes gpulse{{0%,100%{{box-shadow:0 0 0 12px rgba(0,230,118,.1)}}50%{{box-shadow:0 0 0 22px rgba(0,230,118,.04)}}}}
+  .greet-name {{ font-size:22px; font-weight:800; color:var(--gold); text-align:center; margin-bottom:4px; }}
+  .greet-msg  {{ font-size:13px; color:var(--sub); text-align:center; line-height:1.5; }}
   /* Floating face widget - lives outside the tab panels so it stays on
      screen (and Watch mode stays connected) no matter which tab you're on. */
-  #face-widget {
+  #face-widget {{
     display:none; position:fixed; right:14px; bottom:152px; z-index:600; width:460px;
     max-width:calc(100vw - 28px);
     background:linear-gradient(135deg,#0a1500,#001a08); border:1px solid #00e67655;
     border-radius:24px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.5);
-  }
-  #face-widget.show { display:block; }
+  }}
+  #face-widget.show {{ display:block; }}
   /* Always-visible mic FAB - tap-to-talk works even when the face widget
      itself is hidden (e.g. Watch mode never started), since it's the only
      voice option on iOS, which can't do the "hey aubie" listening above. */
-  #talk-fab {
+  #talk-fab {{
     position:fixed; right:14px; bottom:84px; z-index:610; width:56px; height:56px;
     border-radius:50%; background:var(--accent); border:none; color:#001018;
     font-size:24px; box-shadow:0 6px 18px rgba(0,0,0,.4); cursor:pointer;
-  }
-  #talk-fab.recording { background:var(--red); animation:gpulse 1s infinite; }
+  }}
+  #talk-fab.recording {{ background:var(--red); animation:gpulse 1s infinite; }}
   /* Theme picker - swap the widget's face design */
   /* Face picker modal - a section within the page, not a new tab, per
      feedback: pick a preset, preview it live on the actual widget, then
      Save (or Cancel to revert). */
-  #face-picker-modal {
+  #face-picker-modal {{
     display:none; position:fixed; inset:0; z-index:700; background:rgba(0,0,0,.6);
     align-items:center; justify-content:center; padding:20px;
-  }
-  #face-picker-modal.show { display:flex; }
-  #face-picker-box {
+  }}
+  #face-picker-modal.show {{ display:flex; }}
+  #face-picker-box {{
     background:#0d1520; border:1px solid var(--border); border-radius:18px; padding:20px;
     max-width:380px; width:100%; max-height:80vh; overflow-y:auto;
-  }
-  #face-preset-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-  .preset-tile {
+  }}
+  #face-preset-grid {{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }}
+  .preset-tile {{
     display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 2px;
     border-radius:12px; border:2px solid var(--border); background:#080e15; cursor:pointer;
-  }
-  .preset-tile.active { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,201,255,.2); }
-  .preset-tile .p-emoji { font-size:26px; }
-  .preset-tile .p-label { font-size:9px; color:var(--sub); text-align:center; line-height:1.2; }
-  #face-widget .greet-ring { width:320px; height:320px; margin:44px auto 16px; overflow:visible; }
-  #face-widget .greet-name { font-size:24px; }
-  #face-widget .greet-msg  { font-size:15px; max-height:110px; overflow-y:auto; }
-  #widget-img { display:none; width:100%; border-radius:14px; margin-bottom:10px; }
+  }}
+  .preset-tile.active {{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,201,255,.2); }}
+  .preset-tile .p-emoji {{ font-size:26px; }}
+  .preset-tile .p-label {{ font-size:9px; color:var(--sub); text-align:center; line-height:1.2; }}
+  #face-widget .greet-ring {{ width:320px; height:320px; margin:44px auto 16px; overflow:visible; }}
+  #face-widget .greet-name {{ font-size:24px; }}
+  #face-widget .greet-msg  {{ font-size:15px; max-height:110px; overflow-y:auto; }}
+  #widget-img {{ display:none; width:100%; border-radius:14px; margin-bottom:10px; }}
 
   /* ── Aubie tab — full-screen talking face (UNO Q assistant/teacher) ──
      Reuses the one #face-widget: switchTab() relocates it into
      #aubie-face-mount while this tab is active, then puts it back. */
-  #tab-aubie { padding: 0; }
-  #aubie-stage {
+  #tab-aubie {{ padding: 0; }}
+  #aubie-stage {{
     display:flex; flex-direction:column; align-items:center;
     padding:20px 14px 100px; min-height:calc(100vh - 130px);
-  }
-  #aubie-face-mount { width:100%; display:flex; justify-content:center; }
-  #face-widget.fullscreen {
+  }}
+  #aubie-face-mount {{ width:100%; display:flex; justify-content:center; }}
+  #face-widget.fullscreen {{
     position:static; right:auto; bottom:auto; z-index:auto;
     width:100%; max-width:460px; margin:0 auto;
     background:transparent; border:none; box-shadow:none; padding:0;
-  }
-  #face-widget.fullscreen #widget-close-btn { display:none; }
-  #aubie-convo { width:100%; max-width:460px; }
-  #aubie-transcript {
+  }}
+  #face-widget.fullscreen #widget-close-btn {{ display:none; }}
+  #aubie-convo {{ width:100%; max-width:460px; }}
+  #aubie-transcript {{
     max-height:32vh; overflow-y:auto; font-size:14px; line-height:1.5; padding:4px 0;
-  }
-  #aubie-transcript .u { color:var(--sub); margin-top:10px; }
-  #aubie-transcript .a { color:var(--text); margin-top:3px; }
-  #aubie-hold-talk.recording { background:var(--red); }
+  }}
+  #aubie-transcript .u {{ color:var(--sub); margin-top:10px; }}
+  #aubie-transcript .a {{ color:var(--text); margin-top:3px; }}
+  #aubie-hold-talk.recording {{ background:var(--red); }}
 
   /* ── Base animated face: eyes, nose, mouth — shared by every preset,
      including "the bug" - only colors/shape/accessories change per preset,
      never the animation itself (blink + talk). ─────────────────────────── */
-  .aubie-face  { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; z-index:2; }
-  .aubie-eyes  { display:flex; gap:34px; }
-  .aubie-eye   { width:30px; height:30px; border-radius:50%; background:var(--eye-color,var(--green)); box-shadow:0 0 10px var(--eye-color,var(--green)); animation:ablink 4.5s infinite; }
-  .greet-ring.recognized .aubie-eye { background:var(--gold); box-shadow:0 0 10px var(--gold); }
-  @keyframes ablink { 0%,92%,100%{transform:scaleY(1)} 96%{transform:scaleY(.15)} }
-  .aubie-nose  { width:14px; height:20px; border-radius:50% 50% 45% 45%/60% 60% 40% 40%; background:var(--nose-color,var(--eye-color,var(--green))); opacity:.85; }
-  .aubie-mouth { width:66px; height:9px; border-radius:4px; background:var(--mouth-color,var(--green)); transition:.15s; }
-  .greet-ring.recognized .aubie-mouth { background:var(--gold); border-radius:0 0 30px 30px; height:28px; width:76px; }
-  .aubie-mouth.talking { animation:atalk .28s infinite alternate; }
-  @keyframes atalk { from{height:9px} to{height:30px} }
+  .aubie-face  {{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; z-index:2; }}
+  .aubie-eyes  {{ display:flex; gap:34px; }}
+  .aubie-eye   {{ width:30px; height:30px; border-radius:50%; background:var(--eye-color,var(--green)); box-shadow:0 0 10px var(--eye-color,var(--green)); animation:ablink 4.5s infinite; }}
+  .greet-ring.recognized .aubie-eye {{ background:var(--gold); box-shadow:0 0 10px var(--gold); }}
+  @keyframes ablink {{ 0%,92%,100%{{transform:scaleY(1)}} 96%{{transform:scaleY(.15)}} }}
+  .aubie-nose  {{ width:14px; height:20px; border-radius:50% 50% 45% 45%/60% 60% 40% 40%; background:var(--nose-color,var(--eye-color,var(--green))); opacity:.85; }}
+  .aubie-mouth {{ width:66px; height:9px; border-radius:4px; background:var(--mouth-color,var(--green)); transition:.15s; }}
+  .greet-ring.recognized .aubie-mouth {{ background:var(--gold); border-radius:0 0 30px 30px; height:28px; width:76px; }}
+  .aubie-mouth.talking {{ animation:atalk .28s infinite alternate; }}
+  @keyframes atalk {{ from{{height:9px}} to{{height:30px}} }}
   /* Mouth shape presets - a mood on top of the same animated bar */
-  .greet-ring.mouth-smile .aubie-mouth { border-radius:0 0 34px 34px; height:26px; width:78px; }
-  .greet-ring.mouth-frown .aubie-mouth { border-radius:34px 34px 0 0; height:26px; width:78px; margin-top:-10px; }
-  .greet-ring.mouth-open  .aubie-mouth { border-radius:50%; width:28px; height:28px; }
-  .greet-ring.eyes-closed .aubie-eye { height:6px; border-radius:3px; animation:none; }
+  .greet-ring.mouth-smile .aubie-mouth {{ border-radius:0 0 34px 34px; height:26px; width:78px; }}
+  .greet-ring.mouth-frown .aubie-mouth {{ border-radius:34px 34px 0 0; height:26px; width:78px; margin-top:-10px; }}
+  .greet-ring.mouth-open  .aubie-mouth {{ border-radius:50%; width:28px; height:28px; }}
+  .greet-ring.eyes-closed .aubie-eye {{ height:6px; border-radius:3px; animation:none; }}
 
   /* ── Aya Huma preset — Kichwa ceremonial figure, Inti Raymi ────────────
      Duality (hot/cold, life/death) as a warm/cool split face; a 12-horn
      crown for the 12 months; 4 marks at N/S/E/W for the two noses and two
      ears facing the cardinal directions. Decorative CSS approximation, not
      a literal mask replica. */
-  .greet-ring.theme-huma { background:linear-gradient(125deg,#ff7a1a 0 48%, #123a8f 52% 100%); }
-  .greet-ring.theme-huma .aubie-eye { background:#fff6d8; box-shadow:0 0 10px #fff6d8; }
-  .greet-ring.theme-huma .aubie-mouth, .greet-ring.theme-huma .aubie-nose { background:#fff6d8; }
-  .greet-ring.theme-huma.recognized { background:linear-gradient(125deg,#ffb200 0 48%, #1c56c9 52% 100%); }
-  .horn {
+  .greet-ring.theme-huma {{ background:linear-gradient(125deg,#ff7a1a 0 48%, #123a8f 52% 100%); }}
+  .greet-ring.theme-huma .aubie-eye {{ background:#fff6d8; box-shadow:0 0 10px #fff6d8; }}
+  .greet-ring.theme-huma .aubie-mouth, .greet-ring.theme-huma .aubie-nose {{ background:#fff6d8; }}
+  .greet-ring.theme-huma.recognized {{ background:linear-gradient(125deg,#ffb200 0 48%, #1c56c9 52% 100%); }}
+  .horn {{
     display:none; position:absolute; top:50%; left:50%; width:10px; height:40px;
     /* Positioned pointing up from the ring's edge (160px radius), then rotated
        around the ring's true center - margin-top and transform-origin's Y
@@ -604,107 +613,107 @@ HTML = r"""<!DOCTYPE html>
     margin:-200px 0 0 -5px;
     background:linear-gradient(to top,#c9720a,#ffe28a); border-radius:50% 50% 3px 3px;
     transform-origin:50% 200px; z-index:1;
-  }
-  .greet-ring.theme-huma .horn { display:block; }
-  .huma-mark {
+  }}
+  .greet-ring.theme-huma .horn {{ display:block; }}
+  .huma-mark {{
     display:none; position:absolute; width:16px; height:16px; border-radius:50%;
     background:#ffe28a; box-shadow:0 0 8px #ffb300; z-index:1;
-  }
-  .greet-ring.theme-huma .huma-mark { display:block; }
-  .huma-nose.north { top:-6px; left:50%; margin-left:-8px; }
-  .huma-nose.south { bottom:-6px; left:50%; margin-left:-8px; }
-  .huma-ear.east   { top:50%; right:-6px; margin-top:-8px; }
-  .huma-ear.west   { top:50%; left:-6px; margin-top:-8px; }
+  }}
+  .greet-ring.theme-huma .huma-mark {{ display:block; }}
+  .huma-nose.north {{ top:-6px; left:50%; margin-left:-8px; }}
+  .huma-nose.south {{ bottom:-6px; left:50%; margin-left:-8px; }}
+  .huma-ear.east   {{ top:50%; right:-6px; margin-top:-8px; }}
+  .huma-ear.west   {{ top:50%; left:-6px; margin-top:-8px; }}
 
   /* ── Shared accessory slots — created once, hidden by default, shown per
      preset via .acc-* flags on #greet-ring. Positions assume the 320px ring
      above; rescale if that size changes. ──────────────────────────────── */
   .acc-brow-l, .acc-brow-r, .acc-glass-l, .acc-glass-r, .acc-glass-bridge,
   .acc-ear-l, .acc-ear-r, .acc-antenna-l, .acc-antenna-r,
-  .acc-heart, .acc-zzz, .acc-tear, .acc-sparkle { display:none; position:absolute; z-index:3; }
-  .greet-ring.acc-brows .acc-brow-l, .greet-ring.acc-brows .acc-brow-r { display:block; }
-  .greet-ring.acc-glasses .acc-glass-l, .greet-ring.acc-glasses .acc-glass-r, .greet-ring.acc-glasses .acc-glass-bridge { display:block; }
-  .greet-ring.acc-ears .acc-ear-l, .greet-ring.acc-ears .acc-ear-r { display:block; }
-  .greet-ring.acc-antennae .acc-antenna-l, .greet-ring.acc-antennae .acc-antenna-r { display:block; }
-  .greet-ring.acc-heart .acc-heart { display:block; }
-  .greet-ring.acc-zzz .acc-zzz { display:block; }
-  .greet-ring.acc-tear .acc-tear { display:block; }
-  .greet-ring.acc-sparkles .acc-sparkle { display:block; }
+  .acc-heart, .acc-zzz, .acc-tear, .acc-sparkle {{ display:none; position:absolute; z-index:3; }}
+  .greet-ring.acc-brows .acc-brow-l, .greet-ring.acc-brows .acc-brow-r {{ display:block; }}
+  .greet-ring.acc-glasses .acc-glass-l, .greet-ring.acc-glasses .acc-glass-r, .greet-ring.acc-glasses .acc-glass-bridge {{ display:block; }}
+  .greet-ring.acc-ears .acc-ear-l, .greet-ring.acc-ears .acc-ear-r {{ display:block; }}
+  .greet-ring.acc-antennae .acc-antenna-l, .greet-ring.acc-antennae .acc-antenna-r {{ display:block; }}
+  .greet-ring.acc-heart .acc-heart {{ display:block; }}
+  .greet-ring.acc-zzz .acc-zzz {{ display:block; }}
+  .greet-ring.acc-tear .acc-tear {{ display:block; }}
+  .greet-ring.acc-sparkles .acc-sparkle {{ display:block; }}
 
-  .acc-brow-l { width:38px; height:8px; border-radius:4px; background:#3a2a1a; top:36%; left:26%; transform:rotate(-10deg); }
-  .acc-brow-r { width:38px; height:8px; border-radius:4px; background:#3a2a1a; top:36%; right:26%; transform:rotate(10deg); }
-  .greet-ring.preset-angry .acc-brow-l { transform:rotate(18deg); top:38%; }
-  .greet-ring.preset-angry .acc-brow-r { transform:rotate(-18deg); top:38%; }
-  .greet-ring.preset-angry .acc-brow-l, .greet-ring.preset-angry .acc-brow-r { background:#ff4444; }
+  .acc-brow-l {{ width:38px; height:8px; border-radius:4px; background:#3a2a1a; top:36%; left:26%; transform:rotate(-10deg); }}
+  .acc-brow-r {{ width:38px; height:8px; border-radius:4px; background:#3a2a1a; top:36%; right:26%; transform:rotate(10deg); }}
+  .greet-ring.preset-angry .acc-brow-l {{ transform:rotate(18deg); top:38%; }}
+  .greet-ring.preset-angry .acc-brow-r {{ transform:rotate(-18deg); top:38%; }}
+  .greet-ring.preset-angry .acc-brow-l, .greet-ring.preset-angry .acc-brow-r {{ background:#ff4444; }}
 
-  .acc-glass-l, .acc-glass-r { width:56px; height:56px; border-radius:50%; top:32%; border:5px solid var(--glass-color,#dfe7ee); background:transparent; }
-  .acc-glass-l { left:16%; } .acc-glass-r { right:16%; }
-  .acc-glass-bridge { width:24px; height:5px; background:var(--glass-color,#dfe7ee); top:calc(32% + 25px); left:50%; margin-left:-12px; }
-  .greet-ring.preset-cool .acc-glass-l, .greet-ring.preset-cool .acc-glass-r { background:#111; }
-  .greet-ring.preset-cool .acc-glass-bridge { background:#111; }
+  .acc-glass-l, .acc-glass-r {{ width:56px; height:56px; border-radius:50%; top:32%; border:5px solid var(--glass-color,#dfe7ee); background:transparent; }}
+  .acc-glass-l {{ left:16%; }} .acc-glass-r {{ right:16%; }}
+  .acc-glass-bridge {{ width:24px; height:5px; background:var(--glass-color,#dfe7ee); top:calc(32% + 25px); left:50%; margin-left:-12px; }}
+  .greet-ring.preset-cool .acc-glass-l, .greet-ring.preset-cool .acc-glass-r {{ background:#111; }}
+  .greet-ring.preset-cool .acc-glass-bridge {{ background:#111; }}
 
-  .acc-ear-l, .acc-ear-r { width:80px; height:130px; background:#6b4a24; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; top:-40px; z-index:0; }
-  .acc-ear-l { left:-24px; transform:rotate(-18deg); }
-  .acc-ear-r { right:-24px; transform:rotate(18deg); }
+  .acc-ear-l, .acc-ear-r {{ width:80px; height:130px; background:#6b4a24; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; top:-40px; z-index:0; }}
+  .acc-ear-l {{ left:-24px; transform:rotate(-18deg); }}
+  .acc-ear-r {{ right:-24px; transform:rotate(18deg); }}
 
-  .acc-antenna-l, .acc-antenna-r { width:5px; height:50px; background:#8aff00; top:-42px; border-radius:3px; }
-  .acc-antenna-l { left:38%; transform:rotate(-22deg); transform-origin:bottom; }
-  .acc-antenna-r { right:38%; transform:rotate(22deg); transform-origin:bottom; }
-  .acc-antenna-l::after, .acc-antenna-r::after { content:''; position:absolute; top:-8px; left:-3px; width:11px; height:11px; border-radius:50%; background:#8aff00; box-shadow:0 0 6px #8aff00; }
+  .acc-antenna-l, .acc-antenna-r {{ width:5px; height:50px; background:#8aff00; top:-42px; border-radius:3px; }}
+  .acc-antenna-l {{ left:38%; transform:rotate(-22deg); transform-origin:bottom; }}
+  .acc-antenna-r {{ right:38%; transform:rotate(22deg); transform-origin:bottom; }}
+  .acc-antenna-l::after, .acc-antenna-r::after {{ content:''; position:absolute; top:-8px; left:-3px; width:11px; height:11px; border-radius:50%; background:#8aff00; box-shadow:0 0 6px #8aff00; }}
 
-  .acc-heart { top:-38px; left:50%; margin-left:-16px; font-size:32px; }
-  .acc-heart::before { content:'❤️'; }
-  .acc-zzz { top:6%; right:8%; font-size:24px; color:#cdd8e6; font-weight:800; }
-  .acc-zzz::before { content:'Z z z'; }
-  .acc-tear { top:52%; left:32%; width:12px; height:16px; border-radius:50% 50% 50% 0; background:#5599ff; transform:rotate(45deg); }
-  .acc-sparkle { font-size:22px; color:#ffee00; }
-  .acc-sparkle:nth-of-type(1) { top:2%; left:10%; }
-  .acc-sparkle:nth-of-type(2) { top:-6%; right:16%; }
-  .acc-sparkle:nth-of-type(3) { bottom:4%; left:4%; }
-  .acc-sparkle::before { content:'✦'; }
-  .known-person { display:flex; align-items:center; gap:10px; padding:8px 12px;
-    background:#080e15; border:1px solid var(--border); border-radius:10px; margin-bottom:6px; }
-  .known-avatar { width:36px;height:36px;border-radius:50%;background:var(--accent);
-    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0; }
-  .known-info { flex:1; }
-  .known-name { font-size:14px; font-weight:700; color:var(--text); }
-  .known-sub  { font-size:11px; color:var(--sub); }
+  .acc-heart {{ top:-38px; left:50%; margin-left:-16px; font-size:32px; }}
+  .acc-heart::before {{ content:'❤️'; }}
+  .acc-zzz {{ top:6%; right:8%; font-size:24px; color:#cdd8e6; font-weight:800; }}
+  .acc-zzz::before {{ content:'Z z z'; }}
+  .acc-tear {{ top:52%; left:32%; width:12px; height:16px; border-radius:50% 50% 50% 0; background:#5599ff; transform:rotate(45deg); }}
+  .acc-sparkle {{ font-size:22px; color:#ffee00; }}
+  .acc-sparkle:nth-of-type(1) {{ top:2%; left:10%; }}
+  .acc-sparkle:nth-of-type(2) {{ top:-6%; right:16%; }}
+  .acc-sparkle:nth-of-type(3) {{ bottom:4%; left:4%; }}
+  .acc-sparkle::before {{ content:'✦'; }}
+  .known-person {{ display:flex; align-items:center; gap:10px; padding:8px 12px;
+    background:#080e15; border:1px solid var(--border); border-radius:10px; margin-bottom:6px; }}
+  .known-avatar {{ width:36px;height:36px;border-radius:50%;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0; }}
+  .known-info {{ flex:1; }}
+  .known-name {{ font-size:14px; font-weight:700; color:var(--text); }}
+  .known-sub  {{ font-size:11px; color:var(--sub); }}
 
   /* ── Progress ── */
-  .track-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-  .track-name { font-size:12px; color:var(--text); width:90px; flex-shrink:0; }
-  .track-bar { flex:1; background:#0d1520; border-radius:20px; height:8px; overflow:hidden; }
-  .track-fill { height:100%; border-radius:20px; background:linear-gradient(90deg,var(--accent),var(--purple)); transition:width .6s; }
-  .track-pct { font-size:11px; color:var(--sub); width:32px; text-align:right; }
-  .streak-badge { background:#1a1000; border:1px solid var(--gold); border-radius:10px;
-    padding:10px 14px; text-align:center; }
-  .streak-num { font-size:28px; font-weight:800; color:var(--gold); }
-  .streak-lbl { font-size:10px; color:#888; }
+  .track-row {{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }}
+  .track-name {{ font-size:12px; color:var(--text); width:90px; flex-shrink:0; }}
+  .track-bar {{ flex:1; background:#0d1520; border-radius:20px; height:8px; overflow:hidden; }}
+  .track-fill {{ height:100%; border-radius:20px; background:linear-gradient(90deg,var(--accent),var(--purple)); transition:width .6s; }}
+  .track-pct {{ font-size:11px; color:var(--sub); width:32px; text-align:right; }}
+  .streak-badge {{ background:#1a1000; border:1px solid var(--gold); border-radius:10px;
+    padding:10px 14px; text-align:center; }}
+  .streak-num {{ font-size:28px; font-weight:800; color:var(--gold); }}
+  .streak-lbl {{ font-size:10px; color:#888; }}
 
   /* ── Daily Question ── */
-  .cosmos-q { font-size:16px; font-weight:700; color:var(--purple); line-height:1.4;
+  .cosmos-q {{ font-size:16px; font-weight:700; color:var(--purple); line-height:1.4;
     padding:14px; background:#0d0a1a; border:1px solid #2a1a4a; border-radius:var(--radius);
-    margin-bottom:10px; }
-  .cosmos-meta { font-size:10px; color:var(--sub); margin-bottom:10px; }
+    margin-bottom:10px; }}
+  .cosmos-meta {{ font-size:10px; color:var(--sub); margin-bottom:10px; }}
 
   /* ── Memory ── */
-  .mem-entry { padding:10px 12px; border-left:3px solid var(--border); margin-bottom:8px;
+  .mem-entry {{ padding:10px 12px; border-left:3px solid var(--border); margin-bottom:8px;
     font-size:12px; color:var(--sub); line-height:1.5; border-radius:0 8px 8px 0;
-    background:#080e15; }
-  .mem-entry .mem-q { color:var(--text); font-weight:600; margin-bottom:3px; }
-  .mem-entry .mem-ts { font-size:10px; color:#445; }
+    background:#080e15; }}
+  .mem-entry .mem-q {{ color:var(--text); font-weight:600; margin-bottom:3px; }}
+  .mem-entry .mem-ts {{ font-size:10px; color:#445; }}
 
   /* ── Live Vision toggle ── */
-  .vision-live-bar { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-  .live-dot { width:9px; height:9px; border-radius:50%; background:var(--red); flex-shrink:0; }
-  .live-dot.on { background:var(--green); box-shadow:0 0 6px var(--green); animation:blink 1.2s infinite; }
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
-  .vision-feed { width:100%; border-radius:10px; border:1px solid var(--border);
+  .vision-live-bar {{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }}
+  .live-dot {{ width:9px; height:9px; border-radius:50%; background:var(--red); flex-shrink:0; }}
+  .live-dot.on {{ background:var(--green); box-shadow:0 0 6px var(--green); animation:blink 1.2s infinite; }}
+  @keyframes blink{{0%,100%{{opacity:1}}50%{{opacity:.4}}}}
+  .vision-feed {{ width:100%; border-radius:10px; border:1px solid var(--border);
     background:#050d15; min-height:140px; display:flex; align-items:center; justify-content:center;
-    color:var(--sub); font-size:12px; overflow:hidden; position:relative; }
-  .vision-feed img { width:100%; border-radius:10px; }
-  .vision-caption { font-size:12px; color:var(--text); line-height:1.6; margin-top:8px;
-    padding:10px; background:#050d15; border:1px solid var(--border); border-radius:10px; }
+    color:var(--sub); font-size:12px; overflow:hidden; position:relative; }}
+  .vision-feed img {{ width:100%; border-radius:10px; }}
+  .vision-caption {{ font-size:12px; color:var(--text); line-height:1.6; margin-top:8px;
+    padding:10px; background:#050d15; border:1px solid var(--border); border-radius:10px; }}
 </style>
 </head>
 <body>
@@ -774,7 +783,7 @@ HTML = r"""<!DOCTYPE html>
   </p>
   <div class="g2" id="greet-mode-buttons">
     <button class="btn btn-green btn-sm" id="greet-btn" onclick="toggleGreetMode()">👁️ Watch</button>
-    <button class="btn btn-accent btn-sm" onclick="switchTab('teach');setTimeout(()=>document.getElementById('enroll-section').scrollIntoView({behavior:'smooth'}),100)">➕ Add Person</button>
+    <button class="btn btn-accent btn-sm" onclick="switchTab('teach');setTimeout(()=>document.getElementById('enroll-section').scrollIntoView({{behavior:'smooth'}}),100)">➕ Add Person</button>
   </div>
   <div style="margin-top:12px">
     <div style="font-size:11px;color:var(--sub);margin-bottom:6px">OR TYPE A QUESTION:</div>
@@ -924,7 +933,7 @@ HTML = r"""<!DOCTYPE html>
     style="width:100%;background:#0d1520;border:1px solid var(--accent);border-radius:12px;
     color:var(--text);font-size:16px;padding:14px;font-family:inherit;resize:none;outline:none;
     margin-bottom:10px;line-height:1.5"
-    onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();showMeImage();}"></textarea>
+    onkeydown="if(event.key==='Enter'&&!event.shiftKey){{event.preventDefault();showMeImage();}}"></textarea>
   <button class="btn btn-purple" onclick="showMeImage()" style="margin-top:0;font-size:16px;padding:15px">🖼️ Show Me</button>
   <div id="showme-status" style="font-size:12px;color:var(--sub);margin-top:8px;display:none"></div>
   <div id="showme-frame" style="display:none;border-radius:12px;overflow:hidden;position:relative;margin-top:10px">
@@ -986,7 +995,7 @@ HTML = r"""<!DOCTYPE html>
     style="width:100%;background:#0d1520;border:1px solid var(--accent);border-radius:12px;
     color:var(--text);font-size:16px;padding:14px;font-family:inherit;resize:none;outline:none;
     margin-bottom:10px;line-height:1.5"
-    onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendResearch();}"></textarea>
+    onkeydown="if(event.key==='Enter'&&!event.shiftKey){{event.preventDefault();sendResearch();}}"></textarea>
   <button class="btn btn-accent" onclick="sendResearch()" style="margin-top:0;font-size:16px;padding:15px">🔍 Research It</button>
   <div class="resp" id="research-status" style="margin-top:10px"></div>
   <div class="research-result" id="research-result" style="display:none;font-size:14px;line-height:1.8"></div>
@@ -1489,7 +1498,7 @@ HTML = r"""<!DOCTYPE html>
   <button class="tab-btn" id="tbtn-panel-explain" onclick="switchTab('panel-explain')">
     <span class="tab-icon">🎛️</span>Panel
   </button>
-  <button class="tab-btn" id="tbtn-portal" onclick="window.open('https://localhost:8443/','_blank')">
+  <button class="tab-btn" id="tbtn-portal" onclick="window.open('https://{_AUBIE_TS_HOST_1}:8443/','_blank')">
     <span class="tab-icon">🖥️</span>Portal
   </button>
 </div>
@@ -1498,14 +1507,14 @@ HTML = r"""<!DOCTYPE html>
      reached from the touchscreen kiosk's own home screen; harmless dead
      button otherwise (phone/tablet users just never see it, or can ignore
      it - the file:// URL simply won't resolve off that specific device). ── -->
-<button id="kiosk-home-btn" onclick="location.href='file://~/kiosk/home.html'"
+<button id="kiosk-home-btn" onclick="location.href='file://{_AUBIE_HOME}/kiosk/home.html'"
   style="position:fixed;bottom:14px;left:14px;z-index:900;width:52px;height:52px;border-radius:50%;
   border:none;background:#1c2f45;color:#cfe8ff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.4);display:none">🏠</button>
 <script>
   // Only show the kiosk home button when actually loaded on the kiosk
   // touchscreen itself (its own Tailscale/LAN address) - hidden for
   // everyone else (phone/tablet/desktop users on the real internet).
-  if (location.hostname === '127.0.0.1' || location.hostname === '127.0.0.1') {
+  if (location.hostname === '{_AUBIE_TAILNET_IP_1}' || location.hostname === '{_AUBIE_TAILNET_IP_2}') {{
     document.getElementById('kiosk-home-btn').style.display = 'block';
     // The Watch button's "hey aubie" listening uses the browser's Web Speech
     // API, which the open-source `chromium` package on this device doesn't
@@ -1518,16 +1527,16 @@ HTML = r"""<!DOCTYPE html>
     if (btnRow) document.getElementById('greet-btn').style.display = 'none';
     const intro = document.getElementById('greet-mode-intro');
     if (intro) intro.textContent = 'Just say "hey aubie" any time - Aubie is always listening on this device, no button needed.';
-  }
+  }}
   // Kiosk quick-launch: ?kiosk_action=start-class in the URL (set by the
   // touchscreen's home screen when it navigates here) auto-starts the
   // lesson flow instead of making a kid type "let's go to class" themselves.
-  window.addEventListener('load', () => {
+  window.addEventListener('load', () => {{
     const params = new URLSearchParams(location.search);
-    if (params.get('kiosk_action') === 'start-class') {
-      setTimeout(() => { if (typeof startClass === 'function') startClass(); }, 500);
-    }
-  });
+    if (params.get('kiosk_action') === 'start-class') {{
+      setTimeout(() => {{ if (typeof startClass === 'function') startClass(); }}, 500);
+    }}
+  }});
 </script>
 
 <!-- ── FLOATING FACE WIDGET — Watch mode, visible on every tab ─────────── -->
@@ -1581,53 +1590,53 @@ HTML = r"""<!DOCTYPE html>
 // only colors, mouth shape, and a few accessory shapes change. Builds the
 // 12-horn crown + 4 compass marks (Aya Huma) and the accessory slots once;
 // CSS decides which are visible per preset.
-(function setupFaceDecor() {
+(function setupFaceDecor() {{
   const face = document.getElementById('aubie-face');
-  for(let i=0;i<12;i++) {
+  for(let i=0;i<12;i++) {{
     const horn = document.createElement('div');
     horn.className = 'horn';
-    horn.style.transform = `rotate(${i*30}deg)`;
+    horn.style.transform = `rotate(${{i*30}}deg)`;
     face.appendChild(horn);
-  }
-  [['huma-nose','north'],['huma-nose','south'],['huma-ear','east'],['huma-ear','west']].forEach(([cls,dir])=>{
+  }}
+  [['huma-nose','north'],['huma-nose','south'],['huma-ear','east'],['huma-ear','west']].forEach(([cls,dir])=>{{
     const m = document.createElement('div');
-    m.className = `huma-mark ${cls} ${dir}`;
+    m.className = `huma-mark ${{cls}} ${{dir}}`;
     face.appendChild(m);
-  });
+  }});
   ['acc-brow-l','acc-brow-r','acc-glass-l','acc-glass-r','acc-glass-bridge',
-   'acc-ear-l','acc-ear-r','acc-antenna-l','acc-antenna-r','acc-heart','acc-zzz','acc-tear'].forEach(cls => {
+   'acc-ear-l','acc-ear-r','acc-antenna-l','acc-antenna-r','acc-heart','acc-zzz','acc-tear'].forEach(cls => {{
     const el = document.createElement('div'); el.className = cls; face.appendChild(el);
-  });
-  for(let i=0;i<3;i++) { const s = document.createElement('div'); s.className = 'acc-sparkle'; face.appendChild(s); }
-})();
+  }});
+  for(let i=0;i<3;i++) {{ const s = document.createElement('div'); s.className = 'acc-sparkle'; face.appendChild(s); }}
+}})();
 
 // special:'huma' keeps its own bespoke CSS (.theme-huma). Everything else is
 // a color+shape+accessory "recipe" applied to the same shared face parts.
 // accessory flags map straight to the .acc-* CSS classes above.
-const FACE_PRESETS = {
-  default:   {label:'Classic',    emoji:'🙂'},
-  huma:      {label:'Aya Huma',   emoji:'🌞', special:'huma'},
-  puppy:     {label:'Puppy',      emoji:'🐶', eye:'#3a2a1a', mouth:'#3a2a1a', nose:'#1a1008', bg:'#e8c39e', mouthShape:'smile', acc:['ears']},
-  oldman:    {label:'Old Man',    emoji:'👴', eye:'#5c6b78', mouth:'#5c6b78', nose:'#8a7a6a', bg:'#cfd6dc', mouthShape:'flat',  acc:['brows']},
-  hippy:     {label:'Hippy',      emoji:'✌️', eye:'#8a3ffc', mouth:'#ff2fa1', nose:'#ffcc00', bg:'linear-gradient(90deg,#ff5f6d,#ffc371,#47cf73,#00c2ff,#8a3ffc)', mouthShape:'smile'},
-  scientist: {label:'Scientist',  emoji:'🔬', eye:'#00c9ff', mouth:'#213040', nose:'#8a97a6', bg:'#eef3f7', mouthShape:'flat',  acc:['glasses']},
-  happy:     {label:'Happy',      emoji:'😊', eye:'#ffb300', mouth:'#ffb300', nose:'#ffb300', bg:'#3a2a00', mouthShape:'smile'},
-  surprised: {label:'Surprised',  emoji:'😲', eye:'#ffffff', mouth:'#ffffff', nose:'#ffffff', bg:'#1a1030', mouthShape:'open'},
-  angry:     {label:'Angry',      emoji:'😠', eye:'#ff4444', mouth:'#ff4444', nose:'#ff4444', bg:'#2a0000', mouthShape:'frown', acc:['brows']},
-  cool:      {label:'Cool',       emoji:'😎', eye:'#00e5ff', mouth:'#00e5ff', nose:'#00e5ff', bg:'#001820', mouthShape:'smile', acc:['glasses']},
-  love:      {label:'Love',       emoji:'😍', eye:'#ff5c8a', mouth:'#ff5c8a', nose:'#ff5c8a', bg:'#3a0018', mouthShape:'smile', acc:['heart']},
-  sleep:     {label:'Sleep',      emoji:'😴', eye:'#7a8ba0', mouth:'#7a8ba0', nose:'#7a8ba0', bg:'#0a1220', mouthShape:'flat',  acc:['zzz'], eyesClosed:true},
-  sad:       {label:'Sad',        emoji:'😢', eye:'#5599ff', mouth:'#5599ff', nose:'#5599ff', bg:'#0a1830', mouthShape:'frown', acc:['tear']},
-  crazy:     {label:'Crazy',      emoji:'🤪', eye:'#c8ff00', mouth:'#ff00c8', nose:'#00ffea', bg:'#1a0a2a', mouthShape:'open'},
-  bug:       {label:'Bug',        emoji:'🐛', eye:'#8aff00', mouth:'#5a9c00', nose:'#5a9c00', bg:'#0a1a00', mouthShape:'flat',  acc:['antennae']},
-  mind:      {label:'Mind Blown', emoji:'🤯', eye:'#ffee00', mouth:'#ffee00', nose:'#ffee00', bg:'#1a1a00', mouthShape:'open', acc:['sparkles']},
-};
+const FACE_PRESETS = {{
+  default:   {{label:'Classic',    emoji:'🙂'}},
+  huma:      {{label:'Aya Huma',   emoji:'🌞', special:'huma'}},
+  puppy:     {{label:'Puppy',      emoji:'🐶', eye:'#3a2a1a', mouth:'#3a2a1a', nose:'#1a1008', bg:'#e8c39e', mouthShape:'smile', acc:['ears']}},
+  oldman:    {{label:'Old Man',    emoji:'👴', eye:'#5c6b78', mouth:'#5c6b78', nose:'#8a7a6a', bg:'#cfd6dc', mouthShape:'flat',  acc:['brows']}},
+  hippy:     {{label:'Hippy',      emoji:'✌️', eye:'#8a3ffc', mouth:'#ff2fa1', nose:'#ffcc00', bg:'linear-gradient(90deg,#ff5f6d,#ffc371,#47cf73,#00c2ff,#8a3ffc)', mouthShape:'smile'}},
+  scientist: {{label:'Scientist',  emoji:'🔬', eye:'#00c9ff', mouth:'#213040', nose:'#8a97a6', bg:'#eef3f7', mouthShape:'flat',  acc:['glasses']}},
+  happy:     {{label:'Happy',      emoji:'😊', eye:'#ffb300', mouth:'#ffb300', nose:'#ffb300', bg:'#3a2a00', mouthShape:'smile'}},
+  surprised: {{label:'Surprised',  emoji:'😲', eye:'#ffffff', mouth:'#ffffff', nose:'#ffffff', bg:'#1a1030', mouthShape:'open'}},
+  angry:     {{label:'Angry',      emoji:'😠', eye:'#ff4444', mouth:'#ff4444', nose:'#ff4444', bg:'#2a0000', mouthShape:'frown', acc:['brows']}},
+  cool:      {{label:'Cool',       emoji:'😎', eye:'#00e5ff', mouth:'#00e5ff', nose:'#00e5ff', bg:'#001820', mouthShape:'smile', acc:['glasses']}},
+  love:      {{label:'Love',       emoji:'😍', eye:'#ff5c8a', mouth:'#ff5c8a', nose:'#ff5c8a', bg:'#3a0018', mouthShape:'smile', acc:['heart']}},
+  sleep:     {{label:'Sleep',      emoji:'😴', eye:'#7a8ba0', mouth:'#7a8ba0', nose:'#7a8ba0', bg:'#0a1220', mouthShape:'flat',  acc:['zzz'], eyesClosed:true}},
+  sad:       {{label:'Sad',        emoji:'😢', eye:'#5599ff', mouth:'#5599ff', nose:'#5599ff', bg:'#0a1830', mouthShape:'frown', acc:['tear']}},
+  crazy:     {{label:'Crazy',      emoji:'🤪', eye:'#c8ff00', mouth:'#ff00c8', nose:'#00ffea', bg:'#1a0a2a', mouthShape:'open'}},
+  bug:       {{label:'Bug',        emoji:'🐛', eye:'#8aff00', mouth:'#5a9c00', nose:'#5a9c00', bg:'#0a1a00', mouthShape:'flat',  acc:['antennae']}},
+  mind:      {{label:'Mind Blown', emoji:'🤯', eye:'#ffee00', mouth:'#ffee00', nose:'#ffee00', bg:'#1a1a00', mouthShape:'open', acc:['sparkles']}},
+}};
 const MOUTH_SHAPES = ['smile','frown','open'];
 const ACC_FLAGS = ['brows','glasses','ears','antennae','heart','zzz','tear','sparkles'];
 let savedFacePreset = localStorage.getItem('aubie_face_preset') || 'default';
 let previewedFacePreset = savedFacePreset;
 
-function applyFacePreset(key) {
+function applyFacePreset(key) {{
   const p = FACE_PRESETS[key] || FACE_PRESETS.default;
   const ring = document.getElementById('greet-ring');
   ring.classList.remove('theme-huma','eyes-closed');
@@ -1637,9 +1646,9 @@ function applyFacePreset(key) {
   ring.classList.add('preset-'+key);
   ring.style.background = ''; // clear any preset's inline background first
 
-  if(p.special === 'huma') {
+  if(p.special === 'huma') {{
     ring.classList.add('theme-huma');
-  } else {
+  }} else {{
     // Classic has no fixed recipe colors of its own - it uses whatever the
     // eye/mouth color pickers below have saved (or the CSS default green).
     const eyeColor = p.eye || localStorage.getItem('aubie_eye_color') || '';
@@ -1652,56 +1661,56 @@ function applyFacePreset(key) {
     ring.classList.add('mouth-'+(p.mouthShape||'flat'));
     if(p.eyesClosed) ring.classList.add('eyes-closed');
     (p.acc||[]).forEach(a => ring.classList.add('acc-'+a));
-  }
+  }}
   document.getElementById('face-color-controls').style.display = (key==='default') ? 'flex' : 'none';
-}
+}}
 applyFacePreset(savedFacePreset);
 
-function renderFacePresetGrid() {
+function renderFacePresetGrid() {{
   const grid = document.getElementById('face-preset-grid');
   grid.innerHTML = Object.entries(FACE_PRESETS).map(([key,p]) => `
-    <div class="preset-tile${key===previewedFacePreset?' active':''}" data-key="${key}" onclick="previewFacePreset('${key}')">
-      <div class="p-emoji">${p.emoji}</div>
-      <div class="p-label">${p.label}</div>
+    <div class="preset-tile${{key===previewedFacePreset?' active':''}}" data-key="${{key}}" onclick="previewFacePreset('${{key}}')">
+      <div class="p-emoji">${{p.emoji}}</div>
+      <div class="p-label">${{p.label}}</div>
     </div>`).join('');
-}
-function previewFacePreset(key) {
+}}
+function previewFacePreset(key) {{
   previewedFacePreset = key;
   applyFacePreset(key);
   document.querySelectorAll('.preset-tile').forEach(t => t.classList.toggle('active', t.dataset.key===key));
-}
-function openFacePicker() {
+}}
+function openFacePicker() {{
   previewedFacePreset = savedFacePreset;
   renderFacePresetGrid();
   applyFacePreset(previewedFacePreset);
   document.getElementById('face-picker-modal').classList.add('show');
-}
-function closeFacePicker(save) {
-  if(save) {
+}}
+function closeFacePicker(save) {{
+  if(save) {{
     savedFacePreset = previewedFacePreset;
     localStorage.setItem('aubie_face_preset', savedFacePreset);
-  } else {
+  }} else {{
     applyFacePreset(savedFacePreset); // revert the live preview
-  }
+  }}
   document.getElementById('face-picker-modal').classList.remove('show');
-}
+}}
 
 // Eye/mouth color customization - only shown/relevant for the Classic
 // preset; every other preset's colors come from its recipe above.
-function setFaceColor(part, color) {
-  document.getElementById('greet-ring').style.setProperty(`--${part}-color`, color);
-  localStorage.setItem(`aubie_${part}_color`, color);
-}
-['eye','mouth'].forEach(part => {
-  const saved = localStorage.getItem(`aubie_${part}_color`);
-  if(saved) {
-    document.getElementById('greet-ring').style.setProperty(`--${part}-color`, saved);
-    document.getElementById(`${part}-color-input`).value = saved;
-  }
-});
+function setFaceColor(part, color) {{
+  document.getElementById('greet-ring').style.setProperty(`--${{part}}-color`, color);
+  localStorage.setItem(`aubie_${{part}}_color`, color);
+}}
+['eye','mouth'].forEach(part => {{
+  const saved = localStorage.getItem(`aubie_${{part}}_color`);
+  if(saved) {{
+    document.getElementById('greet-ring').style.setProperty(`--${{part}}-color`, saved);
+    document.getElementById(`${{part}}-color-input`).value = saved;
+  }}
+}});
 
 // ── Tab switching ─────────────────────────────────────────────────────────
-function switchTab(name) {
+function switchTab(name) {{
   if (name === 'aubie') moveFaceToAubieTab(); else restoreFaceFromAubieTab();
   if (name !== 'panel-explain') cancelPanelCamera();  // don't leave the rear camera running
   if (name !== 'qr') cancelQrCamera();
@@ -1709,7 +1718,7 @@ function switchTab(name) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
   document.getElementById('tbtn-' + name).classList.add('active');
-}
+}}
 
 // ── Aubie tab: borrow the single #face-widget for a full-screen face ──────
 // There's only one animated face in the page (Watch mode's floating widget,
@@ -1718,7 +1727,7 @@ function switchTab(name) {
 // open and put it back exactly where it was on leave.
 let _faceHomeNextSibling = null;   // where #face-widget sits in <body> normally
 let _facePrevShow = false;         // was the floating widget visible before?
-function moveFaceToAubieTab() {
+function moveFaceToAubieTab() {{
   const fw = document.getElementById('face-widget');
   const mount = document.getElementById('aubie-face-mount');
   if (!fw || !mount || fw.parentElement === mount) return;
@@ -1726,20 +1735,20 @@ function moveFaceToAubieTab() {
   _facePrevShow = fw.classList.contains('show');
   mount.appendChild(fw);
   fw.classList.add('fullscreen', 'show');
-}
-function restoreFaceFromAubieTab() {
+}}
+function restoreFaceFromAubieTab() {{
   const fw = document.getElementById('face-widget');
   if (!fw || !fw.classList.contains('fullscreen')) return;
   fw.classList.remove('fullscreen');
   document.body.insertBefore(fw, _faceHomeNextSibling || null);
   // Only keep it visible if Watch mode wants it, or it was already shown.
   if (!_facePrevShow && !greetMode) fw.classList.remove('show');
-}
+}}
 
 // Typed conversation for the Aubie tab — same persona/memory/voice as
 // "hey aubie" and the Teach-tab ask box (aubieTextChat -> /ask-text,
 // shared chatHistory, spoken reply), plus the class-flow passthrough.
-function aubieTranscriptAdd(who, txt) {
+function aubieTranscriptAdd(who, txt) {{
   const t = document.getElementById('aubie-transcript');
   if (!t) return;
   const d = document.createElement('div');
@@ -1747,62 +1756,62 @@ function aubieTranscriptAdd(who, txt) {
   d.textContent = (who === 'You' ? '🧑 ' : '🦅 ') + txt;
   t.appendChild(d);
   t.scrollTop = t.scrollHeight;
-}
-async function sendAubieChat() {
+}}
+async function sendAubieChat() {{
   const input = document.getElementById('aubie-chat-input');
   const q = (input.value || '').trim();
   if (!q) return;
   input.value = '';
   aubieTranscriptAdd('You', q);
-  if (CLASS_TRIGGER_RE.test(q.toLowerCase())) { await startClass(); return; }
-  if (currentClass) { await submitClassAnswer(q); return; }
+  if (CLASS_TRIGGER_RE.test(q.toLowerCase())) {{ await startClass(); return; }}
+  if (currentClass) {{ await submitClassAnswer(q); return; }}
   const msgEl = document.getElementById('greet-msg');
   if (msgEl) msgEl.textContent = '⏳ Thinking…';
-  try {
-    const data = await aubieTextChat(q, { history: chatHistory, speaker: lastGreeted || undefined });
+  try {{
+    const data = await aubieTextChat(q, {{ history: chatHistory, speaker: lastGreeted || undefined }});
     const reply = data.reply || data.response || data.answer || data.text || data.output || JSON.stringify(data);
-    chatHistory.push({ role: 'user', content: q }, { role: 'assistant', content: reply });
+    chatHistory.push({{ role: 'user', content: q }}, {{ role: 'assistant', content: reply }});
     if (msgEl) msgEl.textContent = reply;
     aubieTranscriptAdd('Aubie', reply);
     await aubieSpeak(reply);
-  } catch (e) {
+  }} catch (e) {{
     if (msgEl) msgEl.textContent = 'Sorry — ' + e.message;
     aubieTranscriptAdd('Aubie', 'Sorry — ' + e.message);
-  }
-}
+  }}
+}}
 
 // ── Helpers ───────────────────────────────────────────────────────────────
-function log(msg, type='info') {
+function log(msg, type='info') {{
   const el = document.getElementById('log');
   const cls = type==='err'?'lerr':type==='ok'?'lok':'linf';
   const ts = new Date().toLocaleTimeString();
-  el.innerHTML += `\n<span class="${cls}">[${ts}] ${msg}</span>`;
+  el.innerHTML += `\n<span class="${{cls}}">[${{ts}}] ${{msg}}</span>`;
   el.scrollTop = el.scrollHeight;
-}
-function setResp(id, txt, state='') {
+}}
+function setResp(id, txt, state='') {{
   const el = document.getElementById(id);
   el.textContent = txt;
   el.className = 'resp show' + (state?' '+state:'');
-}
-function setCode(id, txt) {
+}}
+function setCode(id, txt) {{
   const el = document.getElementById(id);
   el.textContent = txt;
   el.className = 'code-out show';
-}
-async function post(url, body) {
-  const r = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+}}
+async function post(url, body) {{
+  const r = await fetch(url, {{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(body)}});
   return r.json();
-}
+}}
 
 // ── Status ────────────────────────────────────────────────────────────────
-async function checkStatus() {
-  try {
+async function checkStatus() {{
+  try {{
     const r = await fetch('/health');
     const ok = r.ok;
     document.getElementById('status-dot').className = ok ? 'dot online' : 'dot';
     document.getElementById('dog-dot').className    = ok ? 'dog-dot online' : 'dog-dot';
-  } catch { ['status-dot','dog-dot'].forEach(id => document.getElementById(id).className = id==='dog-dot'?'dog-dot':'dot'); }
-}
+  }} catch {{ ['status-dot','dog-dot'].forEach(id => document.getElementById(id).className = id==='dog-dot'?'dog-dot':'dot'); }}
+}}
 checkStatus(); setInterval(checkStatus, 15000);
 
 // ── Camera/mic "insecure origin" fix — browser- and origin-aware ───────────
@@ -1813,67 +1822,67 @@ checkStatus(); setInterval(checkStatus, 15000);
 // different address (Tailscale IP, hostname, a changed DHCP lease, etc).
 // These detect the real browser and use location.origin so the steps always
 // match reality.
-function isFirefox() { return /Firefox/i.test(navigator.userAgent); }
-function insecureOriginFlagsUrl() { return /Edg\//i.test(navigator.userAgent) ? 'edge://flags' : 'chrome://flags'; }
-function insecureOriginBrowserName() {
+function isFirefox() {{ return /Firefox/i.test(navigator.userAgent); }}
+function insecureOriginFlagsUrl() {{ return /Edg\//i.test(navigator.userAgent) ? 'edge://flags' : 'chrome://flags'; }}
+function insecureOriginBrowserName() {{
   if(isFirefox()) return 'Firefox';
   return insecureOriginFlagsUrl()==='edge://flags' ? 'Edge' : 'Chrome';
-}
-function insecureOriginFixHTML() {
+}}
+function insecureOriginFixHTML() {{
   const origin = location.origin;
-  if(isFirefox()) {
+  if(isFirefox()) {{
     return `1. New tab → <b style="color:#ff9944">about:config</b> → accept the warning<br>`
       + `2. Search: <b>media.devices.insecure.enabled</b> → set <b style="color:#00e676">true</b><br>`
       + `3. Search: <b>media.getusermedia.insecure.enabled</b> → set <b style="color:#00e676">true</b><br>`
-      + `4. Reload this page:<br>&nbsp;&nbsp;<b style="color:#00c9ff">${origin}</b>`;
-  }
-  return `1. New tab → <b style="color:#ff9944">${insecureOriginFlagsUrl()}</b><br>`
+      + `4. Reload this page:<br>&nbsp;&nbsp;<b style="color:#00c9ff">${{origin}}</b>`;
+  }}
+  return `1. New tab → <b style="color:#ff9944">${{insecureOriginFlagsUrl()}}</b><br>`
     + `2. Search: <b>insecure origin</b><br>`
-    + `3. Paste in the box:<br>&nbsp;&nbsp;<b style="color:#00c9ff">${origin}</b><br>`
+    + `3. Paste in the box:<br>&nbsp;&nbsp;<b style="color:#00c9ff">${{origin}}</b><br>`
     + `4. Dropdown → <b style="color:#00e676">✅ Enabled</b><br>`
     + `5. Click <b>Restart</b> button`;
-}
-function insecureOriginFixText() {
+}}
+function insecureOriginFixText() {{
   const origin = location.origin;
-  if(isFirefox()) {
+  if(isFirefox()) {{
     return '📵 Camera/mic blocked by browser security (insecure HTTP origin).\n\n' +
       'Fix (Firefox):\n' +
       '1. Open a new tab → type:  about:config  → accept the warning\n' +
       '2. Search: media.devices.insecure.enabled → set to true\n' +
       '3. Search: media.getusermedia.insecure.enabled → set to true\n' +
-      `4. Reload this page:  ${origin}\n\n` +
+      `4. Reload this page:  ${{origin}}\n\n` +
       'After reload, camera/mic will work!';
-  }
+  }}
   return '📵 Camera/mic blocked by browser security (insecure HTTP origin).\n\n' +
     'Fix (takes 30 seconds):\n' +
-    `1. Open a new tab → type:  ${insecureOriginFlagsUrl()}\n` +
+    `1. Open a new tab → type:  ${{insecureOriginFlagsUrl()}}\n` +
     '2. Search: insecure origin\n' +
     '3. Find "Insecure origins treated as secure"\n' +
-    `4. Paste into the box:  ${origin}\n` +
+    `4. Paste into the box:  ${{origin}}\n` +
     '5. Change dropdown to ✅ Enabled\n' +
     '6. Click the blue Restart button\n\n' +
     'After restart, reload this page — camera/mic will work!';
-}
+}}
 
 // Show camera unlock banner if mediaDevices is blocked
-if(!navigator.mediaDevices) {
+if(!navigator.mediaDevices) {{
   document.getElementById('cam-unlock-intro').innerHTML =
-    `${insecureOriginBrowserName()} is blocking camera access on HTTP.<br>Fix it in 30 seconds:`;
+    `${{insecureOriginBrowserName()}} is blocking camera access on HTTP.<br>Fix it in 30 seconds:`;
   document.getElementById('cam-unlock-steps').innerHTML = insecureOriginFixHTML();
   document.getElementById('cam-unlock-banner').style.display = 'block';
-}
+}}
 
 // ── Text chat endpoint probe ──────────────────────────────────────────────
 // /converse expects `audio` (voice). We probe for the real text endpoint.
 let _textEndpoint = null; // cached once found
 let _textField    = 'message';
 
-async function aubieTextChat(message, extra={}) {
+async function aubieTextChat(message, extra={{}}) {{
   // If we already found the working endpoint, use it
-  if(_textEndpoint) {
-    const data = await post(_textEndpoint, {[_textField]: message, ...extra});
+  if(_textEndpoint) {{
+    const data = await post(_textEndpoint, {{[_textField]: message, ...extra}});
     if(!data.detail) return data;
-  }
+  }}
   // Probe list — /ask-text is our own Ollama proxy added to phone_ui.py
   const probes = [
     ['/ask-text',  'message'],   // ← our own Ollama route (most reliable)
@@ -1885,161 +1894,161 @@ async function aubieTextChat(message, extra={}) {
     ['/converse',  'text'],
     ['/converse',  'message'],
   ];
-  for(const [ep, field] of probes) {
-    try {
-      const data = await post(ep, {[field]: message, ...extra});
-      if(!data.detail) {          // 'detail' = FastAPI 422 / 404 error
+  for(const [ep, field] of probes) {{
+    try {{
+      const data = await post(ep, {{[field]: message, ...extra}});
+      if(!data.detail) {{          // 'detail' = FastAPI 422 / 404 error
         _textEndpoint = ep;
         _textField    = field;
-        log(`Text endpoint found: ${ep} (field: ${field})`,'ok');
+        log(`Text endpoint found: ${{ep}} (field: ${{field}})`,'ok');
         return data;
-      }
-    } catch {}
-  }
-  throw new Error('No text endpoint responded. SSH to rig and run:\ngrep -n "@app\\." ~/AUBIEETERNAL/assistant_server.py | head -80');
-}
+      }}
+    }} catch {{}}
+  }}
+  throw new Error('No text endpoint responded. SSH to rig and run:\ngrep -n "@app\\." {_AUBIE_HOME}/AUBIEETERNAL/assistant_server.py | head -80');
+}}
 
 // ── Ask / Teach ───────────────────────────────────────────────────────────
 // Running conversation so the Ask box supports real follow-ups instead of
 // each question being a fresh, context-free call to Ollama.
 let chatHistory = [];
-function renderChatHistory() {
+function renderChatHistory() {{
   return chatHistory.map(t => (t.role==='user'?'🧑 You: ':'🤖 Aubie: ') + t.content).join('\n\n');
-}
-function newConversation() {
+}}
+function newConversation() {{
   chatHistory = [];
   const el = document.getElementById('ask-resp');
   el.textContent = ''; el.className = 'resp';
-}
-async function sendAsk() {
+}}
+async function sendAsk() {{
   const q = document.getElementById('ask-input').value.trim(); if(!q) return;
   document.getElementById('ask-input').value = '';
-  if(currentClass) { await submitClassAnswer(q); return; }
+  if(currentClass) {{ await submitClassAnswer(q); return; }}
   setResp('ask-resp', renderChatHistory() + (chatHistory.length?'\n\n':'') + '⏳ Thinking…', 'thinking');
-  log(`Ask: ${q.slice(0,50)}…`);
-  try {
-    const data = await aubieTextChat(q, {history: chatHistory});
+  log(`Ask: ${{q.slice(0,50)}}…`);
+  try {{
+    const data = await aubieTextChat(q, {{history: chatHistory}});
     const reply = data.reply||data.response||data.answer||data.text||data.output||JSON.stringify(data);
-    chatHistory.push({role:'user', content:q}, {role:'assistant', content:reply});
+    chatHistory.push({{role:'user', content:q}}, {{role:'assistant', content:reply}});
     setResp('ask-resp', renderChatHistory(), 'ok'); log('Answer received','ok');
     incrementProgress(q);
     if(document.getElementById('speak-toggle')?.checked) aubieSpeak(reply);
-  } catch(e) { setResp('ask-resp', renderChatHistory() + `\n\n⚠️ Error: ${e.message}`, 'error'); log('Ask failed: '+e.message,'err'); }
-}
-function quickTopic(p) {
+  }} catch(e) {{ setResp('ask-resp', renderChatHistory() + `\n\n⚠️ Error: ${{e.message}}`, 'error'); log('Ask failed: '+e.message,'err'); }}
+}}
+function quickTopic(p) {{
   document.getElementById('ask-input').value = p; sendAsk();
   switchTab('teach');
-  document.getElementById('tab-teach').scrollTo({top:0,behavior:'smooth'});
-}
+  document.getElementById('tab-teach').scrollTo({{top:0,behavior:'smooth'}});
+}}
 
 // ── Build Code ────────────────────────────────────────────────────────────
-async function sendBuild() {
+async function sendBuild() {{
   const req = document.getElementById('build-input').value.trim(); if(!req) return;
   setResp('build-status','⚙️ Running dual-road orchestrator… (this takes 30–90 sec)','thinking');
   document.getElementById('build-code').className='code-out';
   document.getElementById('build-iter').style.display='none';
-  log(`Build: ${req.slice(0,50)}…`);
-  try {
-    const data = await post('/build-code',{request:req});
-    if(data.success) {
-      setResp('build-status',`✅ Build SUCCEEDED\n📄 ${data.output_file}`,'ok');
+  log(`Build: ${{req.slice(0,50)}}…`);
+  try {{
+    const data = await post('/build-code',{{request:req}});
+    if(data.success) {{
+      setResp('build-status',`✅ Build SUCCEEDED\n📄 ${{data.output_file}}`,'ok');
       const lastLog = data.run_log?.[data.run_log.length-1];
       const out = lastLog?.stdout?.trim()||'(no stdout)';
-      setCode('build-code',`// ── GENERATED CODE ──\n${data.final_code}\n\n// ── OUTPUT ──\n${out}`);
+      setCode('build-code',`// ── GENERATED CODE ──\n${{data.final_code}}\n\n// ── OUTPUT ──\n${{out}}`);
       const iterEl = document.getElementById('build-iter');
-      document.getElementById('build-iter-text').textContent = `Completed in ${data.iterations} iteration(s)`;
+      document.getElementById('build-iter-text').textContent = `Completed in ${{data.iterations}} iteration(s)`;
       iterEl.style.display='inline-flex';
-      log(`Build OK — ${data.iterations} iteration(s)`,'ok');
-    } else {
-      setResp('build-status',`❌ Build FAILED after ${data.iterations} iteration(s)\n${data.error_message}`,'error');
-      if(data.final_code) setCode('build-code', `// ── BEST ATTEMPT ──\n${data.final_code}`);
+      log(`Build OK — ${{data.iterations}} iteration(s)`,'ok');
+    }} else {{
+      setResp('build-status',`❌ Build FAILED after ${{data.iterations}} iteration(s)\n${{data.error_message}}`,'error');
+      if(data.final_code) setCode('build-code', `// ── BEST ATTEMPT ──\n${{data.final_code}}`);
       log('Build failed after max retries','err');
-    }
-  } catch(e) { setResp('build-status','Error: '+e.message,'error'); log('Build error: '+e.message,'err'); }
-}
-function quickBuild(prompt) {
+    }}
+  }} catch(e) {{ setResp('build-status','Error: '+e.message,'error'); log('Build error: '+e.message,'err'); }}
+}}
+function quickBuild(prompt) {{
   document.getElementById('build-input').value = prompt;
   sendBuild();
-}
+}}
 
 // ── Voice — uses browser SpeechRecognition (works on HTTP) → Ollama text ──
 let _srActive = false;
 let _srObj = null;
 
-function toggleMic() {
-  if(_srActive) { stopSpeech(); return; }
+function toggleMic() {{
+  if(_srActive) {{ stopSpeech(); return; }}
   startSpeech();
-}
+}}
 
-function startSpeech() {
+function startSpeech() {{
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR) {
+  if(!SR) {{
     setResp('voice-resp','⚠️ Speech recognition not supported in this browser.\nUse Chrome or Edge and make sure the microphone flag is set.','error');
     return;
-  }
+  }}
   _srObj = new SR();
   _srObj.lang = 'en-US';
   _srObj.interimResults = false;
   _srObj.maxAlternatives = 1;
 
-  _srObj.onstart = ()=>{
+  _srObj.onstart = ()=>{{
     _srActive = true;
     document.getElementById('mic-btn').className = 'mic-ring listening';
     document.getElementById('mic-lbl').textContent = '🎤 Listening… tap to stop';
     setResp('voice-resp','🎤 Listening…','thinking');
     log('Voice: listening…','info');
-  };
-  _srObj.onspeechend = ()=>{ _srObj.stop(); };
-  _srObj.onerror = (e)=>{
+  }};
+  _srObj.onspeechend = ()=>{{ _srObj.stop(); }};
+  _srObj.onerror = (e)=>{{
     _srActive = false;
     document.getElementById('mic-btn').className = 'mic-ring';
     document.getElementById('mic-lbl').textContent = 'Tap to speak to Aubie';
-    if(e.error==='not-allowed') {
+    if(e.error==='not-allowed') {{
       setResp('voice-resp', insecureOriginFixText(), 'error');
-    } else {
+    }} else {{
       setResp('voice-resp','Mic error: '+e.error,'error');
-    }
+    }}
     log('Speech error: '+e.error,'err');
-  };
-  _srObj.onresult = async (e)=>{
+  }};
+  _srObj.onresult = async (e)=>{{
     _srActive = false;
     document.getElementById('mic-btn').className = 'mic-ring';
     document.getElementById('mic-lbl').textContent = 'Processing…';
     const transcript = e.results[0][0].transcript;
-    log(`Heard: "${transcript.slice(0,60)}"`, 'ok');
-    setResp('voice-resp', `🗣️ "${transcript}"\n\n⏳ Thinking…`, 'thinking');
-    try {
+    log(`Heard: "${{transcript.slice(0,60)}}"`, 'ok');
+    setResp('voice-resp', `🗣️ "${{transcript}}"\n\n⏳ Thinking…`, 'thinking');
+    try {{
       const data = await aubieTextChat(transcript);
       const reply = data.reply||data.response||data.answer||data.text||data.output||JSON.stringify(data);
-      setResp('voice-resp', `🗣️ You: "${transcript}"\n\n💬 Aubie: ${reply}`, 'ok');
+      setResp('voice-resp', `🗣️ You: "${{transcript}}"\n\n💬 Aubie: ${{reply}}`, 'ok');
       if(document.getElementById('speak-toggle')?.checked) aubieSpeak(reply);
       log('Voice reply received','ok');
-    } catch(err) {
-      setResp('voice-resp', `🗣️ "${transcript}"\n\n❌ ${err.message}`, 'error');
+    }} catch(err) {{
+      setResp('voice-resp', `🗣️ "${{transcript}}"\n\n❌ ${{err.message}}`, 'error');
       log('Voice reply error: '+err.message,'err');
-    }
+    }}
     document.getElementById('mic-lbl').textContent = 'Tap to speak to Aubie';
-  };
+  }};
 
-  try { _srObj.start(); }
-  catch(e) { setResp('voice-resp','Could not start mic: '+e.message,'error'); }
-}
+  try {{ _srObj.start(); }}
+  catch(e) {{ setResp('voice-resp','Could not start mic: '+e.message,'error'); }}
+}}
 
-function stopSpeech() {
+function stopSpeech() {{
   if(_srObj) _srObj.stop();
   _srActive = false;
   document.getElementById('mic-btn').className = 'mic-ring';
   document.getElementById('mic-lbl').textContent = 'Tap to speak to Aubie';
-}
+}}
 
 // ── Camera ────────────────────────────────────────────────────────────────
 // Uses the tablet's own (rear) camera for a one-shot capture - there's no
 // robot /snapshot or /vision/describe route to call anymore; the rig only
 // has /vision/what_do_you_see (YOLO object/color/QR summary, JSON body).
 let lastCamB64 = null;
-async function captureTabletFrame() {
-  if(!navigator.mediaDevices) { cameraBlockedMsg('cam-resp'); return null; }
-  const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+async function captureTabletFrame() {{
+  if(!navigator.mediaDevices) {{ cameraBlockedMsg('cam-resp'); return null; }}
+  const stream = await navigator.mediaDevices.getUserMedia({{video:{{facingMode:'environment'}}}});
   const video = document.createElement('video');
   video.srcObject = stream; video.playsInline = true;
   await video.play();
@@ -2049,33 +2058,33 @@ async function captureTabletFrame() {
   canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
   stream.getTracks().forEach(t=>t.stop());
   return canvas.toDataURL('image/jpeg',0.85).split(',')[1];
-}
-async function takeSnapshot() {
-  try {
+}}
+async function takeSnapshot() {{
+  try {{
     lastCamB64 = await captureTabletFrame();
     if(!lastCamB64) return;
     const img = document.getElementById('cam-preview');
     img.src = 'data:image/jpeg;base64,'+lastCamB64; img.style.display='block';
     log('Snapshot','ok');
-  } catch(e){log('Snapshot error: '+e.message,'err');}
-}
-async function describeScene() {
+  }} catch(e){{log('Snapshot error: '+e.message,'err');}}
+}}
+async function describeScene() {{
   setResp('cam-resp','👁️ Looking…','thinking');
-  try {
+  try {{
     if(!lastCamB64) lastCamB64 = await captureTabletFrame();
-    if(!lastCamB64) { setResp('cam-resp','No photo — camera access needed first','error'); return; }
+    if(!lastCamB64) {{ setResp('cam-resp','No photo — camera access needed first','error'); return; }}
     // /vision_describe uses the qwen2.5vl:7b vision model for a real
     // natural-language description (multipart upload, not JSON).
     const blob = b64ToBlob(lastCamB64);
     const form = new FormData();
     form.append('image', blob, 'frame.jpg');
     form.append('prompt', 'Describe what you see in detail.');
-    const r = await fetch('/vision_describe', {method:'POST', body: form});
+    const r = await fetch('/vision_describe', {{method:'POST', body: form}});
     const data = await r.json();
-    if(!r.ok) { setResp('cam-resp', data.detail||'Vision error', 'error'); return; }
+    if(!r.ok) {{ setResp('cam-resp', data.detail||'Vision error', 'error'); return; }}
     setResp('cam-resp', data.description||JSON.stringify(data), 'ok'); log('Scene described','ok');
-  } catch(e){setResp('cam-resp','Vision error: '+e.message,'error');}
-}
+  }} catch(e){{setResp('cam-resp','Vision error: '+e.message,'error');}}
+}}
 
 // ── Explain a control panel ─────────────────────────────────────────────
 // Live viewfinder -> deliberate capture -> POST /explain_panel -> structured
@@ -2088,12 +2097,12 @@ let peStream = null;      // live viewfinder MediaStream while the person frames
 
 // Step 1: open a live viewfinder so the person can aim before committing -
 // no instant/blind snapshot. Rear camera (environment).
-async function startPanelCamera() {
+async function startPanelCamera() {{
   if (peBusy || peStream) return;
-  if (!navigator.mediaDevices) { cameraBlockedMsg('pe-resp'); return; }
-  try {
-    peStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-  } catch(e) { setResp('pe-resp','Camera error: '+e.message,'error'); return; }
+  if (!navigator.mediaDevices) {{ cameraBlockedMsg('pe-resp'); return; }}
+  try {{
+    peStream = await navigator.mediaDevices.getUserMedia({{video:{{facingMode:'environment'}}}});
+  }} catch(e) {{ setResp('pe-resp','Camera error: '+e.message,'error'); return; }}
   document.getElementById('pe-video').srcObject = peStream;
   document.getElementById('pe-viewfinder').style.display = 'block';
   document.getElementById('pe-cam-actions').style.display = 'flex';
@@ -2101,34 +2110,34 @@ async function startPanelCamera() {
   document.getElementById('pe-preview').style.display = 'none';
   document.getElementById('pe-result').style.display = 'none';
   setResp('pe-resp','📷 Aim at the whole panel — display and all buttons in frame — then tap Capture','ok');
-}
+}}
 
-function _peStopStream() {
-  if (peStream) { peStream.getTracks().forEach(t => t.stop()); peStream = null; }
+function _peStopStream() {{
+  if (peStream) {{ peStream.getTracks().forEach(t => t.stop()); peStream = null; }}
   const v = document.getElementById('pe-video');
   if (v) v.srcObject = null;
   document.getElementById('pe-viewfinder').style.display = 'none';
   document.getElementById('pe-cam-actions').style.display = 'none';
   document.getElementById('pe-cam-btn').style.display = 'block';
-}
+}}
 
 // Back out of the viewfinder without capturing. Also called by switchTab() so
 // the rear camera doesn't keep running after you leave the tab.
-function cancelPanelCamera() {
+function cancelPanelCamera() {{
   if (!peStream) return;
   _peStopStream();
   document.getElementById('pe-cam-btn').textContent = '📷 Read this panel';
   setResp('pe-resp','', '');
-}
+}}
 
 // Step 2: capture the frame the person framed and send it. From the fetch
 // onward this is byte-for-byte the old explainPanel() body.
-async function capturePanel() {
+async function capturePanel() {{
   if (peBusy || !peStream) return;
   peBusy = true;
   const snap = document.getElementById('pe-snap-btn');
   if (snap) snap.disabled = true;
-  try {
+  try {{
     const video = document.getElementById('pe-video');
     const canvas = document.createElement('canvas');
     canvas.width = video.videoWidth || 1280;
@@ -2146,78 +2155,78 @@ async function capturePanel() {
     form.append('image', b64ToBlob(b64), 'panel.jpg');
     const q = document.getElementById('pe-q').value.trim();
     if (q) form.append('question', q);
-    try {
-      const r = await fetch('/explain_panel', {method:'POST', body: form});
+    try {{
+      const r = await fetch('/explain_panel', {{method:'POST', body: form}});
       const d = await r.json();
-      if (!r.ok) { setResp('pe-resp', d.detail || 'Panel read failed', 'error'); return; }
+      if (!r.ok) {{ setResp('pe-resp', d.detail || 'Panel read failed', 'error'); return; }}
       renderPanel(d);
       setResp('pe-resp','', '');
-    } catch(e) { setResp('pe-resp','Panel read failed: '+e.message,'error'); }
-  } finally {
+    }} catch(e) {{ setResp('pe-resp','Panel read failed: '+e.message,'error'); }}
+  }} finally {{
     peBusy = false;
     if (snap) snap.disabled = false;
-  }
-}
-function renderPanel(d) {
+  }}
+}}
+function renderPanel(d) {{
   const dev = d.device_guess || 'this panel';
   const plang = (d.panel_language && d.panel_language !== 'unknown')
-    ? ` · labels in ${d.panel_language}` : '';
-  document.getElementById('pe-head').textContent = `This looks like ${dev}${plang}.`;
+    ? ` · labels in ${{d.panel_language}}` : '';
+  document.getElementById('pe-head').textContent = `This looks like ${{dev}}${{plang}}.`;
 
   const stepsBox = document.getElementById('pe-steps');
   const ol = document.getElementById('pe-steps-list');
   ol.innerHTML = '';
-  if (d.task && Array.isArray(d.task.steps) && d.task.steps.length) {
-    d.task.steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
+  if (d.task && Array.isArray(d.task.steps) && d.task.steps.length) {{
+    d.task.steps.forEach(s => {{ const li = document.createElement('li'); li.textContent = s; ol.appendChild(li); }});
     stepsBox.style.display = 'block';
-  } else {
+  }} else {{
     stepsBox.style.display = 'none';
-  }
+  }}
 
   const tb = document.getElementById('pe-controls');
   tb.innerHTML = '';
-  (d.controls || []).forEach(c => {
+  (d.controls || []).forEach(c => {{
     const tr = document.createElement('tr');
     tr.style.borderTop = '1px solid var(--border)';
-    const cell = (txt, muted) => {
+    const cell = (txt, muted) => {{
       const td = document.createElement('td');
       td.style.padding = '6px'; td.style.verticalAlign = 'top';
       if (muted) td.style.color = 'var(--sub)';
       td.textContent = txt || '';
       return td;
-    };
+    }};
     const seen = c.label_seen || (c.position ? '(' + c.position + ')' : '(icon)');
     tr.appendChild(cell(seen));
     tr.appendChild(cell(c.label_translated, true));
     tr.appendChild(cell(c.does));
     tb.appendChild(tr);
-  });
+  }});
 
   document.getElementById('pe-result').style.display = 'block';
   peLastAudio = d.audio_b64 || null;
   if (peLastAudio) playB64Wav(peLastAudio);
-}
-function pePlayAgain() { if (peLastAudio) playB64Wav(peLastAudio); }
-function playB64Wav(b64) {
-  try {
+}}
+function pePlayAgain() {{ if (peLastAudio) playB64Wav(peLastAudio); }}
+function playB64Wav(b64) {{
+  try {{
     const url = URL.createObjectURL(b64ToBlob(b64, 'audio/wav'));
     const a = new Audio(url);
     a.onended = () => URL.revokeObjectURL(url);
-    a.play().catch(()=>{});
-  } catch(e){ log('Audio play failed: '+e.message,'err'); }
-}
+    a.play().catch(()=>{{}});
+  }} catch(e){{ log('Audio play failed: '+e.message,'err'); }}
+}}
 
 // ── QR Airlock ───────────────────────────────────────────────────────────
 // Decode a scanned QR on the rig (POST /qr/check), show the raw URL + verdict.
 // Never navigates to the link. Buttons below are all explicit taps.
-let qrLast = null;   // last verdict payload {payload, payload_sha256, registered_domain, verdict}
-const QR_BADGE = {
+let qrLast = null;   // last verdict payload {{payload, payload_sha256, registered_domain, verdict}}
+const QR_BADGE = {{
   confirmed_bad: ['#5a1a1a', '#ffb3b3', '⛔ Known bad — do not open'],
   suspicious:    ['#4a3a10', '#ffdd88', '⚠️ Suspicious — read it carefully'],
   withdrawn:     ['#333',    '#ccc',    'ℹ️ Was flagged, flag withdrawn'],
   allowed:       ['#12351f', '#9be8b4', '✅ On your household allow list'],
   unknown:       ['#1c2f45', '#cfe8ff', '❔ Nothing on record — read it yourself'],
-};
+}};
 // Live viewfinder -> deliberate capture -> POST /qr/check. Mirrors the Panel
 // tab's flow; replaces the old blind captureTabletFrame() instant grab that
 // gave no chance to line the code up.
@@ -2236,28 +2245,28 @@ let _qrHoldUntil = 0;     // reticle "hold steady" beat end (item 4); 0 = inacti
 // Single source of truth for the Capture button's enabled/label state.
 // Gates: the settle window (item 2) and, when the reticle is active, the
 // brief "hold steady" beat after a code is first framed (item 4).
-function _qrUpdateSnap() {
+function _qrUpdateSnap() {{
   const s = document.getElementById('qr-snap-btn');
   if (!s) return;
   const holding = Date.now() < _qrHoldUntil;
   s.disabled = !(_qrSettleDone && !holding);
   s.textContent = !_qrSettleDone ? '📸 Focusing…' : (holding ? '✋ Hold steady…' : '📸 Capture');
-}
+}}
 
-async function startQrCamera() {
+async function startQrCamera() {{
   if (qrScanBusy || qrStream) return;
-  if (!navigator.mediaDevices) { cameraBlockedMsg('qr-resp'); return; }
-  try {
+  if (!navigator.mediaDevices) {{ cameraBlockedMsg('qr-resp'); return; }}
+  try {{
     // Ask for a high native resolution: more pixels on a small/distant QR
     // gives the phone's own continuous autofocus more detail and pyzbar/cv2
     // more signal. `ideal` only — the browser negotiates down on devices
     // that can't deliver it, never fails.
-    qrStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'environment',
-               width:  { ideal: 2560 },
-               height: { ideal: 1440 } }
-    });
-  } catch(e) { setResp('qr-resp','Camera error: '+e.message,'error'); return; }
+    qrStream = await navigator.mediaDevices.getUserMedia({{
+      video: {{ facingMode: 'environment',
+               width:  {{ ideal: 2560 }},
+               height: {{ ideal: 1440 }} }}
+    }});
+  }} catch(e) {{ setResp('qr-resp','Camera error: '+e.message,'error'); return; }}
   document.getElementById('qr-video').srcObject = qrStream;
   _qrInitZoom();   // item 3: probe hardware zoom, else set up CSS digital zoom
   document.getElementById('qr-viewfinder').style.display = 'block';
@@ -2272,19 +2281,19 @@ async function startQrCamera() {
   _qrSettleDone = false; _qrHoldUntil = 0;
   _qrUpdateSnap();
   if (qrSettleTimer) clearTimeout(qrSettleTimer);
-  qrSettleTimer = setTimeout(() => {
+  qrSettleTimer = setTimeout(() => {{
     qrSettleTimer = null; _qrSettleDone = true; _qrUpdateSnap();
-  }, QR_SETTLE_MS);
+  }}, QR_SETTLE_MS);
 
   _qrWirePinch();
   _qrStartReticle();
-}
+}}
 
-function _qrStopStream() {
+function _qrStopStream() {{
   _qrStopReticle();
-  if (qrSettleTimer) { clearTimeout(qrSettleTimer); qrSettleTimer = null; }
+  if (qrSettleTimer) {{ clearTimeout(qrSettleTimer); qrSettleTimer = null; }}
   _qrSettleDone = false; _qrHoldUntil = 0;
-  if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
+  if (qrStream) {{ qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }}
   const v = document.getElementById('qr-video');
   if (v) v.srcObject = null;
   // item 3: drop any CSS digital-zoom transform (native zoom dies with the track)
@@ -2295,7 +2304,7 @@ function _qrStopStream() {
   document.getElementById('qr-viewfinder').style.display = 'none';
   document.getElementById('qr-cam-actions').style.display = 'none';
   document.getElementById('qr-cam-btn').style.display = 'block';
-}
+}}
 
 // ── Item 3: pinch-to-zoom on the live QR preview ────────────────────────
 // Real MediaStreamTrack zoom where the platform supports it (some Android
@@ -2305,65 +2314,65 @@ function _qrStopStream() {
 // phone inside its minimum focus distance (the curved-glass blur case).
 let qrZoom = 1;                                  // current factor
 let qrZoomNative = false;                        // true = hardware/track zoom
-let qrZoomRange = { min: 1, max: 4, step: 0.1 }; // CSS-path default range
+let qrZoomRange = {{ min: 1, max: 4, step: 0.1 }}; // CSS-path default range
 let _qrPinchWired = false;
 let _qrPinchDist = 0;
 let _qrPinchZoom0 = 1;
 
-function _qrInitZoom() {
+function _qrInitZoom() {{
   qrZoom = 1; _qrPinchDist = 0; qrZoomNative = false;
-  qrZoomRange = { min: 1, max: 4, step: 0.1 };
-  try {
+  qrZoomRange = {{ min: 1, max: 4, step: 0.1 }};
+  try {{
     const track = qrStream && qrStream.getVideoTracks()[0];
-    const caps = (track && track.getCapabilities) ? track.getCapabilities() : {};
-    if (caps.zoom && Number(caps.zoom.max) > Number(caps.zoom.min || 1)) {
+    const caps = (track && track.getCapabilities) ? track.getCapabilities() : {{}};
+    if (caps.zoom && Number(caps.zoom.max) > Number(caps.zoom.min || 1)) {{
       qrZoomNative = true;
-      qrZoomRange = { min: caps.zoom.min || 1, max: caps.zoom.max, step: caps.zoom.step || 0.1 };
-      const s = track.getSettings ? track.getSettings() : {};
+      qrZoomRange = {{ min: caps.zoom.min || 1, max: caps.zoom.max, step: caps.zoom.step || 0.1 }};
+      const s = track.getSettings ? track.getSettings() : {{}};
       qrZoom = s.zoom || qrZoomRange.min;
-    }
-  } catch(e) { qrZoomNative = false; }
-}
+    }}
+  }} catch(e) {{ qrZoomNative = false; }}
+}}
 
-function _qrTouchDist(t) {
+function _qrTouchDist(t) {{
   return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-}
+}}
 
-function _qrSetZoom(z) {
+function _qrSetZoom(z) {{
   z = Math.max(qrZoomRange.min, Math.min(qrZoomRange.max, z));
   qrZoom = z;
-  if (qrZoomNative) {
+  if (qrZoomNative) {{
     const track = qrStream && qrStream.getVideoTracks()[0];
-    if (track) track.applyConstraints({ advanced: [{ zoom: z }] }).catch(() => {});
-  } else {
-    const tf = z > 1 ? `scale(${z.toFixed(3)})` : '';
+    if (track) track.applyConstraints({{ advanced: [{{ zoom: z }}] }}).catch(() => {{}});
+  }} else {{
+    const tf = z > 1 ? `scale(${{z.toFixed(3)}})` : '';
     const v = document.getElementById('qr-video');
     const ov = document.getElementById('qr-overlay');
     if (v) v.style.transform = tf;
     if (ov) ov.style.transform = tf;   // keep the reticle aligned with the zoomed feed
-  }
-}
+  }}
+}}
 
-function _qrWirePinch() {
+function _qrWirePinch() {{
   if (_qrPinchWired) return;
   _qrPinchWired = true;
   const vf = document.getElementById('qr-viewfinder');
-  vf.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 2 && qrStream) {
+  vf.addEventListener('touchstart', (e) => {{
+    if (e.touches.length === 2 && qrStream) {{
       _qrPinchDist = _qrTouchDist(e.touches);
       _qrPinchZoom0 = qrZoom;
-    }
-  }, { passive: true });
-  vf.addEventListener('touchmove', (e) => {
-    if (e.touches.length === 2 && qrStream && _qrPinchDist > 0) {
+    }}
+  }}, {{ passive: true }});
+  vf.addEventListener('touchmove', (e) => {{
+    if (e.touches.length === 2 && qrStream && _qrPinchDist > 0) {{
       e.preventDefault();   // stop Safari's page pinch-zoom while framing
       _qrSetZoom(_qrPinchZoom0 * (_qrTouchDist(e.touches) / _qrPinchDist));
-    }
-  }, { passive: false });
-  const end = () => { _qrPinchDist = 0; };
-  vf.addEventListener('touchend', end, { passive: true });
-  vf.addEventListener('touchcancel', end, { passive: true });
-}
+    }}
+  }}, {{ passive: false }});
+  const end = () => {{ _qrPinchDist = 0; }};
+  vf.addEventListener('touchend', end, {{ passive: true }});
+  vf.addEventListener('touchcancel', end, {{ passive: true }});
+}}
 
 // ── Live QR-detection reticle ───────────────────────────────────────────
 // Client-side visual aid only: draws a box around a QR the camera currently
@@ -2380,38 +2389,38 @@ let _qrJsqrCanvas = null;     // reused offscreen canvas for the jsQR path
 let _qrJsqrLoad = null;       // memoized <script> load promise
 let _qrLastSeen = null;       // 'good' | 'hold' | 'far' | null — edge-triggered hint + Capture gate
 
-function _qrLoadJsqr() {
+function _qrLoadJsqr() {{
   if (window.jsQR) return Promise.resolve(true);
   if (_qrJsqrLoad) return _qrJsqrLoad;
-  _qrJsqrLoad = new Promise((resolve) => {
+  _qrJsqrLoad = new Promise((resolve) => {{
     const s = document.createElement('script');
     s.src = '/pwa/jsqr.js'; s.async = true;
     s.onload = () => resolve(typeof window.jsQR === 'function');
-    s.onerror = () => { _qrJsqrLoad = null; resolve(false); };
+    s.onerror = () => {{ _qrJsqrLoad = null; resolve(false); }};
     document.head.appendChild(s);
-  });
+  }});
   return _qrJsqrLoad;
-}
+}}
 
-async function _qrStartReticle() {
+async function _qrStartReticle() {{
   if (qrDetectTimer) return;
   qrDetectMode = null;
 
-  if ('BarcodeDetector' in window) {
-    try {
+  if ('BarcodeDetector' in window) {{
+    try {{
       const fmts = await BarcodeDetector.getSupportedFormats();
-      if (fmts.includes('qr_code')) {
-        qrDetector = qrDetector || new BarcodeDetector({formats:['qr_code']});
+      if (fmts.includes('qr_code')) {{
+        qrDetector = qrDetector || new BarcodeDetector({{formats:['qr_code']}});
         qrDetectMode = 'native';
-      }
-    } catch(e) { /* fall through to jsQR */ }
-  }
-  if (!qrDetectMode) {
-    if (await _qrLoadJsqr()) {
+      }}
+    }} catch(e) {{ /* fall through to jsQR */ }}
+  }}
+  if (!qrDetectMode) {{
+    if (await _qrLoadJsqr()) {{
       qrDetectMode = 'jsqr';
       _qrJsqrCanvas = _qrJsqrCanvas || document.createElement('canvas');
-    }
-  }
+    }}
+  }}
   if (!qrDetectMode || !qrStream) return;   // no detector, or cancelled meanwhile
 
   const vid = document.getElementById('qr-video');
@@ -2420,55 +2429,55 @@ async function _qrStartReticle() {
   _qrLastSeen = null; _qrHoldUntil = 0;
   const tickMs = qrDetectMode === 'jsqr' ? 300 : 250;
 
-  qrDetectTimer = setInterval(async () => {
+  qrDetectTimer = setInterval(async () => {{
     if (!qrStream || qrScanBusy || vid.readyState < 2 || !vid.videoWidth) return;
     const vw = vid.videoWidth, vh = vid.videoHeight;
-    const vb = `0 0 ${vw} ${vh}`;
+    const vb = `0 0 ${{vw}} ${{vh}}`;
     if (overlay.getAttribute('viewBox') !== vb) overlay.setAttribute('viewBox', vb);
 
     let pts = null;
-    try {
-      if (qrDetectMode === 'native') {
+    try {{
+      if (qrDetectMode === 'native') {{
         const codes = await qrDetector.detect(vid);
-        if (codes && codes.length) {
+        if (codes && codes.length) {{
           const c = codes[0];
-          const bb = c.boundingBox || {x:0,y:0,width:0,height:0};
+          const bb = c.boundingBox || {{x:0,y:0,width:0,height:0}};
           pts = (c.cornerPoints && c.cornerPoints.length === 4) ? c.cornerPoints : [
-            {x:bb.x,y:bb.y}, {x:bb.x+bb.width,y:bb.y},
-            {x:bb.x+bb.width,y:bb.y+bb.height}, {x:bb.x,y:bb.y+bb.height}];
-        }
-      } else {
+            {{x:bb.x,y:bb.y}}, {{x:bb.x+bb.width,y:bb.y}},
+            {{x:bb.x+bb.width,y:bb.y+bb.height}}, {{x:bb.x,y:bb.y+bb.height}}];
+        }}
+      }} else {{
         // jsQR: decode a downscaled frame, scale its corners back to video px.
         const cw = 400, ch = Math.max(1, Math.round(cw * vh / vw));
         _qrJsqrCanvas.width = cw; _qrJsqrCanvas.height = ch;
-        const cx = _qrJsqrCanvas.getContext('2d', {willReadFrequently:true});
+        const cx = _qrJsqrCanvas.getContext('2d', {{willReadFrequently:true}});
         cx.drawImage(vid, 0, 0, cw, ch);
-        const res = window.jsQR(cx.getImageData(0,0,cw,ch).data, cw, ch, {inversionAttempts:'dontInvert'});
-        if (res && res.location) {
+        const res = window.jsQR(cx.getImageData(0,0,cw,ch).data, cw, ch, {{inversionAttempts:'dontInvert'}});
+        if (res && res.location) {{
           const sx = vw / cw, sy = vh / ch, L = res.location;
           pts = [L.topLeftCorner, L.topRightCorner, L.bottomRightCorner, L.bottomLeftCorner]
-            .map(p => ({x: p.x * sx, y: p.y * sy}));
-        }
-      }
-    } catch(e) { return; }   // transient per-frame error — skip this tick
+            .map(p => ({{x: p.x * sx, y: p.y * sy}}));
+        }}
+      }}
+    }} catch(e) {{ return; }}   // transient per-frame error — skip this tick
 
     _qrRenderDetection(pts, vw, vh, reticle);
-  }, tickMs);
-}
+  }}, tickMs);
+}}
 
 // Shared box + state machine for both detector paths. `pts` is 4 corner
 // points in video-intrinsic pixels (TL, TR, BR, BL), or null for "nothing".
-function _qrRenderDetection(pts, vw, vh, reticle) {
-  if (!pts) {
+function _qrRenderDetection(pts, vw, vh, reticle) {{
+  if (!pts) {{
     reticle.style.display = 'none';
-    if (_qrLastSeen) {
+    if (_qrLastSeen) {{
       _qrLastSeen = null; _qrHoldUntil = 0;
       setResp('qr-resp','📷 Fill the box with the QR code, then tap Capture','');
       _qrUpdateSnap();
-    }
+    }}
     return;
-  }
-  reticle.setAttribute('points', pts.map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '));
+  }}
+  reticle.setAttribute('points', pts.map(p => `${{Math.round(p.x)}},${{Math.round(p.y)}}`).join(' '));
   reticle.style.display = 'block';
 
   // Fraction of the *visible* frame the QR fills — much under ~5% usually
@@ -2479,54 +2488,54 @@ function _qrRenderDetection(pts, vw, vh, reticle) {
   const zoomBoost = qrZoomNative ? 1 : (qrZoom * qrZoom);
   const frac = ((w * h) / (vw * vh || 1)) * zoomBoost;
 
-  if (frac < 0.05) {
+  if (frac < 0.05) {{
     reticle.setAttribute('stroke', '#ffcc44');
-    if (_qrLastSeen !== 'far') {
+    if (_qrLastSeen !== 'far') {{
       _qrLastSeen = 'far'; _qrHoldUntil = 0;
       setResp('qr-resp','🔍 QR seen — move closer','');
       _qrUpdateSnap();
-    }
+    }}
     return;
-  }
+  }}
 
   // Well framed. Item 4: brief "hold steady" beat on the transition into
   // framed before it reads as capture-ready, so autofocus can settle.
   reticle.setAttribute('stroke', '#3ddc84');
-  if (_qrLastSeen === 'far' || _qrLastSeen === null) {
+  if (_qrLastSeen === 'far' || _qrLastSeen === null) {{
     _qrLastSeen = 'hold';
     _qrHoldUntil = Date.now() + QR_HOLD_MS;
     setResp('qr-resp','✋ Hold steady…','');
     _qrUpdateSnap();
-  } else if (_qrLastSeen === 'hold' && Date.now() >= _qrHoldUntil) {
+  }} else if (_qrLastSeen === 'hold' && Date.now() >= _qrHoldUntil) {{
     _qrLastSeen = 'good'; _qrHoldUntil = 0;
     setResp('qr-resp','✅ QR code in view — tap Capture','ok');
     _qrUpdateSnap();
-  }
-}
+  }}
+}}
 
-function _qrStopReticle() {
-  if (qrDetectTimer) { clearInterval(qrDetectTimer); qrDetectTimer = null; }
+function _qrStopReticle() {{
+  if (qrDetectTimer) {{ clearInterval(qrDetectTimer); qrDetectTimer = null; }}
   const reticle = document.getElementById('qr-reticle');
   if (reticle) reticle.style.display = 'none';
   const overlay = document.getElementById('qr-overlay');
   if (overlay) overlay.removeAttribute('viewBox');
   _qrLastSeen = null; _qrHoldUntil = 0;
-}
+}}
 
 // Back out of the viewfinder without capturing. Also called by switchTab().
-function cancelQrCamera() {
+function cancelQrCamera() {{
   if (!qrStream) return;
   _qrStopStream();
   document.getElementById('qr-cam-btn').textContent = '📷 Scan a QR code';
   setResp('qr-resp','', '');
-}
+}}
 
-async function captureQr() {
+async function captureQr() {{
   if (qrScanBusy || !qrStream) return;
   qrScanBusy = true;
   const snap = document.getElementById('qr-snap-btn');
   if (snap) snap.disabled = true;
-  try {
+  try {{
     const video = document.getElementById('qr-video');
     const vw = video.videoWidth || 1280, vh = video.videoHeight || 960;
     // CSS digital zoom (item 3) only crops the displayed feed — send the same
@@ -2546,28 +2555,28 @@ async function captureQr() {
     document.getElementById('qr-preview').style.display = 'block';
     // Decode + display works regardless of trust state — only "Go Live" is gated.
     setResp('qr-resp','🔎 Checking…','thinking');
-    try {
-      const r = await fetch('/qr/check', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ image_b64: b64, source: 'kiosk', who: 'kiosk' })
-      });
+    try {{
+      const r = await fetch('/qr/check', {{
+        method:'POST', headers:{{'Content-Type':'application/json'}},
+        body: JSON.stringify({{ image_b64: b64, source: 'kiosk', who: 'kiosk' }})
+      }});
       const d = await r.json();
-      if(d.error && !d.payload){ setResp('qr-resp', d.error, 'error'); return; }
+      if(d.error && !d.payload){{ setResp('qr-resp', d.error, 'error'); return; }}
       renderQR(d);
-    } catch(e){ setResp('qr-resp','Check failed: '+e.message,'error'); }
-  } finally {
+    }} catch(e){{ setResp('qr-resp','Check failed: '+e.message,'error'); }}
+  }} finally {{
     qrScanBusy = false;
     if (snap) snap.disabled = false;
-  }
-}
-function renderQR(d) {
+  }}
+}}
+function renderQR(d) {{
   qrLast = d;
   setResp('qr-resp','', '');
   document.getElementById('qr-resp').className = 'resp';
 
   // WIFI: payloads are out of the safe/unsafe verdict system entirely — show
   // the SSID + encryption plainly, never a verdict badge, never auto-join.
-  if (d.kind === 'wifi') {
+  if (d.kind === 'wifi') {{
     document.getElementById('qr-result').style.display = 'none';
     document.getElementById('qr-wifi-ssid').textContent = d.ssid_display || d.ssid || '(no network name in code)';
     const enc = document.getElementById('qr-wifi-enc');
@@ -2578,7 +2587,7 @@ function renderQR(d) {
     document.getElementById('qr-wifi-hash').textContent = d.payload_sha256 || '';
     document.getElementById('qr-wifi').style.display = 'block';
     return;
-  }
+  }}
   document.getElementById('qr-wifi').style.display = 'none';
 
   const [bg, fg, label] = QR_BADGE[d.verdict] || QR_BADGE.unknown;
@@ -2595,12 +2604,12 @@ function renderQR(d) {
   // display is exactly as it was before this feature.
   const ctxBox = document.getElementById('qr-context');
   const cr = d.context_read;
-  if (cr && cr.available && cr.read) {
-    const CFLAG = {
+  if (cr && cr.available && cr.read) {{
+    const CFLAG = {{
       consistent:   ['#9be8b4', '· looks consistent with an everyday source'],
       inconsistent: ['#ffb3b3', '· looks out of place / possibly tampered'],
       unclear:      ['#cfe8ff', '· not enough visible context to tell'],
-    };
+    }};
     const [fcol, ftxt] = CFLAG[cr.consistency] || CFLAG.unclear;
     const flag = document.getElementById('qr-context-flag');
     flag.textContent = ftxt; flag.style.color = fcol;
@@ -2609,181 +2618,181 @@ function renderQR(d) {
       ? ('Text near the code: ' + cr.visible_text) : '';
     document.getElementById('qr-context-text').textContent = vt;
     ctxBox.style.display = 'block';
-  } else {
+  }} else {{
     ctxBox.style.display = 'none';
-  }
+  }}
 
   document.getElementById('qr-result').style.display = 'block';
-}
+}}
 
 // ── PIPE trust strip (travel) ────────────────────────────────────────────
 // Trusted ONLY when the address bar is genuinely the tailnet host over HTTPS
 // (or localhost). The hostname test is exact, not a loose substring:
+//   h === '{_AUBIE_TS_HOST_1}'
+//   h.endsWith('.{_AUBIE_TS_HOST_2}')   ← leading dot is REQUIRED
 //   h === 'localhost'
-//   h.endsWith('.localhost')   ← leading dot is REQUIRED
-//   h === 'localhost'
-// A bare endsWith('localhost') (no dot) would pass spoofs like
-// 'localhost' or 'localhost.attacker.com' — so the
+// A bare endsWith('{_AUBIE_TS_HOST_2}') (no dot) would pass spoofs like
+// '{_AUBIE_TS_HOST_4}' or '{_AUBIE_TS_HOST_5}.attacker.com' — so the
 // leading dot is a hard requirement, not a style choice.
-function evalPipeTrust() {
+function evalPipeTrust() {{
   const h = location.hostname;
   const p = location.protocol;
-  const hostOk = (h === 'localhost')
-              || h.endsWith('.localhost')
+  const hostOk = (h === '{_AUBIE_TS_HOST_1}')
+              || h.endsWith('.{_AUBIE_TS_HOST_2}')
               || (h === 'localhost');
   const httpsOk = (p === 'https:') || (h === 'localhost');
-  return { trusted: hostOk && httpsOk, hostname: h, protocol: p };
-}
+  return {{ trusted: hostOk && httpsOk, hostname: h, protocol: p }};
+}}
 let _pipeTrustLogged = false;
-function logPipeUntrusted(where) {
+function logPipeUntrusted(where) {{
   // One breadcrumb per page load for the plain page-load check; always log a
   // blocked Go-Live attempt.
   if (where === 'page-load' && _pipeTrustLogged) return;
   if (where === 'page-load') _pipeTrustLogged = true;
   const t = evalPipeTrust();
-  try {
-    fetch('/pipe/trust-log', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ hostname: t.hostname, protocol: t.protocol, where: where })
-    }).catch(() => {});
-  } catch (e) {}
-}
-function renderPipeTrust() {
+  try {{
+    fetch('/pipe/trust-log', {{
+      method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
+      body: JSON.stringify({{ hostname: t.hostname, protocol: t.protocol, where: where }})
+    }}).catch(() => {{}});
+  }} catch (e) {{}}
+}}
+function renderPipeTrust() {{
   const strip = document.getElementById('qr-trust-strip');
   const text = document.getElementById('qr-trust-text');
   if (!strip || !text) return;
   const t = evalPipeTrust();
-  if (t.trusted) {
+  if (t.trusted) {{
     text.textContent = (t.hostname === 'localhost')
       ? 'PIPE: localhost'
-      : 'PIPE: localhost · https';
+      : 'PIPE: {_AUBIE_TS_HOST_2} · https';
     strip.style.background = '#12351f';
     strip.style.color = '#9be8b4';
     strip.style.borderColor = '#1f5c34';
-  } else {
+  }} else {{
     text.textContent = 'UNTRUSTED · ' + (t.hostname || '(no host)') + ' · ' + (t.protocol || '?')
       + '  — Go Live blocked';
     strip.style.background = '#3d1200';
     strip.style.color = '#ffccaa';
     strip.style.borderColor = '#ff520066';
     logPipeUntrusted('page-load');
-  }
-}
+  }}
+}}
 window.addEventListener('load', renderPipeTrust);
-async function qrCopyUrl() {
+async function qrCopyUrl() {{
   if(!qrLast || !qrLast.payload) return;
-  try {
+  try {{
     if(navigator.clipboard) await navigator.clipboard.writeText(qrLast.payload);
-    else { const t=document.createElement('textarea'); t.value=qrLast.payload;
-      document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    else {{ const t=document.createElement('textarea'); t.value=qrLast.payload;
+      document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }}
     log('URL copied','ok');
     const b=event.target; const o=b.textContent; b.textContent='📋 Copied'; setTimeout(()=>b.textContent=o,1500);
-  } catch(e){ log('Copy failed: '+e.message,'err'); }
-}
-async function qrAllow() {
+  }} catch(e){{ log('Copy failed: '+e.message,'err'); }}
+}}
+async function qrAllow() {{
   if(!qrLast || !qrLast.payload) return;
   if(!confirm('Allow this link for your whole household this month?')) return;
-  try {
-    const r = await fetch('/qr/allow', { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ payload: qrLast.payload, domain: qrLast.registered_domain || null }) });
+  try {{
+    const r = await fetch('/qr/allow', {{ method:'POST', headers:{{'Content-Type':'application/json'}},
+      body: JSON.stringify({{ payload: qrLast.payload, domain: qrLast.registered_domain || null }}) }});
     const d = await r.json();
-    if(r.ok){ log('Added to household allow list','ok'); renderQR({ ...qrLast, verdict:'allowed',
-      explanation:'You just added this to your household allow list.' }); }
+    if(r.ok){{ log('Added to household allow list','ok'); renderQR({{ ...qrLast, verdict:'allowed',
+      explanation:'You just added this to your household allow list.' }}); }}
     else log('Allow failed: '+JSON.stringify(d),'err');
-  } catch(e){ log('Allow failed: '+e.message,'err'); }
-}
-async function qrShare() {
+  }} catch(e){{ log('Allow failed: '+e.message,'err'); }}
+}}
+async function qrShare() {{
   if(!qrLast || !qrLast.payload) return;
   const venue = prompt('Optional: where did you see this code? (business name, or leave blank)') || '';
-  try {
-    const r = await fetch('/qr/share', { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ payload: qrLast.payload, venue_name: venue || null }) });
+  try {{
+    const r = await fetch('/qr/share', {{ method:'POST', headers:{{'Content-Type':'application/json'}},
+      body: JSON.stringify({{ payload: qrLast.payload, venue_name: venue || null }}) }});
     const d = await r.json();
-    if(r.ok && d.status==='queued'){
+    if(r.ok && d.status==='queued'){{
       log('Flag queued for a human to review before publishing','ok');
       const b=event.target; b.textContent='🚩 Queued'; b.disabled=true;
-    } else log('Share failed: '+JSON.stringify(d),'err');
-  } catch(e){ log('Share failed: '+e.message,'err'); }
-}
+    }} else log('Share failed: '+JSON.stringify(d),'err');
+  }} catch(e){{ log('Share failed: '+e.message,'err'); }}
+}}
 
 // ── System ────────────────────────────────────────────────────────────────
-async function checkHealth(){try{const r=await fetch('/health');const d=await r.json();log(`Health: ${JSON.stringify(d)}`,'ok');}catch(e){log('Health fail: '+e.message,'err');}}
-async function probeEndpoints() {
+async function checkHealth(){{try{{const r=await fetch('/health');const d=await r.json();log(`Health: ${{JSON.stringify(d)}}`,'ok');}}catch(e){{log('Health fail: '+e.message,'err');}}}}
+async function probeEndpoints() {{
   setResp('probe-resp','🔍 Probing endpoints + Ollama…','thinking');
   let out = '';
   // Check our Ollama proxy
-  try {
-    const r = await fetch('/ask-text',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'ping'})});
+  try {{
+    const r = await fetch('/ask-text',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{message:'ping'}})}});
     const d = await r.json();
-    if(d.reply) { out += `✅ /ask-text → Ollama working! (model: ${d.model||'?'})\n`; }
-    else if(d.error) { out += `⚠️ /ask-text error: ${d.error}\n`; }
-    else { out += `⚠️ /ask-text responded but no reply field: ${JSON.stringify(d).slice(0,80)}\n`; }
-  } catch(e) { out += `❌ /ask-text failed: ${e.message}\n`; }
+    if(d.reply) {{ out += `✅ /ask-text → Ollama working! (model: ${{d.model||'?'}})\n`; }}
+    else if(d.error) {{ out += `⚠️ /ask-text error: ${{d.error}}\n`; }}
+    else {{ out += `⚠️ /ask-text responded but no reply field: ${{JSON.stringify(d).slice(0,80)}}\n`; }}
+  }} catch(e) {{ out += `❌ /ask-text failed: ${{e.message}}\n`; }}
   // Check Ollama models list
-  try {
+  try {{
     const r = await fetch('/ollama-models');
     const d = await r.json();
     const models = (d.models||[]).map(m=>m.name||m).join(', ');
-    out += models ? `📦 Ollama models: ${models}\n` : '⚠️ No Ollama models found\n';
-  } catch {}
+    out += models ? `📦 Ollama models: ${{models}}\n` : '⚠️ No Ollama models found\n';
+  }} catch {{}}
   setResp('probe-resp', out.trim() || '❌ Nothing responded', out.includes('✅')?'ok':'error');
-}
-function resetEndpointCache() {
+}}
+function resetEndpointCache() {{
   _textEndpoint = null; _textField = 'message';
   setResp('probe-resp','Cache cleared — next Ask will probe again','ok');
   log('Endpoint cache reset','info');
-}
-function clearLog(){document.getElementById('log').innerHTML='> Log cleared.';}
+}}
+function clearLog(){{document.getElementById('log').innerHTML='> Log cleared.';}}
 
 // ── Enter keys ────────────────────────────────────────────────────────────
-document.getElementById('ask-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAsk();}});
-document.getElementById('build-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendBuild();}});
-document.getElementById('say-input').addEventListener('keydown',e=>{if(e.key==='Enter'){dogSay();}});
+document.getElementById('ask-input').addEventListener('keydown',e=>{{if(e.key==='Enter'&&!e.shiftKey){{e.preventDefault();sendAsk();}}}});
+document.getElementById('build-input').addEventListener('keydown',e=>{{if(e.key==='Enter'&&!e.shiftKey){{e.preventDefault();sendBuild();}}}});
+document.getElementById('say-input').addEventListener('keydown',e=>{{if(e.key==='Enter'){{dogSay();}}}});
 
 // ── Dog commands ──────────────────────────────────────────────────────────
 const PROXY = '/proxy/dog';
-async function dogPost(body) {
-  try {
-    const r=await fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const d=await r.json(); log(`Dog: ${JSON.stringify(body).slice(0,60)}`,'ok'); return d;
-  } catch(e){log('Dog error: '+e.message,'err');}
-}
-function dog(cmd){ dogPost({action:cmd}); }
+async function dogPost(body) {{
+  try {{
+    const r=await fetch(PROXY,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(body)}});
+    const d=await r.json(); log(`Dog: ${{JSON.stringify(body).slice(0,60)}}`,'ok'); return d;
+  }} catch(e){{log('Dog error: '+e.message,'err');}}
+}}
+function dog(cmd){{ dogPost({{action:cmd}}); }}
 
-function dogFace(expression) {
+function dogFace(expression) {{
   document.querySelectorAll('.face-btn').forEach(b=>b.classList.remove('active'));
   event.target.closest('.face-btn').classList.add('active');
-  dogPost({action:'set_face', expression});
-}
-function applyFace() {
-  dogPost({action:'custom_face', eyes:document.getElementById('eye-sel').value, mouth:document.getElementById('mouth-sel').value});
-}
-function dogSay() {
+  dogPost({{action:'set_face', expression}});
+}}
+function applyFace() {{
+  dogPost({{action:'custom_face', eyes:document.getElementById('eye-sel').value, mouth:document.getElementById('mouth-sel').value}});
+}}
+function dogSay() {{
   const t=document.getElementById('say-input').value.trim(); if(!t) return;
-  dogPost({action:'say', text:t}); log(`Say: ${t.slice(0,40)}`,'info');
-}
-function teachPerson() {
+  dogPost({{action:'say', text:t}}); log(`Say: ${{t.slice(0,40)}}`,'info');
+}}
+function teachPerson() {{
   const name=document.getElementById('person-name').value.trim(); if(!name) return;
-  dogPost({action:'teach_person', name});
-}
-function applyServos() {
-  const vals={};
+  dogPost({{action:'teach_person', name}});
+}}
+function applyServos() {{
+  const vals={{}};
   document.querySelectorAll('[data-servo]').forEach(s=>vals[s.dataset.servo]=parseInt(s.value));
-  dogPost({action:'set_servo',...vals});
-}
-function centerServos() {
-  document.querySelectorAll('[data-servo]').forEach(s=>{s.value=0;s.nextElementSibling.textContent='0';});
-  dogPost({action:'center_all'});
-}
+  dogPost({{action:'set_servo',...vals}});
+}}
+function centerServos() {{
+  document.querySelectorAll('[data-servo]').forEach(s=>{{s.value=0;s.nextElementSibling.textContent='0';}});
+  dogPost({{action:'center_all'}});
+}}
 
 // ── Joystick ──────────────────────────────────────────────────────────────
-(function(){
+(function(){{
   const canvas=document.getElementById('joystick-canvas');
   const ctx=canvas.getContext('2d');
   const CX=100,CY=100,R=80,THUMB=28;
   let dx=0,dy=0,dragging=false,sendTimer=null;
 
-  function draw(){
+  function draw(){{
     ctx.clearRect(0,0,200,200);
     // outer ring
     ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2);
@@ -2799,122 +2808,122 @@ function centerServos() {
     ctx.beginPath(); ctx.arc(tx,ty,THUMB,0,Math.PI*2);
     ctx.fillStyle=grad; ctx.fill();
     ctx.strokeStyle='#00c9ff55'; ctx.lineWidth=2; ctx.stroke();
-  }
+  }}
 
-  function clamp(x,y){
+  function clamp(x,y){{
     const dist=Math.sqrt(x*x+y*y);
-    if(dist>R-THUMB){const s=(R-THUMB)/dist;return{x:x*s,y:y*s};}
-    return{x,y};
-  }
-  function pos(e){
+    if(dist>R-THUMB){{const s=(R-THUMB)/dist;return{{x:x*s,y:y*s}};}}
+    return{{x,y}};
+  }}
+  function pos(e){{
     const rect=canvas.getBoundingClientRect();
     const t=e.touches?e.touches[0]:e;
-    return{x:t.clientX-rect.left-CX, y:t.clientY-rect.top-CY};
-  }
-  function startDrag(e){ e.preventDefault(); dragging=true; move(e); }
-  function move(e){
+    return{{x:t.clientX-rect.left-CX, y:t.clientY-rect.top-CY}};
+  }}
+  function startDrag(e){{ e.preventDefault(); dragging=true; move(e); }}
+  function move(e){{
     if(!dragging)return; e.preventDefault();
-    const {x,y}=clamp(pos(e).x,pos(e).y);
+    const {{x,y}}=clamp(pos(e).x,pos(e).y);
     dx=x; dy=y;
     draw();
-    document.getElementById('joy-readout').textContent=`x:${Math.round(dx/R*100)} y:${Math.round(-dy/R*100)}`;
+    document.getElementById('joy-readout').textContent=`x:${{Math.round(dx/R*100)}} y:${{Math.round(-dy/R*100)}}`;
     if(!sendTimer) sendTimer=setInterval(sendLean,150);
-  }
-  function endDrag(){
+  }}
+  function endDrag(){{
     if(!dragging)return; dragging=false; dx=0; dy=0; draw();
     clearInterval(sendTimer); sendTimer=null;
     document.getElementById('joy-readout').textContent='drag to move';
-    dogPost({action:'lean',x:0,y:0});
-  }
-  function sendLean(){
-    dogPost({action:'lean', x:Math.round(dx/R*100), y:Math.round(-dy/R*100)});
-  }
+    dogPost({{action:'lean',x:0,y:0}});
+  }}
+  function sendLean(){{
+    dogPost({{action:'lean', x:Math.round(dx/R*100), y:Math.round(-dy/R*100)}});
+  }}
 
   canvas.addEventListener('mousedown',startDrag);
   canvas.addEventListener('mousemove',move);
   canvas.addEventListener('mouseup',endDrag);
   canvas.addEventListener('mouseleave',endDrag);
-  canvas.addEventListener('touchstart',startDrag,{passive:false});
-  canvas.addEventListener('touchmove',move,{passive:false});
+  canvas.addEventListener('touchstart',startDrag,{{passive:false}});
+  canvas.addEventListener('touchmove',move,{{passive:false}});
   canvas.addEventListener('touchend',endDrag);
 
   draw();
-})();
+}})();
 
 // ════════════════════════════════════════════════════════════════════
 // SPEAKER — Aubie talks back
 // ════════════════════════════════════════════════════════════════════
-function toggleSpeaker(on) {
+function toggleSpeaker(on) {{
   const track = document.getElementById('speak-track');
   const thumb = document.getElementById('speak-thumb');
-  if(on) {
+  if(on) {{
     track.style.background = 'var(--accent)';
     thumb.style.background = '#fff';
     thumb.style.left = '19px';
     log('Speaker ON — Aubie will speak answers','ok');
     aubieSpeak('Speaker on. I will speak my answers.');
-  } else {
+  }} else {{
     track.style.background = '#1e2d3d';
     thumb.style.background = '#444';
     thumb.style.left = '3px';
     log('Speaker OFF','info');
-  }
-}
+  }}
+}}
 // Shared gate so greet-mode's "Hello Matthew" audio and Ask-Aubie's spoken
 // replies never play on top of each other on the tablet's one speaker.
 let audioBusy = false;
 let currentAudio = null;
-function playAudioExclusive(url) {
+function playAudioExclusive(url) {{
   // Pause Watch mode's mic while Aubie is talking, else the tablet hears
   // its own reply through the speaker and mistakes it for a new question.
-  if(recognition) { try { recognition.stop(); } catch {} }
+  if(recognition) {{ try {{ recognition.stop(); }} catch {{}} }}
   // Belt-and-suspenders: if something is already playing (e.g. a stale
   // /greet call that was in flight when a conversation started), cut it off
   // instead of letting two clips play over each other.
-  if(currentAudio) { try { currentAudio.pause(); } catch {} }
+  if(currentAudio) {{ try {{ currentAudio.pause(); }} catch {{}} }}
   const mouth = document.getElementById('aubie-mouth');
   if(mouth) mouth.classList.add('talking');
-  return new Promise(resolve => {
+  return new Promise(resolve => {{
     const audio = new Audio(url);
     currentAudio = audio;
     audioBusy = true;
-    const done = () => {
+    const done = () => {{
       if(currentAudio === audio) currentAudio = null;
       audioBusy = false;
       if(mouth) mouth.classList.remove('talking');
-      if(recognition && greetMode) { try { recognition.start(); } catch {} }
+      if(recognition && greetMode) {{ try {{ recognition.start(); }} catch {{}} }}
       resolve();
-    };
+    }};
     audio.onended = done; audio.onerror = done;
     audio.play().catch(done);
-  });
-}
+  }});
+}}
 
-async function aubieSpeak(text) {
+async function aubieSpeak(text) {{
   if(!text) return;
   // No length cap here - a hard slice(0,500) used to truncate any longer
   // answer's speech mid-sentence even though the on-screen text was full.
   const clean = text.replace(/[*_#`]/g,'');
-  try {
+  try {{
     // /speak_local returns the Piper WAV directly for tablet playback
     // (plain /speak instead pushes audio to the robot's own speaker,
     // which isn't in the loop when the tablet is standing in for it).
     const form = new FormData();
     form.append('text', clean);
-    const r = await fetch('/speak_local', {method:'POST', body: form});
+    const r = await fetch('/speak_local', {{method:'POST', body: form}});
     if(!r.ok) throw new Error('speak_local '+r.status);
     const blob = await r.blob();
     await playAudioExclusive(URL.createObjectURL(blob));
     log('Aubie speaking…','ok');
-  } catch(e) {
+  }} catch(e) {{
     // Fallback to browser TTS
-    if('speechSynthesis' in window) {
+    if('speechSynthesis' in window) {{
       const utt = new SpeechSynthesisUtterance(clean);
       utt.rate = 0.95; utt.pitch = 1.0;
       speechSynthesis.speak(utt);
-    }
-  }
-}
+    }}
+  }}
+}}
 
 // ════════════════════════════════════════════════════════════════════
 // GREET MODE — face recognition + hello
@@ -2940,34 +2949,34 @@ let watchAwake = false;       // true right after a wake word or a greeting,
 let watchAwakeTimer = null;   // so a quick follow-up doesn't need "hey aubie" again
 let watchSpeechInFlight = false;
 
-function startWatchListening() {
+function startWatchListening() {{
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR) { log('Voice not supported in this browser — use Chrome or Edge for "hey aubie"','err'); return; }
+  if(!SR) {{ log('Voice not supported in this browser — use Chrome or Edge for "hey aubie"','err'); return; }}
   recognition = new SR();
   recognition.continuous = true;
   recognition.interimResults = false;
   recognition.lang = 'en-US';
-  recognition.onresult = (event) => {
+  recognition.onresult = (event) => {{
     const res = event.results[event.results.length-1];
     if(res && res.isFinal) handleWatchSpeech(res[0].transcript);
-  };
-  recognition.onerror = (e) => { if(e.error!=='no-speech' && e.error!=='aborted') log('Watch mic error: '+e.error,'err'); };
+  }};
+  recognition.onerror = (e) => {{ if(e.error!=='no-speech' && e.error!=='aborted') log('Watch mic error: '+e.error,'err'); }};
   // Chrome/Edge auto-stop the recognizer after a period of silence - restart
   // it to keep listening indefinitely, but not while we're mid-speech
   // (paused deliberately by playAudioExclusive to avoid hearing ourselves).
-  recognition.onend = () => { if(greetMode && !audioBusy) { try{ recognition.start(); }catch{} } };
-  try { recognition.start(); } catch(e) { log('Could not start listening: '+e.message,'err'); }
-}
-function stopWatchListening() {
+  recognition.onend = () => {{ if(greetMode && !audioBusy) {{ try{{ recognition.start(); }}catch{{}} }} }};
+  try {{ recognition.start(); }} catch(e) {{ log('Could not start listening: '+e.message,'err'); }}
+}}
+function stopWatchListening() {{
   if(!recognition) return;
   recognition.onend = null;
-  try { recognition.stop(); } catch {}
+  try {{ recognition.stop(); }} catch {{}}
   recognition = null;
   watchAwake = false;
   clearTimeout(watchAwakeTimer);
-}
+}}
 
-async function handleWatchSpeech(rawTranscript) {
+async function handleWatchSpeech(rawTranscript) {{
   if(!greetMode || audioBusy || watchSpeechInFlight) return;
   const transcript = (rawTranscript||'').trim();
   if(!transcript) return;
@@ -2983,31 +2992,31 @@ async function handleWatchSpeech(rawTranscript) {
   // doesn't need "hey aubie" repeated each time.
   watchAwake = true;
   clearTimeout(watchAwakeTimer);
-  watchAwakeTimer = setTimeout(()=>{ watchAwake=false; }, 20000);
+  watchAwakeTimer = setTimeout(()=>{{ watchAwake=false; }}, 20000);
 
-  if(!spoken) {
+  if(!spoken) {{
     // "hey aubie" alone, no question attached yet - give an audible cue
     // (not just an on-screen one) that it heard you and is waiting.
     document.getElementById('greet-msg').textContent = "I'm listening…";
     await aubieSpeak('Yes?');
     return;
-  }
+  }}
 
   watchSpeechInFlight = true;
-  document.getElementById('greet-msg').textContent = `You: ${spoken}`;
+  document.getElementById('greet-msg').textContent = `You: ${{spoken}}`;
   log('Watch heard: '+spoken,'info');
-  try {
-    if(CLASS_TRIGGER_RE.test(lower)) {
+  try {{
+    if(CLASS_TRIGGER_RE.test(lower)) {{
       await startClass();
       return;
-    }
-    if(currentClass) {
+    }}
+    if(currentClass) {{
       await submitClassAnswer(spoken);
       return;
-    }
+    }}
     const visionIntent = /what('?s| is) this|what do you see|describe (this|it)|look at this/.test(lower);
     let reply;
-    if(visionIntent && greetVideo) {
+    if(visionIntent && greetVideo) {{
       // Reuse the same open Watch-mode camera feed for an on-demand
       // "what's this" - no separate button/tab needed.
       const canvas = document.createElement('canvas');
@@ -3017,65 +3026,65 @@ async function handleWatchSpeech(rawTranscript) {
       const form = new FormData();
       form.append('image', blob, 'frame.jpg');
       form.append('prompt', spoken);
-      const r = await fetch('/vision_describe', {method:'POST', body: form});
+      const r = await fetch('/vision_describe', {{method:'POST', body: form}});
       const data = await r.json();
       reply = data.description || data.detail || "I had trouble looking at that.";
-    } else {
-      const data = await aubieTextChat(spoken, {history: chatHistory, speaker: lastGreeted || undefined});
+    }} else {{
+      const data = await aubieTextChat(spoken, {{history: chatHistory, speaker: lastGreeted || undefined}});
       reply = data.reply||data.response||data.answer||data.text||data.output||JSON.stringify(data);
-      chatHistory.push({role:'user',content:spoken},{role:'assistant',content:reply});
-    }
+      chatHistory.push({{role:'user',content:spoken}},{{role:'assistant',content:reply}});
+    }}
     document.getElementById('greet-msg').textContent = reply;
     await aubieSpeak(reply);
-  } catch(e) {
+  }} catch(e) {{
     document.getElementById('greet-msg').textContent = 'Sorry, something went wrong: '+e.message;
-  } finally { watchSpeechInFlight = false; }
-}
+  }} finally {{ watchSpeechInFlight = false; }}
+}}
 
 // Typed alternative to "hey aubie" - same Aubie persona/memory (aubieTextChat
 // -> /ask-text), same chatHistory thread and spoken-aloud reply, so it's a
 // drop-in for anyone who can't/doesn't want to use the mic (unsupported
 // browser, noisy room, etc). Works whether or not Watch mode is on.
-async function sendWatchAsk() {
+async function sendWatchAsk() {{
   const input = document.getElementById('watch-ask-input');
   const q = input.value.trim();
   if(!q) return;
   input.value = '';
-  if(CLASS_TRIGGER_RE.test(q.toLowerCase())) {
+  if(CLASS_TRIGGER_RE.test(q.toLowerCase())) {{
     setResp('watch-ask-resp', "🎓 Heading to class — see the Teach tab…", 'ok');
     await startClass();
     return;
-  }
-  if(currentClass) {
+  }}
+  if(currentClass) {{
     setResp('watch-ask-resp', "🎓 Answer submitted — see the Teach tab…", 'ok');
     await submitClassAnswer(q);
     return;
-  }
+  }}
   setResp('watch-ask-resp', '⏳ Thinking…', 'thinking');
   log('Typed ask: '+q.slice(0,50)+'…');
-  try {
-    const data = await aubieTextChat(q, {history: chatHistory, speaker: lastGreeted || undefined});
+  try {{
+    const data = await aubieTextChat(q, {{history: chatHistory, speaker: lastGreeted || undefined}});
     const reply = data.reply||data.response||data.answer||data.text||data.output||JSON.stringify(data);
-    chatHistory.push({role:'user',content:q},{role:'assistant',content:reply});
-    setResp('watch-ask-resp', `🧑 You: ${q}\n\n🤖 Aubie: ${reply}`, 'ok');
+    chatHistory.push({{role:'user',content:q}},{{role:'assistant',content:reply}});
+    setResp('watch-ask-resp', `🧑 You: ${{q}}\n\n🤖 Aubie: ${{reply}}`, 'ok');
     document.getElementById('greet-msg').textContent = reply;
     log('Typed ask reply received','ok');
     await aubieSpeak(reply);
-  } catch(e) {
+  }} catch(e) {{
     setResp('watch-ask-resp', 'Error: '+e.message, 'error');
     log('Typed ask error: '+e.message,'err');
-  }
-}
+  }}
+}}
 
-async function toggleGreetMode() {
-  if(!greetMode) {
-    if(!navigator.mediaDevices) { cameraBlockedMsg('enroll-resp'); log('Camera blocked — see the fix steps shown','err'); return; }
+async function toggleGreetMode() {{
+  if(!greetMode) {{
+    if(!navigator.mediaDevices) {{ cameraBlockedMsg('enroll-resp'); log('Camera blocked — see the fix steps shown','err'); return; }}
     // In case a Show Me image was left showing in the widget - start clean.
     clearTimeout(widgetImgTimer);
     document.getElementById('widget-img').style.display = 'none';
     document.getElementById('greet-ring').style.display = '';
-    try {
-      greetStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}, audio:true});
+    try {{
+      greetStream = await navigator.mediaDevices.getUserMedia({{video:{{facingMode:'user'}}, audio:true}});
       // The camera feed is only for face-ID frame capture now - the widget
       // shows a drawn face instead of a mirror of your own camera, so this
       // video element stays attached (needed for reliable frame decoding)
@@ -3094,8 +3103,8 @@ async function toggleGreetMode() {
       moodTimer = setInterval(checkMood, MOOD_CHECK_INTERVAL_MS);
       startWatchListening();
       log('Greet mode ON','ok');
-    } catch(e) { log('Camera error: '+e.message,'err'); }
-  } else {
+    }} catch(e) {{ log('Camera error: '+e.message,'err'); }}
+  }} else {{
     if(greetStream) greetStream.getTracks().forEach(t=>t.stop());
     if(greetVideo) greetVideo.remove();
     clearInterval(greetTimer);
@@ -3108,11 +3117,11 @@ async function toggleGreetMode() {
     document.getElementById('face-widget').classList.remove('show');
     greetMode=false; greetVideo=null;
     log('Greet mode OFF','info');
-  }
-}
+  }}
+}}
 
 let greetInFlight = false;
-async function checkForFace() {
+async function checkForFace() {{
   if(!greetVideo || !greetMode) return;
   // Guard against overlap: /greet takes ~15s (face-ID + object detection)
   // but the poll timer fires every 3s - without this, calls piled up
@@ -3121,7 +3130,7 @@ async function checkForFace() {
   // audio (e.g. an Ask-Aubie reply) is already playing on the tablet.
   if(greetInFlight || audioBusy) return;
   greetInFlight = true;
-  try {
+  try {{
     const canvas = document.createElement('canvas');
     canvas.width=320; canvas.height=240;
     canvas.getContext('2d').drawImage(greetVideo,0,0,320,240);
@@ -3130,7 +3139,7 @@ async function checkForFace() {
     const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',0.7));
     const form = new FormData();
     form.append('image', blob, 'frame.jpg');
-    const r = await fetch('/greet', {method:'POST', body: form});
+    const r = await fetch('/greet', {{method:'POST', body: form}});
     if(!r.ok) return;
     const speakers = r.headers.get('X-Speakers') || 'none';
     const greeting = r.headers.get('X-Greeting') || '';
@@ -3144,7 +3153,7 @@ async function checkForFace() {
     // "Hello Matthew" interrupting mid-lesson every 3 minutes while you're
     // just sitting in front of the camera working through a lesson is pure
     // noise, not a real greeting need. Reported live 2026-08-25.
-    if(name && !currentClass && !(name===lastGreeted && now-lastGreetTime<180000)) {
+    if(name && !currentClass && !(name===lastGreeted && now-lastGreetTime<180000)) {{
       // /greet can take up to ~15s - by the time it resolves, Aubie may
       // already be mid-reply to something else (tap-to-talk, "hey aubie").
       // Don't barge in with "Hello Matthew"; just skip and try again next
@@ -3157,35 +3166,35 @@ async function checkForFace() {
       const linked = allNames
         .map(n => peopleCache.find(p => p.linked_face_name && p.linked_face_name.toLowerCase() === n.toLowerCase()))
         .filter(Boolean);
-      if(linked.length && linked[0].family_id !== currentFamilyId) {
+      if(linked.length && linked[0].family_id !== currentFamilyId) {{
         pickPerson(linked[0].family_id);
-        log(`Auto-selected ${linked[0].name} (recognized face: ${name})`,'ok');
-      }
-      if(linked.length > 1) {
+        log(`Auto-selected ${{linked[0].name}} (recognized face: ${{name}})`,'ok');
+      }}
+      if(linked.length > 1) {{
         // More than one linked person in frame — full co-learning (two
         // people, two XP tracks, one session) isn't built yet; at least
         // surface that Aubie noticed rather than silently picking one.
-        log(`Also in frame: ${linked.slice(1).map(p=>p.name).join(', ')} — co-learning not tracked yet, using ${linked[0].name}'s profile`,'info');
-      }
+        log(`Also in frame: ${{linked.slice(1).map(p=>p.name).join(', ')}} — co-learning not tracked yet, using ${{linked[0].name}}'s profile`,'info');
+      }}
       document.getElementById('greet-ring').classList.remove('watching');
       document.getElementById('greet-ring').classList.add('recognized');
       document.getElementById('greet-name').textContent = name;
-      document.getElementById('greet-msg').textContent = greeting||`Welcome back, ${name}!`;
+      document.getElementById('greet-msg').textContent = greeting||`Welcome back, ${{name}}!`;
       await playAudioExclusive(URL.createObjectURL(audioBlob));
       // Being greeted counts as "hey aubie" - let them just start talking.
       watchAwake = true;
       clearTimeout(watchAwakeTimer);
-      watchAwakeTimer = setTimeout(()=>{ watchAwake=false; }, 20000);
+      watchAwakeTimer = setTimeout(()=>{{ watchAwake=false; }}, 20000);
       if(name.toLowerCase().includes('gabriela')) burstHeartsAndFlowers();
-      log(`Recognized: ${name}`,'ok');
-      setTimeout(()=>{
+      log(`Recognized: ${{name}}`,'ok');
+      setTimeout(()=>{{
         document.getElementById('greet-ring').classList.remove('recognized');
         document.getElementById('greet-ring').classList.add('watching');
-      }, 5000);
-    }
-  } catch(e) { /* silent — keep watching */ }
-  finally { greetInFlight = false; }
-}
+      }}, 5000);
+    }}
+  }} catch(e) {{ /* silent — keep watching */ }}
+  finally {{ greetInFlight = false; }}
+}}
 
 // Periodic mood check-in — piggybacks on the same open Watch-mode camera
 // session as checkForFace() above (no extra permission prompt, no second
@@ -3198,82 +3207,82 @@ async function checkForFace() {
 // with a popup every few minutes.
 const MOOD_CHECK_INTERVAL_MS = 5 * 60 * 1000;
 
-async function checkMood() {
+async function checkMood() {{
   if (!greetVideo || !greetMode || moodInFlight || audioBusy) return;
   moodInFlight = true;
-  try {
+  try {{
     const canvas = document.createElement('canvas');
     canvas.width = 320; canvas.height = 240;
     canvas.getContext('2d').drawImage(greetVideo, 0, 0, 320, 240);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.7));
     const form = new FormData();
     form.append('image', blob, 'frame.jpg');
-    const r = await fetch('/mood_check', {method: 'POST', body: form});
+    const r = await fetch('/mood_check', {{method: 'POST', body: form}});
     if (!r.ok) return;
     const data = await r.json();
     const icon = data.state === 'ventral' ? '🟢' : data.state === 'dorsal' ? '🔴' : '🟡';
-    log(`Mood check-in: ${icon} ${data.state} (${data.member}) — ${data.note}`, 'info');
-  } catch(e) { /* silent — try again next interval */ }
-  finally { moodInFlight = false; }
-}
+    log(`Mood check-in: ${{icon}} ${{data.state}} (${{data.member}}) — ${{data.note}}`, 'info');
+  }} catch(e) {{ /* silent — try again next interval */ }}
+  finally {{ moodInFlight = false; }}
+}}
 
-async function loadKnownPeople() {
-  try {
+async function loadKnownPeople() {{
+  try {{
     const data = await fetch('/known_people').then(r=>r.json());
     const people = data.names||data.people||data.known||data.faces||[];
     const list = document.getElementById('known-list');
-    if(!people.length) { list.innerHTML='<div style="font-size:12px;color:var(--sub)">No one enrolled yet — add someone below!</div>'; return; }
-    list.innerHTML = people.map(p=>{
+    if(!people.length) {{ list.innerHTML='<div style="font-size:12px;color:var(--sub)">No one enrolled yet — add someone below!</div>'; return; }}
+    list.innerHTML = people.map(p=>{{
       const name = typeof p==='string'?p:(p.name||p.id||'Unknown');
-      return `<div class="known-person"><div class="known-avatar">${name[0].toUpperCase()}</div>
-        <div class="known-info"><div class="known-name">${name}</div><div class="known-sub">Face enrolled ✓</div></div></div>`;
-    }).join('');
-  } catch(e) { document.getElementById('known-list').innerHTML='<div style="font-size:12px;color:var(--sub)">Could not load — check rig connection</div>'; }
-}
+      return `<div class="known-person"><div class="known-avatar">${{name[0].toUpperCase()}}</div>
+        <div class="known-info"><div class="known-name">${{name}}</div><div class="known-sub">Face enrolled ✓</div></div></div>`;
+    }}).join('');
+  }} catch(e) {{ document.getElementById('known-list').innerHTML='<div style="font-size:12px;color:var(--sub)">Could not load — check rig connection</div>'; }}
+}}
 
 // ── Voice presets ────────────────────────────────────────────────────────
-async function loadVoicePresets() {
+async function loadVoicePresets() {{
   const sel = document.getElementById('voice-preset-select');
-  try {
+  try {{
     const data = await fetch('/voice_presets').then(r=>r.json());
     sel.innerHTML = (data.presets||[]).map(p =>
-      `<option value="${p.key}"${p.key===data.selected?' selected':''}>${p.label}</option>`
+      `<option value="${{p.key}}"${{p.key===data.selected?' selected':''}}>${{p.label}}</option>`
     ).join('');
-  } catch(e) {
+  }} catch(e) {{
     sel.innerHTML = '<option value="">Could not load voices</option>';
     log('Voice presets load error: '+e.message,'err');
-  }
-}
-async function selectVoicePreset() {
+  }}
+}}
+async function selectVoicePreset() {{
   const preset = document.getElementById('voice-preset-select').value;
   if(!preset) return;
-  try {
+  try {{
     const form = new FormData();
     form.append('preset', preset);
-    await fetch('/voice_presets/select', {method:'POST', body: form});
+    await fetch('/voice_presets/select', {{method:'POST', body: form}});
     log('Voice set to: '+preset,'ok');
     aubieSpeak("Hi, this is how I sound now.");
-  } catch(e) { log('Voice select error: '+e.message,'err'); }
-}
-function previewVoicePreset() {
+  }} catch(e) {{ log('Voice select error: '+e.message,'err'); }}
+}}
+function previewVoicePreset() {{
   aubieSpeak("Hi, I'm Aubie! This is what I sound like.");
-}
+}}
 loadVoicePresets();
 
-function cameraBlockedMsg(id) {
+function cameraBlockedMsg(id) {{
   setResp(id, insecureOriginFixText(), 'error');
-}
+}}
 
 // ── Enroll: step 1 — open camera with face oval ──────────────────────────
 let enrollStream = null;
-async function startEnrollCamera() {
-  if(!navigator.mediaDevices) { cameraBlockedMsg('enroll-resp'); return; }
+async function startEnrollCamera() {{
+  if(!navigator.mediaDevices) {{ cameraBlockedMsg('enroll-resp'); return; }}
   const name = document.getElementById('enroll-name').value.trim();
-  if(!name) { setResp('enroll-resp','Enter the person\'s name first ☝️','error'); return; }
-  try {
-    enrollStream = await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:'user', width:{ideal:1280}, height:{ideal:960}}
-    });
+  if(!name) {{ setResp('enroll-resp','Enter the person\'s name first ☝️','error'); return; }}
+  try {{
+    enrollStream = await navigator.mediaDevices.getUserMedia({{
+      video:{{facingMode:'user', width:{{ideal:1280}}, height:{{ideal:960}}}}
+    }});
     const video = document.getElementById('enroll-video');
     video.srcObject = enrollStream;
     document.getElementById('enroll-viewfinder').style.display = 'block';
@@ -3281,12 +3290,12 @@ async function startEnrollCamera() {
     document.getElementById('enroll-snap-btn').style.display = 'block';
     setResp('enroll-resp','📷 Camera live — center your face in the oval, then tap Snap','ok');
     log('Enroll camera started','ok');
-  } catch(e) { setResp('enroll-resp','Camera error: '+e.message,'error'); }
-}
+  }} catch(e) {{ setResp('enroll-resp','Camera error: '+e.message,'error'); }}
+}}
 
 // ── Enroll: step 2 — snap & send ─────────────────────────────────────────
 // Helper: capture one frame from video, cropped to the face oval
-function captureEnrollFrame(video) {
+function captureEnrollFrame(video) {{
   const vw = video.videoWidth  || 640;
   const vh = video.videoHeight || 480;
   // The SVG oval (300×400 viewBox): cx=150,cy=185,rx=105,ry=140
@@ -3304,9 +3313,9 @@ function captureEnrollFrame(video) {
   full.width=vw; full.height=vh;
   full.getContext('2d').drawImage(video,0,0);
   return full.toDataURL('image/jpeg',0.95).split(',')[1];
-}
+}}
 
-async function snapAndEnroll() {
+async function snapAndEnroll() {{
   const name = document.getElementById('enroll-name').value.trim();
   if(!name || !enrollStream) return;
 
@@ -3325,63 +3334,63 @@ async function snapAndEnroll() {
   if(enrollStream) frames.push(captureEnrollFrame(video));
 
   // Stop camera
-  if(enrollStream){ enrollStream.getTracks().forEach(t=>t.stop()); enrollStream=null; }
+  if(enrollStream){{ enrollStream.getTracks().forEach(t=>t.stop()); enrollStream=null; }}
   document.getElementById('enroll-viewfinder').style.display = 'none';
   document.getElementById('enroll-cam-btn').style.display  = 'block';
   document.getElementById('enroll-snap-btn').style.display = 'none';
   document.getElementById('enroll-cam-btn').textContent = '📷 Retake';
 
-  setResp('enroll-resp',`⏳ Enrolling ${name} — sending ${frames.length} frame(s)…`,'thinking');
+  setResp('enroll-resp',`⏳ Enrolling ${{name}} — sending ${{frames.length}} frame(s)…`,'thinking');
 
   // /enroll_face expects one multipart request: name (Form) + all frames at
   // once under repeated "images" fields (UploadFile list) - it scores every
   // frame together and keeps the best ones, so frames must arrive as a batch,
   // not one-at-a-time. See phone_ui_bug memory for the JSON-vs-multipart trap.
-  try {
+  try {{
     const form = new FormData();
     form.append('name', name);
-    frames.forEach((b64,i) => form.append('images', b64ToBlob(b64), `frame${i}.jpg`));
-    const r = await fetch('/enroll_face', {method:'POST', body: form});
+    frames.forEach((b64,i) => form.append('images', b64ToBlob(b64), `frame${{i}}.jpg`));
+    const r = await fetch('/enroll_face', {{method:'POST', body: form}});
     const data = await r.json();
-    if(r.ok && data.ok) {
+    if(r.ok && data.ok) {{
       document.getElementById('enroll-ring').setAttribute('stroke','#00e676');
-      setResp('enroll-resp',`✅ ${name} enrolled! Aubie will recognize them now.\n\nKept ${data.kept} of ${data.submitted} frame(s).`,'ok');
-      aubieSpeak(`Got it! I'll remember ${name} from now on.`);
+      setResp('enroll-resp',`✅ ${{name}} enrolled! Aubie will recognize them now.\n\nKept ${{data.kept}} of ${{data.submitted}} frame(s).`,'ok');
+      aubieSpeak(`Got it! I'll remember ${{name}} from now on.`);
       loadKnownPeople();
-      log(`Enrolled: ${name}`,'ok');
-    } else {
+      log(`Enrolled: ${{name}}`,'ok');
+    }} else {{
       const serverSaid = data.detail||JSON.stringify(data);
       setResp('enroll-resp',
-        `⚠️ Enrollment failed.\n\nServer returned: ${serverSaid}\n\n` +
+        `⚠️ Enrollment failed.\n\nServer returned: ${{serverSaid}}\n\n` +
         `Tips:\n• Better lighting — face the window\n• Move closer to camera\n• Hold still for 3 seconds then tap Snap\n• Tap Retake to try again`,
       'error');
       log('Enroll failed — server said: '+serverSaid,'err');
-    }
-  } catch(e) {
-    setResp('enroll-resp', `⚠️ Enroll error: ${e.message}`, 'error');
+    }}
+  }} catch(e) {{
+    setResp('enroll-resp', `⚠️ Enroll error: ${{e.message}}`, 'error');
     log('Enroll error: '+e.message,'err');
-  }
-}
+  }}
+}}
 
-function b64ToBlob(b64, mime='image/jpeg') {
+function b64ToBlob(b64, mime='image/jpeg') {{
   const bytes = atob(b64);
   const arr = new Uint8Array(bytes.length);
   for(let i=0;i<bytes.length;i++) arr[i] = bytes.charCodeAt(i);
-  return new Blob([arr], {type: mime});
-}
+  return new Blob([arr], {{type: mime}});
+}}
 
 loadKnownPeople();
 
 // ════════════════════════════════════════════════════════════════════
 // HEARTS & FLOWERS — greeting celebration
 // ════════════════════════════════════════════════════════════════════
-function burstHeartsAndFlowers() {
+function burstHeartsAndFlowers() {{
   const emojis = ['❤️','🌸','💛','🌺','💜','🌼','💙','🌷','🩷','✨','💫','🌻','💗','🍀'];
   const container = document.createElement('div');
   container.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden';
   document.body.appendChild(container);
-  for(let i=0;i<40;i++) {
-    setTimeout(()=>{
+  for(let i=0;i<40;i++) {{
+    setTimeout(()=>{{
       const el = document.createElement('div');
       const emoji = emojis[Math.floor(Math.random()*emojis.length)];
       const x = Math.random()*100;
@@ -3390,39 +3399,39 @@ function burstHeartsAndFlowers() {
       const delay = Math.random()*1.5;
       el.textContent = emoji;
       el.style.cssText = `
-        position:absolute; left:${x}vw; bottom:-60px;
-        font-size:${size}px; opacity:0;
-        animation: floatUp ${dur}s ease-out ${delay}s forwards;
+        position:absolute; left:${{x}}vw; bottom:-60px;
+        font-size:${{size}}px; opacity:0;
+        animation: floatUp ${{dur}}s ease-out ${{delay}}s forwards;
         transform-origin: center;
       `;
       container.appendChild(el);
-    }, i*40);
-  }
+    }}, i*40);
+  }}
   // Inject keyframe once
-  if(!document.getElementById('float-style')) {
+  if(!document.getElementById('float-style')) {{
     const s=document.createElement('style'); s.id='float-style';
-    s.textContent=`@keyframes floatUp {
-      0%   { transform:translateY(0) rotate(0deg) scale(0.5); opacity:0; }
-      15%  { opacity:1; }
-      80%  { opacity:0.8; }
-      100% { transform:translateY(-105vh) rotate(${Math.random()>0.5?'':'-'}${20+Math.random()*30}deg) scale(1.1); opacity:0; }
-    }`;
+    s.textContent=`@keyframes floatUp {{
+      0%   {{ transform:translateY(0) rotate(0deg) scale(0.5); opacity:0; }}
+      15%  {{ opacity:1; }}
+      80%  {{ opacity:0.8; }}
+      100% {{ transform:translateY(-105vh) rotate(${{Math.random()>0.5?'':'-'}}${{20+Math.random()*30}}deg) scale(1.1); opacity:0; }}
+    }}`;
     document.head.appendChild(s);
-  }
+  }}
   setTimeout(()=>container.remove(), 6000);
-}
+}}
 
 // ════════════════════════════════════════════════════════════════════
 // SHOW ME — Unsplash image display
 // ════════════════════════════════════════════════════════════════════
 let lastShowMeQuery = '';
 let showMePage = 1;
-async function showMeImage() {
+async function showMeImage() {{
   const q = document.getElementById('showme-input').value.trim(); if(!q) return;
   lastShowMeQuery = q; showMePage = 1;
   await fetchAndShowImage(q, showMePage);
-}
-async function fetchAndShowImage(q, page) {
+}}
+async function fetchAndShowImage(q, page) {{
   const status = document.getElementById('showme-status');
   status.textContent = '🔍 Finding image…'; status.style.display='block';
   document.getElementById('showme-frame').style.display='none';
@@ -3432,34 +3441,34 @@ async function fetchAndShowImage(q, page) {
   // rig's UNSPLASH_ACCESS_KEY) - the old source.unsplash.com hotlink
   // fallback here was removed since Unsplash discontinued that Source API.
   let imageUrl = null;
-  try {
+  try {{
     const form = new FormData();
     form.append('phrase', q);
     form.append('page', page);
-    const r = await fetch('/show_me_image', {method:'POST', body: form});
+    const r = await fetch('/show_me_image', {{method:'POST', body: form}});
     const data = await r.json();
     if(r.ok) imageUrl = data.url;
-    else { status.textContent = `❌ ${data.detail||'Could not find an image'}`; return; }
-  } catch(e) { status.textContent = `❌ ${e.message}`; return; }
+    else {{ status.textContent = `❌ ${{data.detail||'Could not find an image'}}`; return; }}
+  }} catch(e) {{ status.textContent = `❌ ${{e.message}}`; return; }}
 
   const img = document.getElementById('showme-img');
-  img.onload = () => {
+  img.onload = () => {{
     document.getElementById('showme-frame').style.display='block';
     document.getElementById('showme-actions').style.display='flex';
     document.getElementById('showme-caption').textContent = q;
-    status.textContent = `📸 Showing: "${q}"`;
-    log(`Show Me: ${q}`,'ok');
+    status.textContent = `📸 Showing: "${{q}}"`;
+    log(`Show Me: ${{q}}`,'ok');
     showInWidget(imageUrl, q);
-  };
-  img.onerror = () => { status.textContent = '❌ Could not load image — try a different search'; };
+  }};
+  img.onerror = () => {{ status.textContent = '❌ Could not load image — try a different search'; }};
   img.src = imageUrl;
-}
+}}
 
 // Floating widget doubles as a small screen for Show Me images, not just
 // the face - swaps back to the face automatically after a while, or right
 // away if you tap Stop/close.
 let widgetImgTimer = null;
-function showInWidget(url, caption) {
+function showInWidget(url, caption) {{
   document.getElementById('face-widget').classList.add('show');
   document.getElementById('greet-ring').style.display = 'none';
   const img = document.getElementById('widget-img');
@@ -3469,8 +3478,8 @@ function showInWidget(url, caption) {
   document.getElementById('widget-close-btn').textContent = greetMode ? '⏹ Stop' : '✕ Close';
   clearTimeout(widgetImgTimer);
   widgetImgTimer = setTimeout(revertWidgetToFace, 20000);
-}
-function revertWidgetToFace() {
+}}
+function revertWidgetToFace() {{
   clearTimeout(widgetImgTimer);
   document.getElementById('widget-img').style.display = 'none';
   document.getElementById('greet-ring').style.display = '';
@@ -3478,11 +3487,11 @@ function revertWidgetToFace() {
   document.getElementById('greet-msg').textContent = greetMode ? 'Camera + mic live — say "hey aubie" any time' : 'Tap Watch to start';
   document.getElementById('widget-close-btn').textContent = greetMode ? '⏹ Stop' : '✕ Close';
   if(!greetMode) document.getElementById('face-widget').classList.remove('show');
-}
-function closeFaceWidget() {
-  if(greetMode) { toggleGreetMode(); return; }
+}}
+function closeFaceWidget() {{
+  if(greetMode) {{ toggleGreetMode(); return; }}
   revertWidgetToFace();
-}
+}}
 
 // ════════════════════════════════════════════════════════════════════
 // TAP TO TALK — real audio to /converse (works on iOS Safari, unlike the
@@ -3494,32 +3503,32 @@ let talkRecorder = null;
 let talkChunks = [];
 let talkMicStream = null;
 
-async function startRecording() {
+async function startRecording() {{
   if(talkRecorder && talkRecorder.state==='recording') return;
-  try {
+  try {{
     // Reuse Watch mode's already-open mic if it's running, else open a
     // one-off mic stream just for this recording.
-    talkMicStream = (greetMode && greetStream) ? greetStream : await navigator.mediaDevices.getUserMedia({audio:true});
+    talkMicStream = (greetMode && greetStream) ? greetStream : await navigator.mediaDevices.getUserMedia({{audio:true}});
     talkChunks = [];
     const mimeType = ['audio/mp4','audio/webm'].find(t=>window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
-    talkRecorder = mimeType ? new MediaRecorder(talkMicStream, {mimeType}) : new MediaRecorder(talkMicStream);
-    talkRecorder.ondataavailable = (e) => { if(e.data.size>0) talkChunks.push(e.data); };
+    talkRecorder = mimeType ? new MediaRecorder(talkMicStream, {{mimeType}}) : new MediaRecorder(talkMicStream);
+    talkRecorder.ondataavailable = (e) => {{ if(e.data.size>0) talkChunks.push(e.data); }};
     talkRecorder.start();
     document.getElementById('talk-fab').classList.add('recording');
     document.getElementById('face-widget').classList.add('show');
     document.getElementById('greet-msg').textContent = 'Listening…';
-  } catch(e) { log('Mic error: '+e.message,'err'); }
-}
-function cancelRecordingIfActive() {
+  }} catch(e) {{ log('Mic error: '+e.message,'err'); }}
+}}
+function cancelRecordingIfActive() {{
   if(talkRecorder && talkRecorder.state==='recording') stopRecordingAndSend();
-}
-async function stopRecordingAndSend() {
+}}
+async function stopRecordingAndSend() {{
   if(!talkRecorder || talkRecorder.state!=='recording') return;
   const mimeType = talkRecorder.mimeType || 'audio/webm';
-  const blob = await new Promise(resolve => {
-    talkRecorder.onstop = () => resolve(new Blob(talkChunks, {type: mimeType}));
+  const blob = await new Promise(resolve => {{
+    talkRecorder.onstop = () => resolve(new Blob(talkChunks, {{type: mimeType}}));
     talkRecorder.stop();
-  });
+  }});
   document.getElementById('talk-fab').classList.remove('recording');
   // Only close the mic track if we opened a one-off stream for this - leave
   // Watch mode's own camera+mic stream running if that's what we borrowed.
@@ -3529,19 +3538,19 @@ async function stopRecordingAndSend() {
   document.getElementById('greet-ring').style.display = '';
   document.getElementById('greet-msg').textContent = '⏳ Thinking…';
   clearTimeout(widgetImgTimer);
-  try {
+  try {{
     const form = new FormData();
     form.append('audio', blob, 'clip.'+(mimeType.includes('mp4')?'mp4':'webm'));
     // If Watch's camera is live, include a fresh frame for real speaker-ID
     // (scan_faces) instead of a text-only, anonymous exchange.
-    if(greetMode && greetVideo) {
+    if(greetMode && greetVideo) {{
       const canvas = document.createElement('canvas');
       canvas.width=320; canvas.height=240;
       canvas.getContext('2d').drawImage(greetVideo,0,0,320,240);
       const imgBlob = await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.8));
       form.append('image', imgBlob, 'frame.jpg');
-    }
-    const r = await fetch('/converse', {method:'POST', body: form});
+    }}
+    const r = await fetch('/converse', {{method:'POST', body: form}});
     if(!r.ok) throw new Error('HTTP '+r.status);
     const transcript = r.headers.get('X-Transcript') || '';
     const replyText  = r.headers.get('X-Reply-Text') || '';
@@ -3557,32 +3566,32 @@ async function stopRecordingAndSend() {
     log('You said: '+transcript,'info');
     await playAudioExclusive(URL.createObjectURL(audioBlob));
     if(!greetMode) widgetImgTimer = setTimeout(closeFaceWidget, 20000);
-  } catch(e) {
+  }} catch(e) {{
     document.getElementById('greet-msg').textContent = 'Sorry, something went wrong: '+e.message;
-  }
-}
-async function showMeNext() {
+  }}
+}}
+async function showMeNext() {{
   // Page through Unsplash's real results for the same query
   if(!lastShowMeQuery) return;
   showMePage += 1;
   await fetchAndShowImage(lastShowMeQuery, showMePage);
-}
-async function showMeOnScreen() {
+}}
+async function showMeOnScreen() {{
   // Also send to the rig's TFT screen (existing dog display)
   if(!lastShowMeQuery) return;
-  try {
+  try {{
     const form = new FormData();
     form.append('phrase', lastShowMeQuery);
-    const r = await fetch('/generate_image', {method:'POST', body: form});
+    const r = await fetch('/generate_image', {{method:'POST', body: form}});
     if(!r.ok) throw new Error('HTTP '+r.status);
     log('Sent to screen','ok');
-  } catch(e) { log('Screen send failed: '+e.message,'err'); }
-}
+  }} catch(e) {{ log('Screen send failed: '+e.message,'err'); }}
+}}
 
 // ════════════════════════════════════════════════════════════════════
 // ABOUT / WHAT IS AUBIEETERNAL
 // ════════════════════════════════════════════════════════════════════
-async function askWhatIsAubie() {
+async function askWhatIsAubie() {{
   setResp('about-resp','⏳ Asking Aubie…','thinking');
   const q = `Someone just asked what you are. Answer as yourself - the AI teacher that lives in `
     + `this machine - in a warm, first-person voice, grounded in these real facts about `
@@ -3606,14 +3615,14 @@ async function askWhatIsAubie() {
     + `Explain what you are and what you're for in 4-6 sentences, warm and genuine, not a feature `
     + `list read aloud - like you're actually introducing yourself to a family meeting you for the `
     + `first time.`;
-  try {
+  try {{
     const data = await aubieTextChat(q);
     const reply = data.reply||data.response||data.answer||data.text||data.output||JSON.stringify(data);
     setResp('about-resp', reply, 'ok');
     aubieSpeak(reply);
     log('Aubie described itself','ok');
-  } catch(e) { setResp('about-resp','Error: '+e.message,'error'); }
-}
+  }} catch(e) {{ setResp('about-resp','Error: '+e.message,'error'); }}
+}}
 
 // ════════════════════════════════════════════════════════════════════
 // 1. TODAY'S LESSON — real AUBIEETERNAL curriculum (curriculum.py),
@@ -3621,25 +3630,25 @@ async function askWhatIsAubie() {
 //    (/class/start + /class/answer, scored + XP on the server).
 // ════════════════════════════════════════════════════════════════════
 let currentFamilyId = localStorage.getItem('aubie_family_id') || null;
-let currentClass    = null; // {family_id, lesson_key, title, track, goodTurns, turnsRequired} while a lesson is in progress
+let currentClass    = null; // {{family_id, lesson_key, title, track, goodTurns, turnsRequired}} while a lesson is in progress
 let peopleCache     = [];   // last /class/people response, so the editor can prefill current values
-const LEVEL_ICON = {kid:'🧒', teen:'🧑', adult:'🧑‍🎓', expert:'🎓'};
+const LEVEL_ICON = {{kid:'🧒', teen:'🧑', adult:'🧑‍🎓', expert:'🎓'}};
 
-async function loadPeople() {
-  try {
+async function loadPeople() {{
+  try {{
     const data = await (await fetch('/class/people')).json();
     peopleCache = data.people || [];
     if(!currentFamilyId && peopleCache.length) currentFamilyId = peopleCache[0].family_id;
     document.getElementById('people-chips').innerHTML = peopleCache.map(p =>
-      `<div class="topic-chip person-chip${p.family_id===currentFamilyId?' active':''}" `
-      + `data-fid="${p.family_id}" onclick="pickPerson('${p.family_id}')">`
-      + `<div class="topic-icon">${p.emoji}</div>${p.name}<div style="font-size:9px;color:var(--sub);margin-top:2px">${LEVEL_ICON[p.level]||''} ${p.level}</div></div>`
+      `<div class="topic-chip person-chip${{p.family_id===currentFamilyId?' active':''}}" `
+      + `data-fid="${{p.family_id}}" onclick="pickPerson('${{p.family_id}}')">`
+      + `<div class="topic-icon">${{p.emoji}}</div>${{p.name}}<div style="font-size:9px;color:var(--sub);margin-top:2px">${{LEVEL_ICON[p.level]||''}} ${{p.level}}</div></div>`
     ).join('');
     loadTodayLesson();
     loadProgress();
-  } catch(e) { log('Could not load people: '+e.message,'err'); }
-}
-function pickPerson(fid) {
+  }} catch(e) {{ log('Could not load people: '+e.message,'err'); }}
+}}
+function pickPerson(fid) {{
   currentFamilyId = fid;
   currentClass = null; // switching person mid-question would score the wrong profile
   localStorage.setItem('aubie_family_id', fid);
@@ -3649,49 +3658,49 @@ function pickPerson(fid) {
   document.getElementById('person-editor').style.display = 'none';
   loadTodayLesson();
   loadProgress();
-}
+}}
 // "✏️ Customize" — lets a family put a real name/level/note behind a chip
 // (e.g. Beta → "Mom, Adult" or "Dad, Expert, PhD in physics") so /class/start
 // and /class/answer pitch lessons and follow-up questions at the right depth
 // instead of treating every learner the same. Saved server-side per family_id.
-async function togglePersonEditor() {
-  if(!currentFamilyId) { setResp('lesson-resp','👋 Pick who\'s learning above first.','error'); return; }
+async function togglePersonEditor() {{
+  if(!currentFamilyId) {{ setResp('lesson-resp','👋 Pick who\'s learning above first.','error'); return; }}
   const el = document.getElementById('person-editor');
   const opening = el.style.display === 'none';
   el.style.display = opening ? 'block' : 'none';
-  if(opening) {
-    const p = peopleCache.find(x => x.family_id === currentFamilyId) || {};
+  if(opening) {{
+    const p = peopleCache.find(x => x.family_id === currentFamilyId) || {{}};
     document.getElementById('pe-name').value  = p.name || '';
     document.getElementById('pe-level').value = p.level || 'kid';
     document.getElementById('pe-note').value  = p.note || '';
     const faceSel = document.getElementById('pe-face');
     let faces = [];
-    try { faces = (await fetch('/known_people').then(r=>r.json())).names || []; } catch(e) {}
+    try {{ faces = (await fetch('/known_people').then(r=>r.json())).names || []; }} catch(e) {{}}
     faceSel.innerHTML = '<option value="">No linked face (manual chip-tap only)</option>'
-      + faces.map(f => `<option value="${f}"${f===p.linked_face_name?' selected':''}>${f}</option>`).join('');
-  }
-}
-async function savePersonProfile() {
+      + faces.map(f => `<option value="${{f}}"${{f===p.linked_face_name?' selected':''}}>${{f}}</option>`).join('');
+  }}
+}}
+async function savePersonProfile() {{
   const name      = document.getElementById('pe-name').value.trim();
   const level     = document.getElementById('pe-level').value;
   const note      = document.getElementById('pe-note').value.trim();
   const face_name = document.getElementById('pe-face').value;
-  try {
-    await post('/class/profile', {family_id: currentFamilyId, name, level, note, face_name});
+  try {{
+    await post('/class/profile', {{family_id: currentFamilyId, name, level, note, face_name}});
     togglePersonEditor();
     log('Saved profile for '+currentFamilyId,'ok');
     await loadPeople();
-  } catch(e) { log('Could not save profile: '+e.message,'err'); }
-}
-async function loadTodayLesson() {
+  }} catch(e) {{ log('Could not save profile: '+e.message,'err'); }}
+}}
+async function loadTodayLesson() {{
   if(!currentFamilyId) return;
-  try {
+  try {{
     const data = await (await fetch('/class/preview?family_id='+encodeURIComponent(currentFamilyId))).json();
     document.querySelector('#lesson-card .lesson-tag').textContent = data.track || 'CLASS';
     document.getElementById('lesson-title').textContent = data.title || '—';
     document.getElementById('lesson-desc').textContent = data.desc || '';
-  } catch(e) { log('Could not load lesson preview: '+e.message,'err'); }
-}
+  }} catch(e) {{ log('Could not load lesson preview: '+e.message,'err'); }}
+}}
 // "Let's go to class" - picks this person's next not-yet-completed lesson
 // from the real curriculum and has Ollama open it like a real teacher
 // (warm intro + one comprehension question), then waits for the answer.
@@ -3700,38 +3709,38 @@ async function loadTodayLesson() {
 // defined up in the Greet Mode section). Once a question is pending, the
 // Ask box / "hey aubie" / typed watch box all route the next message to
 // /class/answer (see submitClassAnswer()) instead of freeform chat.
-async function startClass() {
-  if(!currentFamilyId) { setResp('lesson-resp','👋 Pick who\'s learning above first.','error'); return; }
+async function startClass() {{
+  if(!currentFamilyId) {{ setResp('lesson-resp','👋 Pick who\'s learning above first.','error'); return; }}
   switchTab('teach');
-  document.getElementById('tab-teach').scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('tab-teach').scrollTo({{top:0,behavior:'smooth'}});
   setResp('ask-resp', renderChatHistory() + (chatHistory.length?'\n\n':'') + '⏳ Getting the classroom ready…', 'thinking');
   document.getElementById('greet-msg').textContent = "🎓 Let's go to class!";
   log('Starting class for '+currentFamilyId,'info');
-  try {
-    const data = await post('/class/start', {family_id: currentFamilyId, history: chatHistory});
-    if(data.done) {
+  try {{
+    const data = await post('/class/start', {{family_id: currentFamilyId, history: chatHistory}});
+    if(data.done) {{
       currentClass = null;
-      setResp('ask-resp', renderChatHistory() + (chatHistory.length?'\n\n':'') + `🎉 ${data.message}`, 'ok');
+      setResp('ask-resp', renderChatHistory() + (chatHistory.length?'\n\n':'') + `🎉 ${{data.message}}`, 'ok');
       document.getElementById('greet-msg').textContent = data.message;
       log('Class: all lessons complete','ok');
       await aubieSpeak(data.message);
       return;
-    }
-    currentClass = {
+    }}
+    currentClass = {{
       family_id: currentFamilyId, lesson_key: data.lesson_key, title: data.title, track: data.track,
       goodTurns: data.good_turns || 0, turnsRequired: data.turns_required || 2,
-    };
-    chatHistory.push({role:'user', content: data.opener_prompt}, {role:'assistant', content: data.teacher_reply});
+    }};
+    chatHistory.push({{role:'user', content: data.opener_prompt}}, {{role:'assistant', content: data.teacher_reply}});
     setResp('ask-resp', renderChatHistory(), 'ok');
     document.getElementById('greet-msg').textContent = data.teacher_reply;
-    log(data.resumed ? `Resumed class: ${data.title} (${data.good_turns}/${data.turns_required})` : `Class started: ${data.title}`, 'ok');
+    log(data.resumed ? `Resumed class: ${{data.title}} (${{data.good_turns}}/${{data.turns_required}})` : `Class started: ${{data.title}}`, 'ok');
     await aubieSpeak(data.teacher_reply);
     loadProgress();
-  } catch(e) {
-    setResp('ask-resp', renderChatHistory() + `\n\n⚠️ Error starting class: ${e.message}`, 'error');
+  }} catch(e) {{
+    setResp('ask-resp', renderChatHistory() + `\n\n⚠️ Error starting class: ${{e.message}}`, 'error');
     log('Class start error: '+e.message,'err');
-  }
-}
+  }}
+}}
 // Scores the student's answer to the pending class question via
 // /class/answer. The reply always includes a follow-up question, so the
 // SAME lesson stays open (currentClass persists) until enough good answers
@@ -3739,40 +3748,40 @@ async function startClass() {
 // forth, not a one-shot quiz. Once complete, currentClass clears (XP/streak
 // saved server-side) and a "Continue" button chains straight into the next
 // lesson so a real study session doesn't stall after just one topic.
-async function submitClassAnswer(answer) {
-  setResp('ask-resp', renderChatHistory() + `\n\n🧑 You: ${answer}\n\n⏳ Checking your answer…`, 'thinking');
+async function submitClassAnswer(answer) {{
+  setResp('ask-resp', renderChatHistory() + `\n\n🧑 You: ${{answer}}\n\n⏳ Checking your answer…`, 'thinking');
   log('Class answer submitted','info');
-  try {
+  try {{
     const cls = currentClass;
-    const data = await post('/class/answer', {
+    const data = await post('/class/answer', {{
       family_id: cls.family_id, lesson_key: cls.lesson_key, answer, history: chatHistory,
       good_turns: cls.goodTurns,
-    });
+    }});
     if(data.error) throw new Error(data.error);
-    chatHistory.push({role:'user', content: answer}, {role:'assistant', content: data.feedback});
+    chatHistory.push({{role:'user', content: answer}}, {{role:'assistant', content: data.feedback}});
     setResp('ask-resp', renderChatHistory(), 'ok');
     document.getElementById('greet-msg').textContent = data.feedback;
     await aubieSpeak(data.feedback);
-    if(data.lesson_complete) {
+    if(data.lesson_complete) {{
       currentClass = null;
       const nextMsg = data.next_available
         ? `<button class="btn btn-accent btn-sm" onclick="startClass()" style="margin-top:8px">▶️ Continue Class — Next Lesson</button>`
         : ' 🎉 That was the last lesson — all caught up!';
-      setResp('lesson-resp', `✅ +${data.xp_awarded} XP · "${data.title}" complete!`, 'ok');
+      setResp('lesson-resp', `✅ +${{data.xp_awarded}} XP · "${{data.title}}" complete!`, 'ok');
       document.getElementById('lesson-resp').innerHTML += nextMsg;
       loadTodayLesson();
       loadProgress();
-    } else {
+    }} else {{
       currentClass.goodTurns = data.good_turns;
-      setResp('lesson-resp', `${data.passed_turn ? '👍' : '💬'} ${data.good_turns}/${data.turns_required} good answers so far on `
-        + `"${data.title}" — keep the conversation going below.`, '');
-    }
-    log(`Class answer scored: ${data.score} (turn ${data.good_turns}/${data.turns_required})`,'ok');
-  } catch(e) {
-    setResp('ask-resp', renderChatHistory() + `\n\n⚠️ Error: ${e.message}`, 'error');
+      setResp('lesson-resp', `${{data.passed_turn ? '👍' : '💬'}} ${{data.good_turns}}/${{data.turns_required}} good answers so far on `
+        + `"${{data.title}}" — keep the conversation going below.`, '');
+    }}
+    log(`Class answer scored: ${{data.score}} (turn ${{data.good_turns}}/${{data.turns_required}})`,'ok');
+  }} catch(e) {{
+    setResp('ask-resp', renderChatHistory() + `\n\n⚠️ Error: ${{e.message}}`, 'error');
     log('Class answer error: '+e.message,'err');
-  }
-}
+  }}
+}}
 
 // "Discuss with Aubie" - reached via ?discuss=<text>&family_id=<id> on this
 // page's own URL, sent by the browser extension's "💬 Discuss with Aubie"
@@ -3780,56 +3789,56 @@ async function submitClassAnswer(answer) {
 // while browsing becomes a real conversation here instead of just sitting
 // in a popup. Not a graded class question - just opens the same Ask-box
 // chat thread with a warm discussion prompt.
-async function checkDiscussParam() {
+async function checkDiscussParam() {{
   const params  = new URLSearchParams(location.search);
   const discuss = params.get('discuss');
   if(!discuss) return;
   const fid = params.get('family_id');
   if(fid) pickPerson(fid);
   switchTab('teach');
-  document.getElementById('tab-teach').scrollTo({top:0,behavior:'smooth'});
-  const opener = `I just read this while browsing: "${discuss}"\n\nLet's talk about it - what's `
+  document.getElementById('tab-teach').scrollTo({{top:0,behavior:'smooth'}});
+  const opener = `I just read this while browsing: "${{discuss}}"\n\nLet's talk about it - what's `
     + `genuinely interesting here, what's worth questioning, and is there anything I should know `
     + `more about? Keep it conversational, not a lecture.`;
   setResp('ask-resp', '⏳ Getting Aubie’s take…', 'thinking');
   log('Discussing browsed content with Aubie','info');
-  try {
-    const data = await aubieTextChat(opener, {history: chatHistory});
+  try {{
+    const data = await aubieTextChat(opener, {{history: chatHistory}});
     const reply = data.reply||data.response||data.answer||data.text||data.output||JSON.stringify(data);
-    chatHistory.push({role:'user', content:opener}, {role:'assistant', content:reply});
+    chatHistory.push({{role:'user', content:opener}}, {{role:'assistant', content:reply}});
     setResp('ask-resp', renderChatHistory(), 'ok');
     document.getElementById('greet-msg').textContent = reply;
     log('Discuss started','ok');
     await aubieSpeak(reply);
-  } catch(e) {
-    setResp('ask-resp', `⚠️ Error: ${e.message}`, 'error');
+  }} catch(e) {{
+    setResp('ask-resp', `⚠️ Error: ${{e.message}}`, 'error');
     log('Discuss error: '+e.message,'err');
-  }
-}
+  }}
+}}
 
-(async () => {
+(async () => {{
   await loadPeople();
   await checkDiscussParam();
-})();
+}})();
 
 // ════════════════════════════════════════════════════════════════════
 // 2. RESEARCH
 // ════════════════════════════════════════════════════════════════════
-async function sendResearch() {
+async function sendResearch() {{
   const q = document.getElementById('research-input').value.trim(); if(!q) return;
   setResp('research-status','🔍 Researching…','thinking');
   document.getElementById('research-result').style.display='none';
-  log(`Research: ${q.slice(0,50)}`);
-  try {
-    const data = await aubieTextChat(`Research this topic thoroughly and give me a detailed summary with key facts, discoveries, and why it matters: ${q}`);
+  log(`Research: ${{q.slice(0,50)}}`);
+  try {{
+    const data = await aubieTextChat(`Research this topic thoroughly and give me a detailed summary with key facts, discoveries, and why it matters: ${{q}}`);
     const result = data.reply||data.response||data.answer||data.text||data.output||JSON.stringify(data);
     setResp('research-status','✅ Research complete','ok');
     const el = document.getElementById('research-result');
     el.textContent = result; el.style.display='block';
     if(document.getElementById('speak-toggle')?.checked) aubieSpeak(result);
     log('Research done','ok');
-  } catch(e) { setResp('research-status','Error: '+e.message,'error'); log('Research failed','err'); }
-}
+  }} catch(e) {{ setResp('research-status','Error: '+e.message,'error'); log('Research failed','err'); }}
+}}
 
 // ════════════════════════════════════════════════════════════════════
 // 3. PROGRESS — real per-person stats from family_profiles.py via
@@ -3838,37 +3847,37 @@ async function sendResearch() {
 //    box chat isn't tied to a curriculum lesson, so it has nothing to
 //    report to the server) — everything curriculum-related is real now.
 // ════════════════════════════════════════════════════════════════════
-async function loadProgress() {
+async function loadProgress() {{
   const asks = parseInt(localStorage.getItem('aubie_asks')||'0');
   document.getElementById('asks-num').textContent = asks;
-  if(!currentFamilyId) {
+  if(!currentFamilyId) {{
     document.getElementById('streak-num').textContent = '—';
     document.getElementById('topics-num').textContent = '—';
     document.getElementById('track-bars').innerHTML = '<div style="font-size:11px;color:var(--sub)">Pick who\'s learning above to see progress.</div>';
     return;
-  }
-  try {
+  }}
+  try {{
     const data = await (await fetch('/class/progress?family_id='+encodeURIComponent(currentFamilyId))).json();
     document.getElementById('streak-num').textContent = data.streak_days ?? 0;
     document.getElementById('topics-num').textContent = data.lessons_done ?? 0;
     const bars = document.getElementById('track-bars');
     const weeklyLine = `<div style="font-size:11px;color:var(--sub);margin-bottom:10px">`
-      + `🔥 ${data.total_xp||0} XP total · +${data.weekly_xp||0} XP this week · `
-      + `${data.lessons_done||0}/${data.lessons_total||0} lessons</div>`;
+      + `🔥 ${{data.total_xp||0}} XP total · +${{data.weekly_xp||0}} XP this week · `
+      + `${{data.lessons_done||0}}/${{data.lessons_total||0}} lessons</div>`;
     bars.innerHTML = weeklyLine + (data.tracks||[]).map(t => `<div class="track-row">
-      <span class="track-name">${t.track}</span>
-      <div class="track-bar"><div class="track-fill" style="width:${t.pct}%;background:${t.color}"></div></div>
-      <span class="track-pct">${t.done}/${t.total}</span>
+      <span class="track-name">${{t.track}}</span>
+      <div class="track-bar"><div class="track-fill" style="width:${{t.pct}}%;background:${{t.color}}"></div></div>
+      <span class="track-pct">${{t.done}}/${{t.total}}</span>
     </div>`).join('');
-  } catch(e) { log('Could not load progress: '+e.message,'err'); }
-}
-function incrementProgress() {
+  }} catch(e) {{ log('Could not load progress: '+e.message,'err'); }}
+}}
+function incrementProgress() {{
   // Free-form Ask box chat only — lesson XP is awarded server-side by
   // /class/answer, not counted here.
   const asks = parseInt(localStorage.getItem('aubie_asks')||'0') + 1;
   localStorage.setItem('aubie_asks', asks);
   document.getElementById('asks-num').textContent = asks;
-}
+}}
 
 // ════════════════════════════════════════════════════════════════════
 // 4. DAILY QUESTION
@@ -3891,52 +3900,52 @@ const COSMOS = [
   'Why do humans seek meaning?',
 ];
 let currentCosmosQ = '';
-function loadCosmos() {
+function loadCosmos() {{
   const idx = Math.floor(Math.random() * COSMOS.length);
   currentCosmosQ = COSMOS[idx];
   document.getElementById('cosmos-q').textContent = currentCosmosQ;
   document.getElementById('cosmos-date').textContent = new Date().toDateString() + ' · Think before you tap';
   document.getElementById('cosmos-resp').className = 'resp';
-}
-async function answerCosmos() {
+}}
+async function answerCosmos() {{
   if(!currentCosmosQ) return;
-  const q = `Let\'s explore this question together: "${currentCosmosQ}" — give me a thoughtful, mind-expanding answer with multiple perspectives.`;
+  const q = `Let\'s explore this question together: "${{currentCosmosQ}}" — give me a thoughtful, mind-expanding answer with multiple perspectives.`;
   document.getElementById('ask-input').value = q;
   switchTab('teach');
-  document.getElementById('tab-teach').scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('tab-teach').scrollTo({{top:0,behavior:'smooth'}});
   setResp('ask-resp','⏳ Thinking deeply…','thinking');
   await sendAsk();
-}
+}}
 loadCosmos();
 
 // ════════════════════════════════════════════════════════════════════
 // 5. MEMORY
 // ════════════════════════════════════════════════════════════════════
-async function loadMemory() {
+async function loadMemory() {{
   const list = document.getElementById('memory-list');
   list.innerHTML = '<div style="color:var(--sub);font-size:12px">Loading…</div>';
-  try {
+  try {{
     let data;
-    try { data = await fetch('/memory').then(r=>r.json()); } catch {
-      try { data = await fetch('/memory/recent').then(r=>r.json()); } catch {
+    try {{ data = await fetch('/memory').then(r=>r.json()); }} catch {{
+      try {{ data = await fetch('/memory/recent').then(r=>r.json()); }} catch {{
         // Fall back to localStorage history
         const asks = parseInt(localStorage.getItem('aubie_asks')||'0');
         list.innerHTML = `<div class="mem-entry"><div class="mem-q">📊 Session Stats</div>
-          <div>Questions asked: ${asks} · Topics explored: ${localStorage.getItem('aubie_topics')||0}</div>
+          <div>Questions asked: ${{asks}} · Topics explored: ${{localStorage.getItem('aubie_topics')||0}}</div>
           <div class="mem-ts">Stored locally on this device</div></div>`;
         return;
-      }
-    }
+      }}
+    }}
     const entries = data.memories||data.exchanges||data.recent||data.history||[];
-    if(!entries.length) { list.innerHTML='<div style="color:var(--sub);font-size:12px">No memory yet — start asking Aubie things!</div>'; return; }
+    if(!entries.length) {{ list.innerHTML='<div style="color:var(--sub);font-size:12px">No memory yet — start asking Aubie things!</div>'; return; }}
     list.innerHTML = entries.slice(-6).reverse().map(e=>`
       <div class="mem-entry">
-        <div class="mem-q">${e.user||e.question||e.input||'…'}</div>
-        <div>${(e.assistant||e.answer||e.response||'').slice(0,120)}…</div>
-        <div class="mem-ts">${e.timestamp||e.ts||''}</div>
+        <div class="mem-q">${{e.user||e.question||e.input||'…'}}</div>
+        <div>${{(e.assistant||e.answer||e.response||'').slice(0,120)}}…</div>
+        <div class="mem-ts">${{e.timestamp||e.ts||''}}</div>
       </div>`).join('');
-  } catch(e) { list.innerHTML=`<div style="color:var(--red);font-size:12px">Could not load memory: ${e.message}</div>`; }
-}
+  }} catch(e) {{ list.innerHTML=`<div style="color:var(--red);font-size:12px">Could not load memory: ${{e.message}}</div>`; }}
+}}
 loadMemory();
 
 // ════════════════════════════════════════════════════════════════════
@@ -3945,21 +3954,21 @@ loadMemory();
 let liveVisionOn = false;
 let liveStream = null;
 let liveTimer = null;
-async function toggleLiveVision() {
-  if(!liveVisionOn) {
+async function toggleLiveVision() {{
+  if(!liveVisionOn) {{
     // Blocked unless the PIPE trust strip (Scan QR tab) is green — i.e. this
     // page really is the tailnet host over HTTPS (or localhost). Decode-only
     // QR checks are unaffected; this only gates the live camera stream.
-    const _t = (typeof evalPipeTrust === 'function') ? evalPipeTrust() : { trusted: true };
-    if(!_t.trusted) {
+    const _t = (typeof evalPipeTrust === 'function') ? evalPipeTrust() : {{ trusted: true }};
+    if(!_t.trusted) {{
       log('Go Live blocked — connection is UNTRUSTED (' + _t.hostname + ' · ' + _t.protocol +
-          '). Open this page via https://localhost/remote and check the trust strip on the Scan QR tab.','err');
+          '). Open this page via https://{_AUBIE_TS_HOST_1}/remote and check the trust strip on the Scan QR tab.','err');
       if (typeof logPipeUntrusted === 'function') logPipeUntrusted('go-live-blocked');
       return;
-    }
-    if(!navigator.mediaDevices) { log('Camera blocked — see the CAMERA BLOCKED banner near the top for the fix','err'); return; }
-    try {
-      liveStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    }}
+    if(!navigator.mediaDevices) {{ log('Camera blocked — see the CAMERA BLOCKED banner near the top for the fix','err'); return; }}
+    try {{
+      liveStream = await navigator.mediaDevices.getUserMedia({{video:{{facingMode:'environment'}}}});
       const feed = document.getElementById('vision-feed');
       feed.innerHTML = '';
       const video = document.createElement('video');
@@ -3972,8 +3981,8 @@ async function toggleLiveVision() {
       liveVisionOn = true;
       liveTimer = setInterval(()=>captureAndDescribe(video), 15000);
       log('Live vision started','ok');
-    } catch(e) { log('Camera error: '+e.message,'err'); }
-  } else {
+    }} catch(e) {{ log('Camera error: '+e.message,'err'); }}
+  }} else {{
     if(liveStream) liveStream.getTracks().forEach(t=>t.stop());
     clearInterval(liveTimer); liveTimer = null;
     document.getElementById('vision-feed').innerHTML = '📷 Camera off';
@@ -3983,23 +3992,23 @@ async function toggleLiveVision() {
     document.getElementById('vision-caption').style.display='none';
     liveVisionOn = false;
     log('Live vision stopped','info');
-  }
-}
-async function captureAndDescribe(video) {
-  try {
+  }}
+}}
+async function captureAndDescribe(video) {{
+  try {{
     const canvas = document.createElement('canvas');
     canvas.width = video.videoWidth; canvas.height = video.videoHeight;
     canvas.getContext('2d').drawImage(video,0,0);
     const b64 = canvas.toDataURL('image/jpeg',0.7).split(',')[1];
-    const data = await post('/vision/describe',{image:b64,prompt:'What do you see? Be brief and educational.'});
+    const data = await post('/vision/describe',{{image:b64,prompt:'What do you see? Be brief and educational.'}});
     const caption = data.description||data.reply||data.text||'';
-    if(caption) {
+    if(caption) {{
       const el = document.getElementById('vision-caption');
       el.textContent = '👁️ ' + caption;
       el.style.display = 'block';
-    }
-  } catch(e) { log('Vision error: '+e.message,'err'); }
-}
+    }}
+  }} catch(e) {{ log('Vision error: '+e.message,'err'); }}
+}}
 </script>
 
 <script>
@@ -4012,9 +4021,9 @@ async function captureAndDescribe(video) {
 // above - so untranslated strings simply stay in English rather than break.
 // Follow-up: welcome-card body paragraph, Show Me / Research placeholders
 // (no id), toast/log messages.
-(function () {
-  const TAB = { teach: 'Enseñar', build: 'Crear', dog: 'Perro', aubie: 'Aubie', portal: 'Portal' };
-  const T = {
+(function () {{
+  const TAB = {{ teach: 'Enseñar', build: 'Crear', dog: 'Perro', aubie: 'Aubie', portal: 'Portal' }};
+  const T = {{
     'WHAT IS THIS?': '¿QUÉ ES ESTO?',
     'Your Always-On AI Teaching Station': 'Tu estación de enseñanza con IA, siempre disponible',
     '🤖 Ask Aubie What It Is': '🤖 Pregúntale a Aubie qué es',
@@ -4071,8 +4080,8 @@ async function captureAndDescribe(video) {
     '🔩 Servo Control': '🔩 Control de servos',
     '💬 Say / Command': '💬 Decir / Comando',
     '🔵 Bluetooth Setup': '🔵 Configurar Bluetooth',
-  };
-  const PH = {
+  }};
+  const PH = {{
     '#watch-ask-input': 'Escribe una pregunta para Aubie…',
     '#enroll-name': '¿Quién es? (p. ej. Matthew, Gabriela…)',
     '#ask-input': 'Pregunta lo que quieras…\nExplica la fotosíntesis · ¿Qué es la recursión? · Ayúdame a entender álgebra · ¿Qué es Bitcoin?',
@@ -4082,72 +4091,72 @@ async function captureAndDescribe(video) {
     '#say-input': 'Escribe algo para que Aubie lo diga…',
     '#aubie-chat-input': 'Habla con Aubie…',
     '#build-input': 'Describe qué crear…',
-  };
+  }};
   // Normalize whitespace and curly punctuation so map keys written with a
   // straight apostrophe match card titles that use either form.
   const norm = (s) => (s || '').replace(/\s+/g, ' ').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
 
-  function apply(lang) {
+  function apply(lang) {{
     lang = (lang === 'es') ? 'es' : 'en';
-    try { localStorage.setItem('aubieLang', lang); } catch (e) {}
+    try {{ localStorage.setItem('aubieLang', lang); }} catch (e) {{}}
     document.documentElement.lang = lang;
     if (lang === 'en') return;
 
     // Tab bar: keep the .tab-icon span, translate only the trailing word.
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {{
       const key = (btn.id || '').replace('tbtn-', '');
       if (!TAB[key]) return;
       const t = [...btn.childNodes].reverse().find((n) => n.nodeType === 3 && norm(n.textContent));
       if (t) t.textContent = TAB[key];
-    });
+    }});
 
     // Leaf elements whose whole text is a known string.
-    document.querySelectorAll('.tab-btn, .btn, .card-title, .card-title>span:first-child, h1, h2, h3, div, span, p, label').forEach((el) => {
+    document.querySelectorAll('.tab-btn, .btn, .card-title, .card-title>span:first-child, h1, h2, h3, div, span, p, label').forEach((el) => {{
       if (el.children.length) return;
       const hit = T[norm(el.textContent)];
       if (hit) el.textContent = hit;
-    });
+    }});
 
     // Welcome-card body paragraph (has inline <b>/<i>/<br>, handled by id).
     const wc = document.getElementById('welcome-card');
     const para = wc && [...wc.querySelectorAll('div')].find((d) => /free, always-on AI teacher/i.test(d.textContent));
-    if (para) {
+    if (para) {{
       para.innerHTML =
         '<b style="color:var(--text)">AUBIEETERNAL</b> es un maestro con IA gratuito y siempre disponible, hecho para dar una educación de primer nivel a <i>cualquiera, en cualquier lugar</i> — un teléfono, una pantalla táctil, la mesa de la cocina, un orfanato.<br><br>' +
         'Pregúntale lo que sea. Enseña. Recuerda cada lección, cada pregunta, cada conversación — y va formando una imagen de lo que sabes y de lo que estás aprendiendo.<br><br>' +
         'A medida que añades cursos, robots y herramientas de IA, <b style="color:var(--accent)">Aubie crece contigo</b> — siempre recordando, siempre enseñando.';
-    }
+    }}
 
     // Placeholders.
-    for (const sel in PH) {
+    for (const sel in PH) {{
       const el = document.querySelector(sel);
       if (el) el.setAttribute('placeholder', PH[sel]);
-    }
-  }
+    }}
+  }}
 
   const qs = new URLSearchParams(location.search).get('lang');
-  let lang = (qs || (function () { try { return localStorage.getItem('aubieLang'); } catch (e) { return null; } })() || '').toLowerCase();
-  const run = () => {
-    if (lang === 'es' || lang === 'en') { apply(lang); return; }
+  let lang = (qs || (function () {{ try {{ return localStorage.getItem('aubieLang'); }} catch (e) {{ return null; }} }})() || '').toLowerCase();
+  const run = () => {{
+    if (lang === 'es' || lang === 'en') {{ apply(lang); return; }}
     fetch('/language')
       .then((r) => r.json())
       .then((d) => apply(d && d.configured === 'es' ? 'es' : 'en'))
       .catch(() => apply('en'));
-  };
+  }};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
-})();
+}})();
 </script>
 
 <script>
 // Register the service worker so this page is an installable PWA.
 // A failed registration (e.g. plain-HTTP access) is non-fatal - the page
 // works exactly as before, just not installable.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
-  });
-}
+if ('serviceWorker' in navigator) {{
+  window.addEventListener('load', function () {{
+    navigator.serviceWorker.register('/sw.js', {{ scope: '/' }}).catch(function () {{}});
+  }});
+}}
 </script>
 </body>
 </html>"""

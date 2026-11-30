@@ -27,6 +27,13 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Nov 29, 2026: privacy cleanup**
+
+- Removed private home-network details from the code and docs: local network names, private IP addresses, private VPN names and addresses, and personal folder paths. They are replaced with safe placeholders (`localhost`, `127.0.0.1`, `aubie-host`, `~`, `/mnt/data`).
+- Code that needs a host or folder now reads it from an environment variable (names start with `AUBIE_`), with a safe localhost default. Your home folder is found automatically.
+- Old demo family codes are removed from the code. They were already turned off; families sign in with their own passcodes, which are stored only as secure hashes.
+- The same details were also cleaned out of this project's past history.
+
 **Nov 29, 2026: website fixes from the November site audit**
 
 - One homepage. `index.html` is now the Institute homepage, with the "Run it yourself" download steps and a contact section on the same page. `aubie_homepage.html` forwards to it, so old links still work.

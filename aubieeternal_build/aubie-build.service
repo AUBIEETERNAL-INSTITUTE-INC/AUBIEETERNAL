@@ -6,11 +6,11 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=aubieeternal
-WorkingDirectory=~/AUBIEETERNAL/aubieeternal_build
-Environment="PATH=~/.local/bin:~/.grok/bin:~/AUBIEETERNAL/venv/bin:/usr/local/bin:/usr/bin:/bin"
-Environment="HOME=~"
-Environment="GROK=~/.local/bin/grok"
-ExecStart=~/AUBIEETERNAL/venv/bin/uvicorn server:app --host 0.0.0.0 --port 8840
+WorkingDirectory=%h/AUBIEETERNAL/aubieeternal_build
+Environment="PATH=%h/.local/bin:%h/.grok/bin:%h/AUBIEETERNAL/venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="HOME=%h"
+Environment="GROK=%h/.local/bin/grok"
+ExecStart=%h/AUBIEETERNAL/venv/bin/uvicorn server:app --host 0.0.0.0 --port 8840
 Restart=always
 RestartSec=5
 

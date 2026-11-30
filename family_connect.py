@@ -14,10 +14,13 @@ Usage:
     from family_connect import ShareToX, FamilyMessenger, FamilyGroups
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json, datetime, hashlib, os, requests
 from pathlib import Path
 
-CONNECT_DIR  = Path("/mnt/data/family_connect")
+CONNECT_DIR  = Path(f"{_AUBIE_MNT_1}/family_connect")
 MESSAGES_DIR = CONNECT_DIR / "messages"
 GROUPS_DIR   = CONNECT_DIR / "groups"
 FEED_LOG     = CONNECT_DIR / "public_feed.jsonl"

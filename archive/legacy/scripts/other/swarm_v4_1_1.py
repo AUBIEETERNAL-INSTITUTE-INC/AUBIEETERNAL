@@ -22,18 +22,22 @@ Briefings: 6AM | 12PM | 6PM | 11PM
 Triggers: BTC ±5% | Vision | DEFCON | Wonder Spike | Child Rune
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import os, json, time, datetime, random, requests, subprocess
 from pathlib import Path
 
 # ── Config ────────────────────────────────────────────────────────────────────
 # ── Path resolution: prefer /mnt/data/repo, fall back to ~ ─────────
-_REPO_DIR = Path("/mnt/data/repo")
-_FALLBACK  = Path("~")
+_REPO_DIR = Path(f"{_AUBIE_MNT_1}/repo")
+_FALLBACK  = Path(f"{_AUBIE_HOME}")
 WORK_DIR   = _REPO_DIR if _REPO_DIR.exists() else _FALLBACK
 WORK_DIR.mkdir(parents=True, exist_ok=True)
 
 VISION_TRIGGER   = WORK_DIR / "vision_trigger.json"
-DEFCON_TRIGGER   = Path("/mnt/data/defcon_trigger.json")  # read by Streamlit UI
+DEFCON_TRIGGER   = Path(f"{_AUBIE_MNT_1}/defcon_trigger.json")  # read by Streamlit UI
 MASTER_STATUS    = WORK_DIR / "master_status.json"
 TRUTH_LOG        = WORK_DIR / "master_truth_log.jsonl"
 MEMORY_PALACE    = WORK_DIR / "memory_palace.jsonl"
@@ -45,7 +49,7 @@ CONTEXT_CACHE    = WORK_DIR / "context_cache.json"
 GITHUB_REPO      = WORK_DIR  # git push runs from here
 
 # ── /mnt/data mirror paths (shared with Streamlit UI) ────────────────────────
-MNT_MAIN        = Path("/mnt/data")
+MNT_MAIN        = Path(f"{_AUBIE_MNT_1}")
 MNT_MAIN.mkdir(parents=True, exist_ok=True)
 MNT_TRUTH_LOG   = MNT_MAIN / "master_truth_log.jsonl"
 MNT_WONDER_LOG  = MNT_MAIN / "wonder_log.jsonl"

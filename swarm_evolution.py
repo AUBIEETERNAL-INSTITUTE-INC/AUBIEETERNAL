@@ -23,20 +23,24 @@ Usage:
     engine.run_auto_evolution_tick()       # C
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_LAN_IP_1 = _aubie_os.environ.get("AUBIE_LAN_IP_1", "127.0.0.1")
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, sys, json, datetime, random, requests
 from pathlib import Path
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-WORK_DIR       = Path("/mnt/data/repo")
+WORK_DIR       = Path(f"{_AUBIE_MNT_1}/repo")
 PROPOSALS_LOG  = WORK_DIR / "evolution_proposals.jsonl"
 APPROVED_LOG   = WORK_DIR / "evolution_approved.jsonl"
-QUESTS_CACHE   = Path("/mnt/data/dynamic_quests.json")
-EVOLUTION_STATE= Path("/mnt/data/evolution_state.json")
-FAMILIES_DIR   = Path("/mnt/data/families")
+QUESTS_CACHE   = Path(f"{_AUBIE_MNT_1}/dynamic_quests.json")
+EVOLUTION_STATE= Path(f"{_AUBIE_MNT_1}/evolution_state.json")
+FAMILIES_DIR   = Path(f"{_AUBIE_MNT_1}/families")
 TRUTH_LOG      = WORK_DIR / "master_truth_log.jsonl"
 
 # ── Ollama (local, free) ──────────────────────────────────────────────────────
-OLLAMA_URL   = "http://127.0.0.1:59885/v1/chat/completions"
+OLLAMA_URL   = f"http://{_AUBIE_LAN_IP_1}:59885/v1/chat/completions"
 OLLAMA_MODEL = "qwen3:32b"
 OLLAMA_TIMEOUT = 180
 
@@ -746,14 +750,14 @@ No markdown, no preamble. JSON only."""
 
     def _get_current_wonder(self) -> float:
         try:
-            status = Path("/mnt/data/swarm_status.json")
+            status = Path(f"{_AUBIE_MNT_1}/swarm_status.json")
             if status.exists():
                 return float(json.loads(status.read_text()).get("wonder_index", 1.0))
         except: pass
         return 1.0
 
     def _load_evolution_config(self) -> dict:
-        cfg_path = Path("/mnt/data/evolution_config.json")
+        cfg_path = Path(f"{_AUBIE_MNT_1}/evolution_config.json")
         if cfg_path.exists():
             try: return json.loads(cfg_path.read_text())
             except: pass
@@ -769,7 +773,7 @@ No markdown, no preamble. JSON only."""
         }
 
     def _save_evolution_config(self, config: dict):
-        Path("/mnt/data/evolution_config.json").write_text(json.dumps(config, indent=2))
+        Path(f"{_AUBIE_MNT_1}/evolution_config.json").write_text(json.dumps(config, indent=2))
 
     def _find_proposal(self, proposal_id: str) -> dict | None:
         for p in self.get_all_proposals():

@@ -12,7 +12,7 @@
 # snapshots at this size/interval run well under 50MB/month, so retention
 # just isn't worth trading away backtrack-ability for.
 set -u
-DIR=~/AUBIEETERNAL/spotmicro_dog
+DIR=$HOME/AUBIEETERNAL/spotmicro_dog
 SNAP_DIR="$DIR/diag_snapshots"
 TS=$(date -u +%Y-%m-%dT%H%M%SZ)
 SNAP_FILE="$SNAP_DIR/$TS.log"
@@ -22,7 +22,7 @@ PREV_FILE=""
 
 # The argument here is ignored server-side (forced command in
 # authorized_keys) - kept only for readability of what this connection is for.
-RESULT=$(timeout 20 ssh -i "$HOME/.ssh/aubie_suggest_key" -o ConnectTimeout=8 -o BatchMode=yes arduino@127.0.0.1 "diag" 2>&1)
+RESULT=$(timeout 20 ssh -i "$HOME/.ssh/aubie_suggest_key" -o ConnectTimeout=8 -o BatchMode=yes arduino@${AUBIE_TAILNET_IP_1:-127.0.0.1} "diag" 2>&1)
 RC=$?
 
 {

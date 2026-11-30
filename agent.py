@@ -20,6 +20,10 @@ Add to assistant_server.py:
     app.include_router(agent_router)
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -30,8 +34,8 @@ import httpx
 router = APIRouter()
 
 # ── Paths & config ─────────────────────────────────────────────
-BASE = "~/AUBIEETERNAL"
-MEMORY = "~/AUBIEETERNAL_MEMORY"
+BASE = f"{_AUBIE_HOME}/AUBIEETERNAL"
+MEMORY = f"{_AUBIE_HOME}/AUBIEETERNAL_MEMORY"
 TRASH = os.path.join(MEMORY, "_agent_trash")
 RUNS = os.path.join(BASE, "agent_runs")
 TRASH_LOG = os.path.join(TRASH, "manifest.jsonl")
@@ -244,8 +248,8 @@ def tool_write_file(args, run_id):
     content = pick(args, "content", "text", "data", "body", "contents")
     if not path:
         return "no path given (use args: {\"path\": \"...\", \"content\": \"...\"})"
-    if not path.startswith(("~/", "/tmp/")):
-        return "REFUSED: writes are limited to ~/ and /tmp/"
+    if not path.startswith((f"{_AUBIE_HOME}/", "/tmp/")):
+        return f"REFUSED: writes are limited to {_AUBIE_HOME}/ and /tmp/"
     backup_before_write(path, run_id)
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -254,7 +258,7 @@ def tool_write_file(args, run_id):
         return f"wrote {len(content)} bytes to {path} (previous version backed up if it existed)"
     except Exception as e:
         return err("write_file", "writing", e, path,
-                   "check the parent directory exists and is under ~/")
+                   f"check the parent directory exists and is under {_AUBIE_HOME}/")
 
 
 def tool_list_dir(args, run_id):
@@ -449,7 +453,7 @@ def env_block():
 - Archive: {MEMORY}/  (TAX/ AUBIE/ PERSONAL/ PHOTOS/ GOOGLE_DRIVE/)
 - Photos: {MEMORY}/PHOTOS/iCloud/YYYY/MM/ (~43,000 files, HEIC + MOV)
 - Assistant API on port 8800. Ollama on 11434.
-- Robot dog 'Aubie' at 127.0.0.1 (may be offline).
+- Robot dog 'Aubie' at {_AUBIE_TAILNET_IP_1} (may be offline).
 
 {ctx}"""
 

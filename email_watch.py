@@ -30,6 +30,9 @@ consideration this project's existing voice pipeline was never designed
 around.
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import email
 import imaplib
 import json
@@ -48,7 +51,7 @@ load_dotenv()
 try:
     from family_profiles import DATA_DIR
 except Exception:
-    DATA_DIR = Path("/mnt/data")
+    DATA_DIR = Path(f"{_AUBIE_MNT_1}")
 
 EMAIL_DIGEST_DIR = DATA_DIR / "email_digest"
 EMAIL_DIGEST_DIR.mkdir(parents=True, exist_ok=True)

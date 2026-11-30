@@ -20,10 +20,13 @@ Usage:
     reviewer.get_pending()
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json, datetime, hashlib, os
 from pathlib import Path
 
-PROPOSALS_DIR = Path("/mnt/data/repo/curriculum-proposals")
+PROPOSALS_DIR = Path(f"{_AUBIE_MNT_1}/repo/curriculum-proposals")
 PROPOSALS_DIR.mkdir(parents=True, exist_ok=True)
 
 # The shared, cross-instance "commons" feed (see publish_to_commons/
@@ -342,7 +345,7 @@ class CurriculumReviewer:
         try:
             from epistemic_commons_api import API_DIR
         except Exception:
-            API_DIR = Path("/mnt/data/repo/epistemic_commons/api")
+            API_DIR = Path(f"{_AUBIE_MNT_1}/repo/epistemic_commons/api")
         API_DIR.mkdir(parents=True, exist_ok=True)
 
         commons_path = API_DIR / "curriculum_proposals.json"

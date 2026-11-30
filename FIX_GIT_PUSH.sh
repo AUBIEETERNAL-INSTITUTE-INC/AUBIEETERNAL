@@ -1,6 +1,6 @@
 #!/bin/bash
-# FIX_GIT_PUSH.sh — Fix the "unable to access aubie-host" error
-# The problem: your remote is pointing to aubie-host (StartOS)
+# FIX_GIT_PUSH.sh — Fix the "unable to access ${AUBIE_MDNS_HOST_2:-localhost}" error
+# The problem: your remote is pointing to ${AUBIE_MDNS_HOST_2:-localhost} (StartOS)
 # instead of GitHub. Run this once to fix it.
 
 cd ~/AUBIEETERNAL
@@ -24,5 +24,5 @@ git push origin main
 
 echo ""
 echo "✅ Done. Your repo now pushes to GitHub correctly."
-echo "   The aubie-host remote was your StartOS git server."
+echo "   The ${AUBIE_MDNS_HOST_2:-localhost} remote was your StartOS git server."
 echo "   GitHub is the public remote — use that for all git push commands."

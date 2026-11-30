@@ -24,6 +24,10 @@ Requires the 1.x SDK (the low-level Server decorators were removed in 2.x):
     pip install "mcp>=1.2,<2" --break-system-packages
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import asyncio
 import hmac
 import json
@@ -41,7 +45,7 @@ RIG = "http://localhost:8800"                 # assistant_server on Ryzen
 # 2026-10-29: 8420 was the retired spotmicro_dog app. The live dog page is
 # dog_ui on 8430; MCP only uses its read-only GETs (/api/status, /api/snapshot).
 # NEVER call /api/crouch here (its GET moves the dog).
-DOG = "http://127.0.0.1:8430"             # Aubie dog_ui (Tailscale), read-only use
+DOG = f"http://{_AUBIE_TAILNET_IP_1}:8430"             # Aubie dog_ui (Tailscale), read-only use
 SECRETS_FILE = os.path.expanduser("~/.config/m/secrets.env")
 
 
@@ -58,8 +62,8 @@ def m_secret(key: str) -> str:
     except OSError:
         pass
     return ""
-MEMORY_DIR = "~/AUBIEETERNAL_MEMORY"
-CODE_DIR = "~/AUBIEETERNAL"
+MEMORY_DIR = f"{_AUBIE_HOME}/AUBIEETERNAL_MEMORY"
+CODE_DIR = f"{_AUBIE_HOME}/AUBIEETERNAL"
 
 SHELL_BLOCKLIST = [
     "rm -rf /", "mkfs", "dd if=", ":(){:|:&};:",
@@ -177,7 +181,7 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Aubie robot dog commands. Motion from MCP is currently DISABLED (safety, "
                 "2026-10-29): this returns the dog's live status only and nothing moves. "
-                "Use the dog page http://127.0.0.1:8430/ to move it."
+                f"Use the dog page http://{_AUBIE_TAILNET_IP_1}:8430/ to move it."
             ),
             inputSchema={
                 "type": "object",
@@ -312,7 +316,7 @@ async def list_tools() -> list[Tool]:
             name="monitor_log",
             description=(
                 "Read the last lines of the dog auto-repair monitor "
-                "(~/scripts/aubie_monitor.log). "
+                f"({_AUBIE_HOME}/scripts/aubie_monitor.log). "
                 "Shows healthy / repaired / failed boot recoveries."
             ),
             inputSchema={
@@ -338,7 +342,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
         try:
             res = await get_json(DOG + "/api/status", timeout=8)
             return ok("NOT sent: dog motion from MCP is disabled (safety change 2026-10-29). "
-                      "Nothing moved. Use the dog page http://127.0.0.1:8430/ for '" + cmd + "'.\n\n"
+                      f"Nothing moved. Use the dog page http://{_AUBIE_TAILNET_IP_1}:8430/ for '" + cmd + "'.\n\n"
                       "Live dog status:\n" + pretty(res))
         except Exception as e:
             return ok(
@@ -462,7 +466,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
             parts.append("[" + label + "]\n" + await sh(cmd, 12))
 
         # Dog reachability
-        dog_ping = await sh("ping -c 1 -W 2 127.0.0.1 >/dev/null 2>&1 "
+        dog_ping = await sh(f"ping -c 1 -W 2 {_AUBIE_TAILNET_IP_1} >/dev/null 2>&1 "
                              "&& echo 'ONLINE' || echo 'OFFLINE / unreachable'", 8)
         parts.append("[AUBIE DOG]\n" + dog_ping)
 
@@ -498,10 +502,10 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
             ("[OLLAMA] ", "systemctl is-active ollama 2>/dev/null || pgrep -a ollama | head -1"),
             ("[DISK] ", "df -h / | tail -1"),
             ("[RAM] ", "free -h | awk 'NR==2{print}'"),
-            ("[AUBIE PING] ", "ping -c 1 -W 2 127.0.0.1 >/dev/null 2>&1 && echo ONLINE || echo OFFLINE"),
-            ("[MONITOR TAIL]\n", "tail -n 12 ~/scripts/aubie_monitor.log 2>/dev/null || echo none"),
+            ("[AUBIE PING] ", f"ping -c 1 -W 2 {_AUBIE_TAILNET_IP_1} >/dev/null 2>&1 && echo ONLINE || echo OFFLINE"),
+            ("[MONITOR TAIL]\n", f"tail -n 12 {_AUBIE_HOME}/scripts/aubie_monitor.log 2>/dev/null || echo none"),
             ("[ASSISTANT LOG]\n", "journalctl -u aubie-assistant.service --no-pager -n 8 2>/dev/null | tail -n 8"),
-            ("[SELF-AUDIT]\n", "tail -c 2000 ~/AUBIEETERNAL/memory/self_audit/latest.json 2>/dev/null || echo none"),
+            ("[SELF-AUDIT]\n", f"tail -c 2000 {_AUBIE_HOME}/AUBIEETERNAL/memory/self_audit/latest.json 2>/dev/null || echo none"),
         ]
         # Run all checks at once instead of one after another (worst case ~8s, not ~80s).
         results = await asyncio.gather(*(sh(cmd, 8) for _label, cmd in checks))
@@ -510,7 +514,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
 
     if name == "monitor_log":
         n = clamp(args.get("lines"), 30, 1, 200)
-        return ok(await sh("tail -n " + str(n) + " ~/scripts/aubie_monitor.log 2>/dev/null || echo none", 8))
+        return ok(await sh("tail -n " + str(n) + f" {_AUBIE_HOME}/scripts/aubie_monitor.log 2>/dev/null || echo none", 8))
 
     return ok("Unknown tool: " + name)
 

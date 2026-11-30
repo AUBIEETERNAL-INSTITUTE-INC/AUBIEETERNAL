@@ -34,6 +34,10 @@ Requires (install first):
   pip install frame-sdk requests websocket-client --break-system-packages
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_LAN_IP_1 = _aubie_os.environ.get("AUBIE_LAN_IP_1", "127.0.0.1")
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, sys, json, time, argparse, threading, datetime, hashlib
 import requests
 from pathlib import Path
@@ -50,9 +54,9 @@ except ImportError:
 CONFIG_PATH    = Path.home() / ".aubieeternal" / "halo_config.json"
 STATE_PATH     = Path.home() / ".aubieeternal" / "session_state.json"
 LOG_PATH       = Path.home() / ".aubieeternal" / "halo_events.jsonl"
-STARTOS_SIGNAL = Path("/mnt/data/glasses_signal.json")
-STARTOS_REPLY  = Path("/mnt/data/glasses_reply.json")
-STARTOS_STATUS = Path("/mnt/data/swarm_status.json")
+STARTOS_SIGNAL = Path(f"{_AUBIE_MNT_1}/glasses_signal.json")
+STARTOS_REPLY  = Path(f"{_AUBIE_MNT_1}/glasses_reply.json")
+STARTOS_STATUS = Path(f"{_AUBIE_MNT_1}/swarm_status.json")
 
 DEFAULT_RELAYS = [
     "wss://relay.damus.io",
@@ -102,7 +106,7 @@ def load_config() -> dict:
         "nostr_nsec":   "",
         "paired_npub":  "",             # linked parent/kid's pubkey
         "relays":       DEFAULT_RELAYS,
-        "startos_ip":   "127.0.0.1",
+        "startos_ip":   f"{_AUBIE_LAN_IP_1}",
         "auto_detect":  True,
         "brightness":   70,
         "font_size":    "medium",
@@ -136,7 +140,7 @@ class Transport:
         # Try HTTP ping to StartOS
         try:
             r = requests.get(
-                f"http://{self.cfg.get('startos_ip','127.0.0.1')}/health",
+                f"http://{self.cfg.get('startos_ip','{_AUBIE_LAN_IP_1}')}/health",
                 timeout=1.5
             )
             if r.status_code < 500:
@@ -596,7 +600,7 @@ class HaloSession:
     def _poll_kid_state(self) -> dict | None:
         """Check for live kid session state from StartOS or Nostr."""
         # Check local session file
-        session_path = Path("/mnt/data/family_session.json")
+        session_path = Path(f"{_AUBIE_MNT_1}/family_session.json")
         if session_path.exists():
             try:
                 data     = json.loads(session_path.read_text())
@@ -728,7 +732,7 @@ Examples:
         print("  pip install frame-sdk --break-system-packages")
         print("  Then pair via Bluetooth in the Frame app first")
         print("\nFor Nostr bridge:")
-        print("  Set NOSTR_NSEC and NOSTR_NPUB in /mnt/data/api_keys.env")
+        print(f"  Set NOSTR_NSEC and NOSTR_NPUB in {_AUBIE_MNT_1}/api_keys.env")
         sys.exit(0)
 
     cfg = load_config()

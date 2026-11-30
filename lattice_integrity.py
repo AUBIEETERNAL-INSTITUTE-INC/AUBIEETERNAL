@@ -31,6 +31,9 @@ Usage:
         ...  # suppress / surface to a human
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, re, json, uuid, hashlib, difflib, datetime
 from dataclasses import dataclass, asdict
 from pathlib import Path
@@ -41,7 +44,7 @@ def _resolve_repo():
     import socket
     try:
         socket.gethostbyname("localhost")
-        return Path("/mnt/data/repo")
+        return Path(f"{_AUBIE_MNT_1}/repo")
     except Exception:
         p = Path(os.path.expanduser("~/.aubieeternal/repo"))
         p.mkdir(parents=True, exist_ok=True)

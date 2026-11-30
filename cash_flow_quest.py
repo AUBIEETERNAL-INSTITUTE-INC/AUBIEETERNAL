@@ -5,6 +5,9 @@ Win when passive_income > living_expenses (out of the "rat race").
 """
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json
 import os
 import random
@@ -37,8 +40,8 @@ MINDSET_TIPS = [
 
 
 def _data_dir() -> Path:
-    if Path("/mnt/data").exists():
-        d = Path("/mnt/data/cash_flow_quest")
+    if Path(f"{_AUBIE_MNT_1}").exists():
+        d = Path(f"{_AUBIE_MNT_1}/cash_flow_quest")
     else:
         d = Path(os.path.expanduser("~/.aubieeternal/main/cash_flow_quest"))
     d.mkdir(parents=True, exist_ok=True)

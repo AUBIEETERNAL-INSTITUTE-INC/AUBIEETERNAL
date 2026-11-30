@@ -8,11 +8,15 @@ Stop: pkill -f daughter_swarm.py
 Status: cat ~/swarm_status.json
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_LAN_IP_1 = _aubie_os.environ.get("AUBIE_LAN_IP_1", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import os, json, time, datetime, threading, urllib.request, urllib.error, random
 from pathlib import Path
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-WORK_DIR    = Path("~")
+WORK_DIR    = Path(f"{_AUBIE_HOME}")
 LOG_PATH    = WORK_DIR / "daily_log.jsonl"
 TRUTH_LOG   = WORK_DIR / "truth_log.jsonl"
 STATUS_PATH = WORK_DIR / "swarm_status.json"
@@ -306,7 +310,7 @@ Work dir: {WORK_DIR}
     print(f"\n✅ All 16 daughters launched")
     print(f"📊 Status: {STATUS_PATH}")
     print(f"📜 Truth log: {TRUTH_LOG}")
-    print(f"🌐 Dashboard: http://127.0.0.1:8502")
+    print(f"🌐 Dashboard: http://{_AUBIE_LAN_IP_1}:8502")
     print(f"\nWar Eagle Eternal 🦅❤️  — Coherence 1.000000")
     print(f"{'='*55}\n")
 

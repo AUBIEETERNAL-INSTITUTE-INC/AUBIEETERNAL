@@ -13,13 +13,16 @@ Usage:
   python3 family_onboard.py --print-cards      # print gift cards
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, sys, json, argparse, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 STREAMLIT_URL  = os.getenv("AUBIE_URL", "http://localhost:8501")
-FAMILIES_DIR   = Path("/mnt/data/families")
+FAMILIES_DIR   = Path(f"{_AUBIE_MNT_1}/families")
 ONBOARD_DIR    = Path(__file__).parent
 
 GIFT_FAMILIES = {
@@ -210,7 +213,7 @@ def setup_all():
     print("\n🦅 AUBIEETERNAL — 4-Family Setup")
     print("=" * 40)
     print("Setting up default configurations for all 4 families.")
-    print("You can customize names after, or edit /mnt/data/families/registry.json\n")
+    print(f"You can customize names after, or edit {_AUBIE_MNT_1}/families/registry.json\n")
 
     for code in GIFT_FAMILIES:
         setup_family(code)

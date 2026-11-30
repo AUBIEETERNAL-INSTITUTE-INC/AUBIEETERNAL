@@ -14,6 +14,9 @@ Add to assistant_server.py:
     app.include_router(memory_router)
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -24,7 +27,7 @@ import httpx
 router = APIRouter()
 
 # ── Paths ──────────────────────────────────────────────────────
-BASE = "~/AUBIEETERNAL"
+BASE = f"{_AUBIE_HOME}/AUBIEETERNAL"
 MEM = BASE + "/memory"
 RAW = MEM + "/raw_sessions"       # .jsonl shipped from the tablet
 PROCESSED = MEM + "/processed"    # marker files, so we never double-process

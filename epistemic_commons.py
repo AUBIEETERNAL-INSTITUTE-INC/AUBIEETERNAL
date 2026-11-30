@@ -45,11 +45,14 @@ Usage:
     commons.get_todays_commons()         # returns today's published commons
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, json, datetime, hashlib, requests
 from pathlib import Path
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-WORK_DIR       = Path("/mnt/data/repo")
+WORK_DIR       = Path(f"{_AUBIE_MNT_1}/repo")
 COMMONS_DIR    = WORK_DIR / "epistemic_commons"
 COMMONS_DIR.mkdir(parents=True, exist_ok=True)
 DAILY_DIR      = COMMONS_DIR / "daily"
@@ -60,7 +63,7 @@ STEELMAN_ARCHIVE = COMMONS_DIR / "steelman_archive.jsonl"
 TRUTH_LOG      = WORK_DIR / "master_truth_log.jsonl"
 HONESTY_LOG    = WORK_DIR / "ai_honesty_log.jsonl"
 WONDER_LOG     = WORK_DIR / "wonder_log.jsonl"
-SWARM_STATUS   = Path("/mnt/data/swarm_status.json")
+SWARM_STATUS   = Path(f"{_AUBIE_MNT_1}/swarm_status.json")
 
 OLLAMA_URL     = "http://localhost:11434/v1/chat/completions"
 OLLAMA_MODEL   = "qwen2.5:14b"

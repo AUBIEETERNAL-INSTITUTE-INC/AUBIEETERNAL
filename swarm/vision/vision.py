@@ -1,3 +1,6 @@
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import streamlit as st
 import base64
 import requests
@@ -12,7 +15,7 @@ st.set_page_config(
 )
 
 # ── Auto-load API key from StartOS persistent volume ──────────────────────────
-_env_path = Path("/mnt/data/api_keys.env")
+_env_path = Path(f"{_AUBIE_MNT_1}/api_keys.env")
 _auto_key = ""
 if _env_path.exists():
     for _line in _env_path.read_text().splitlines():
@@ -22,8 +25,8 @@ if _env_path.exists():
                 _auto_key = _v
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-VISION_TRIGGER = Path("/mnt/data/repo/vision_trigger.json")
-VISION_LOG     = Path("/mnt/data/vision_log.jsonl")
+VISION_TRIGGER = Path(f"{_AUBIE_MNT_1}/repo/vision_trigger.json")
+VISION_LOG     = Path(f"{_AUBIE_MNT_1}/vision_log.jsonl")
 
 # ── Providers ─────────────────────────────────────────────────────────────────
 AI_PROVIDERS = {

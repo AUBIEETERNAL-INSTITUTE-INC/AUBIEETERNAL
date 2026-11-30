@@ -12,12 +12,16 @@ Mechanics:
   - XP + sats flow back to family_profiles on escape
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import streamlit as st
 import json, math, random, datetime, requests
 from pathlib import Path
 
-_SAVE_DIR = Path("/mnt/data/sovereign_life") if Path("/mnt/data").exists() \
-            else Path("~/.aubieeternal/sovereign_life")
+_SAVE_DIR = Path(f"{_AUBIE_MNT_1}/sovereign_life") if Path(f"{_AUBIE_MNT_1}").exists() \
+            else Path(f"{_AUBIE_HOME}/.aubieeternal/sovereign_life")
 _SAVE_DIR.mkdir(parents=True, exist_ok=True)
 
 # ══════════════════════════════════════════════════════════════════════════════

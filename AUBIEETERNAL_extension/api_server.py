@@ -20,6 +20,11 @@ Or add it to start.sh alongside the Streamlit app:
   nohup python3 api_server.py > /mnt/data/api_server.log 2>&1 &
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_LAN_IP_1 = _aubie_os.environ.get("AUBIE_LAN_IP_1", "127.0.0.1")
+_AUBIE_MDNS_HOST_2 = _aubie_os.environ.get("AUBIE_MDNS_HOST_2", "localhost")
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, json, sys, datetime
 from pathlib import Path
 
@@ -28,7 +33,7 @@ def _data_dir():
     import socket
     try:
         socket.gethostbyname("localhost")
-        return Path("/mnt/data")
+        return Path(f"{_AUBIE_MNT_1}")
     except Exception:
         p = Path(os.path.expanduser("~/.aubieeternal/main"))
         p.mkdir(parents=True, exist_ok=True)
@@ -135,8 +140,8 @@ def _run_oracle(question: str, api_key: str = "") -> str:
     # Try Ollama — all possible locations
     _ollama_candidates = [
         "http://localhost:11434",
-        "http://aubie-host:59885",
-        "http://127.0.0.1:59885",
+        f"http://{_AUBIE_MDNS_HOST_2}:59885",
+        f"http://{_AUBIE_LAN_IP_1}:59885",
         "http://localhost:11434",
         "http://127.0.0.1:11434",
     ]

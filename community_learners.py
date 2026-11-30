@@ -28,6 +28,9 @@ the one new piece: looking a returning learner back up from a name+PIN
 they remember, with no account system, no login screen, no email.
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import hashlib
 import json
 import secrets
@@ -37,7 +40,7 @@ from pathlib import Path
 try:
     from family_profiles import DATA_DIR
 except Exception:
-    DATA_DIR = Path("/mnt/data")
+    DATA_DIR = Path(f"{_AUBIE_MNT_1}")
 
 LEARNERS_PATH = DATA_DIR / "community_learners.json"
 

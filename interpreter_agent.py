@@ -11,6 +11,10 @@ Add to assistant_server.py:
     app.include_router(interpreter_router)
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -26,19 +30,19 @@ OLLAMA_MODEL = "qwen2.5:14b"
 
 # Safety: only allow these in shell mode
 
-ENV_CONTEXT = """
+ENV_CONTEXT = f"""
 
 SYSTEM ENVIRONMENT (use these real paths, never invent placeholder paths):
 - You are running on 'aubieeternal', an Ubuntu Linux machine (the Ryzen rig).
-- Current user: aubieeternal. Home directory: ~
-- Main project code: ~/AUBIEETERNAL/
+- Current user: aubieeternal. Home directory: {_AUBIE_HOME}
+- Main project code: {_AUBIE_HOME}/AUBIEETERNAL/
   (contains assistant_server.py, phone_ui.py, browser_agent.py, interpreter_agent.py)
-- Backup / memory archive: ~/AUBIEETERNAL_MEMORY/
+- Backup / memory archive: {_AUBIE_HOME}/AUBIEETERNAL_MEMORY/
   (subfolders: TAX/, AUBIE/, PERSONAL/, PHOTOS/, GOOGLE_DRIVE/)
 - The assistant server runs via systemd as 'aubie-assistant' on port 8800.
 - Ollama runs locally on port 11434.
 - GPU: NVIDIA RTX 3060 (use nvidia-smi to query it).
-- The robot dog 'Aubie' is a separate machine at 127.0.0.1 (Tailscale).
+- The robot dog 'Aubie' is a separate machine at {_AUBIE_TAILNET_IP_1} (Tailscale).
 
 Always use the absolute paths above. Do not use /path/to/ placeholders.
 """
@@ -53,7 +57,7 @@ SHELL_BLOCKLIST = [
 # ── Load user context (who Aubie is talking to) ────────────────
 def _load_user_context():
     try:
-        with open("~/AUBIEETERNAL/USER_CONTEXT.md") as f:
+        with open(f"{_AUBIE_HOME}/AUBIEETERNAL/USER_CONTEXT.md") as f:
             return "\n\nUSER CONTEXT:\n" + f.read()
     except Exception:
         return ""

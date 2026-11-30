@@ -13,6 +13,11 @@ Run with:
 Stop with Ctrl+C.
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_LAN_IP_1 = _aubie_os.environ.get("AUBIE_LAN_IP_1", "127.0.0.1")
+_AUBIE_TAILNET_IP_2 = _aubie_os.environ.get("AUBIE_TAILNET_IP_2", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import json
 import os
 import re
@@ -61,7 +66,7 @@ def bridge_call(method, arg="", block=False):
     """
     import os
     env = os.environ.copy()
-    env["PYTHONPATH"] = "~/pylib"
+    env["PYTHONPATH"] = f"{_AUBIE_HOME}/pylib"
     cmd = [
         "python3", "-c",
         "import sys; from arduino.app_utils import Bridge; Bridge.call(sys.argv[1], sys.argv[2])",
@@ -316,19 +321,19 @@ def detect_audio_devices():
 # of fighting the call for exclusive capture access - path is the container's
 # bind-mounted /app == this host's ~/spotmicro_dog, so both sides see the
 # same file without needing an extra IPC channel.
-CALL_ACTIVE_FLAG = Path("~/spotmicro_dog/.call_active")
+CALL_ACTIVE_FLAG = Path(f"{_AUBIE_HOME}/spotmicro_dog/.call_active")
 
-MODEL_PATH = "~/aubie-wake.eim"
+MODEL_PATH = f"{_AUBIE_HOME}/aubie-wake.eim"
 CAMERA_DEVICE = "/dev/video1"
-CAPTURE_PATH = "~/wake_capture.jpg"
-GREETING_PATH = "~/greeting.wav"
+CAPTURE_PATH = f"{_AUBIE_HOME}/wake_capture.jpg"
+GREETING_PATH = f"{_AUBIE_HOME}/greeting.wav"
 AUDIO_DEVICE, RECORD_DEVICE, PLAYBACK_DEVICE = None, None, None
 AUDIO_POLL_SECONDS = 10
 # "Find your own fun" idle demo - if this long passes with no wake-word
 # interaction, lie down and play Pong on the face until "hey aubie" fires.
 IDLE_FUN_TIMEOUT_S = 180
-RECORD_PATH = "~/response.wav"
-REPLY_PATH = "~/reply.wav"
+RECORD_PATH = f"{_AUBIE_HOME}/response.wav"
+REPLY_PATH = f"{_AUBIE_HOME}/reply.wav"
 
 # aubie's Tailscale path to the rig is known to be intermittently flaky even
 # when `tailscale ping` succeeds - both machines are on the same 192.168.1.x
@@ -336,8 +341,8 @@ REPLY_PATH = "~/reply.wav"
 # after a 30s timeout with nothing spoken back (the exact failure mode this
 # fixes - see journalctl: wake word fired fine, "Connection to
 # 127.0.0.1 timed out" on every rig request).
-RIG_HOST_TAILSCALE = "127.0.0.1"
-RIG_HOST_LAN = "127.0.0.1"
+RIG_HOST_TAILSCALE = f"{_AUBIE_TAILNET_IP_2}"
+RIG_HOST_LAN = f"{_AUBIE_LAN_IP_1}"
 RIG_PORT = 8800
 # Separate connect vs read timeouts, not one flat number: a genuinely down
 # path fails at the TCP-connect stage almost immediately, so a short connect
@@ -424,7 +429,7 @@ def send_photo_thumbnail(image_path):
             chunks_path = f.name
 
         env = os.environ.copy()
-        env["PYTHONPATH"] = "~/pylib"
+        env["PYTHONPATH"] = f"{_AUBIE_HOME}/pylib"
         script = (
             "import json, sys\n"
             "from arduino.app_utils import Bridge\n"
@@ -581,8 +586,8 @@ def converse_loop(speakers_hint="", objects_hint=""):
 # (rig's vision/greeting generation can take several seconds) never blocks
 # wake-word listening in main()'s tight loop. ────────────────────────────────
 IDLE_SCAN_INTERVAL_S = 12
-IDLE_CAPTURE_PATH = "~/idle_scan.jpg"
-IDLE_STATUS_PATH = Path("~/kiosk/greet_status.json")
+IDLE_CAPTURE_PATH = f"{_AUBIE_HOME}/idle_scan.jpg"
+IDLE_STATUS_PATH = Path(f"{_AUBIE_HOME}/kiosk/greet_status.json")
 
 # ── Face state: a small file the kiosk page polls so the touchscreen can show
 # whether Aubie is listening, thinking or speaking. Separate from
@@ -591,7 +596,7 @@ IDLE_STATUS_PATH = Path("~/kiosk/greet_status.json")
 # WAKE_BUSY finally-block resets it to idle on every exit path, errors
 # included, so no code path can leave the face stuck mid-conversation. The
 # timestamp is belt-and-braces for the page.
-FACE_STATE_PATH = Path("~/kiosk/face_state.json")
+FACE_STATE_PATH = Path(f"{_AUBIE_HOME}/kiosk/face_state.json")
 _face_state = "idle"
 
 

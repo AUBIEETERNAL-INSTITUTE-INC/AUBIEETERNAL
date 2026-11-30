@@ -71,6 +71,9 @@ rig has an authoritative copy of what's actually running.
 --------------------------------------------------------------------------
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import os
 import subprocess
 import tempfile
@@ -132,7 +135,7 @@ def bridge_call(method: str, *args: str) -> tuple[bool, str]:
     to avoid.
     """
     env = os.environ.copy()
-    env["PYTHONPATH"] = "~/pylib"
+    env["PYTHONPATH"] = f"{_AUBIE_HOME}/pylib"
     cmd = [
         "python3", "-c",
         "import sys; from arduino.app_utils import Bridge; Bridge.call(sys.argv[1], *sys.argv[2:])",

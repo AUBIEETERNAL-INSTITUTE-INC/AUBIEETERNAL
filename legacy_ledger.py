@@ -40,6 +40,9 @@ Usage:
     rite.conduct("Gaby", "sovereign_node", family_id="alpha")
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, json, hashlib, datetime
 from pathlib import Path
 import socket as _socket
@@ -47,7 +50,7 @@ import socket as _socket
 def _data_dir() -> Path:
     try:
         _socket.gethostbyname("localhost")
-        return Path("/mnt/data")
+        return Path(f"{_AUBIE_MNT_1}")
     except Exception:
         p = Path(os.path.expanduser("~/.aubieeternal/main"))
         p.mkdir(parents=True, exist_ok=True)

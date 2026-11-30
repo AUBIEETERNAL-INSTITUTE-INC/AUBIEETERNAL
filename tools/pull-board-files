@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pull-board-files -- keep the Ryzen rig + git as the single source of truth for
 # code that would otherwise only exist on the aubie-tutor UNO Q board
-# (127.0.0.1). Safe to run any time / on a timer: if the board is
+# (${AUBIE_TAILNET_IP_1:-127.0.0.1}). Safe to run any time / on a timer: if the board is
 # unreachable it logs one line and exits 0. When reachable, it copies the
 # tracked board paths into AUBIEETERNAL/_remote/board/ and, with --commit,
 # commits them if anything changed.
@@ -13,7 +13,7 @@
 # When new board-only code appears, add its path to BOARD_FILES below.
 set -euo pipefail
 
-BOARD_HOST="arduino@127.0.0.1"
+BOARD_HOST="arduino@${AUBIE_TAILNET_IP_1:-127.0.0.1}"
 REPO="$HOME/AUBIEETERNAL"
 DEST="$REPO/_remote/board"
 LOG="$REPO/_remote/sync.log"

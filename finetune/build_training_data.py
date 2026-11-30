@@ -14,6 +14,9 @@ Usage:
     python3 build_training_data.py
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TS_HOST_1 = _aubie_os.environ.get("AUBIE_TS_HOST_1", "localhost")
+
 import json
 import re
 from pathlib import Path
@@ -71,7 +74,7 @@ if kb_path.exists():
         {
             "source": "knowledge_base",
             "instruction": "What hardware runs AUBIEETERNAL?",
-            "output": "The primary machine is a Ryzen rig running Ubuntu 26.04 LTS bare metal. It has an NVIDIA GeForce RTX 3060 with 12GB VRAM, AMD Ryzen 7 5700G (16 cores), and 61GB RAM. The rig runs Ollama locally with qwen3:32b for reasoning, qwen2.5:14b for conversation and coding, and qwen2.5vl:7b for vision tasks. It's accessible over Tailscale HTTPS at localhost."
+            "output": f"The primary machine is a Ryzen rig running Ubuntu 26.04 LTS bare metal. It has an NVIDIA GeForce RTX 3060 with 12GB VRAM, AMD Ryzen 7 5700G (16 cores), and 61GB RAM. The rig runs Ollama locally with qwen3:32b for reasoning, qwen2.5:14b for conversation and coding, and qwen2.5vl:7b for vision tasks. It's accessible over Tailscale HTTPS at {_AUBIE_TS_HOST_1}."
         },
         {
             "source": "knowledge_base",
@@ -96,7 +99,7 @@ if kb_path.exists():
         {
             "source": "knowledge_base",
             "instruction": "Why is Tailscale HTTPS required for the kiosk?",
-            "output": "navigator.mediaDevices is silently undefined on insecure origins. Loading IP-based HTTP URLs means the camera and microphone APIs simply don't exist from the browser's perspective — no error, just nothing works. Tailscale Serve provides HTTPS at localhost, satisfying the secure context requirement. Always use that URL on kiosk devices, never local IP."
+            "output": f"navigator.mediaDevices is silently undefined on insecure origins. Loading IP-based HTTP URLs means the camera and microphone APIs simply don't exist from the browser's perspective — no error, just nothing works. Tailscale Serve provides HTTPS at {_AUBIE_TS_HOST_1}, satisfying the secure context requirement. Always use that URL on kiosk devices, never local IP."
         },
         {
             "source": "knowledge_base",

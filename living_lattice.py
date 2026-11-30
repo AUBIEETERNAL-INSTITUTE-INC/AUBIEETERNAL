@@ -42,11 +42,14 @@ Usage:
     summary = lattice.get_lattice_summary()  # for the Lattice Feed tab
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, json, hashlib, datetime, requests, random, string
 from pathlib import Path
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-_MNT  = Path("/mnt/data")
+_MNT  = Path(f"{_AUBIE_MNT_1}")
 _LOCAL = Path(os.path.expanduser("~/.aubieeternal/main"))
 DATA_DIR    = _MNT if _MNT.exists() else _LOCAL
 LATTICE_DIR = DATA_DIR / "lattice"
@@ -376,7 +379,7 @@ class LivingLattice:
 
     def _load_swarm_status(self) -> dict:
         for p in [DATA_DIR / "swarm_status.json",
-                  Path("/mnt/data/swarm_status.json")]:
+                  Path(f"{_AUBIE_MNT_1}/swarm_status.json")]:
             if p.exists():
                 try:
                     return json.loads(p.read_text())

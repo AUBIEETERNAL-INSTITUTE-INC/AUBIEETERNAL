@@ -22,10 +22,13 @@ Usage:
     mapper.run_mapping_cycle()
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, json, datetime, requests
 from pathlib import Path
 
-WORK_DIR     = Path("/mnt/data/repo")
+WORK_DIR     = Path(f"{_AUBIE_MNT_1}/repo")
 IMPACT_DIR   = WORK_DIR / "insights" / "humanity"
 TRUTH_LOG    = WORK_DIR / "master_truth_log.jsonl"
 IMPACT_LOG   = WORK_DIR / "humanity_impact.jsonl"

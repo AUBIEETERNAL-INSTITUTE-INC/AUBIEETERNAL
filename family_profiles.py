@@ -7,12 +7,16 @@ Provides ALL functions app.py needs:
   complete_quest, award_badge
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import hashlib, hmac, json, os, datetime, random, re, secrets
 from pathlib import Path
 
 # ── Path resolution: StartOS /mnt/data takes priority ─────────────────────────
-_MNT  = Path("/mnt/data")
-_LOCAL = Path("~/.aubieeternal/main")
+_MNT  = Path(f"{_AUBIE_MNT_1}")
+_LOCAL = Path(f"{_AUBIE_HOME}/.aubieeternal/main")
 DATA_DIR     = _MNT if _MNT.exists() else _LOCAL
 FAMILIES_DIR = DATA_DIR / "families"
 FAMILIES_DIR.mkdir(parents=True, exist_ok=True)
@@ -100,10 +104,7 @@ _LEGACY_DEMO_REGISTRY = {
         "is_operator":  True,
     },
 }
-_LEGACY_DEMO_PASSCODES = {
-    "REMOVED": "alpha", "REMOVED": "beta", "REMOVED": "gamma",
-    "REMOVED": "delta", "REMOVED": "wareagle",
-}
+_LEGACY_DEMO_PASSCODES: dict = {}  # removed 2026-11: the old demo codes were revoked; families use hashed passcodes
 
 
 def _save_registry() -> None:

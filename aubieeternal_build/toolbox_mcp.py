@@ -8,12 +8,15 @@ kits Claude Code used (dog, sketch, facts, system) without drowning in
 """
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import json
 import os
 import sys
 
-sys.path.insert(0, "~/AUBIEETERNAL")
-os.chdir("~/AUBIEETERNAL")
+sys.path.insert(0, f"{_AUBIE_HOME}/AUBIEETERNAL")
+os.chdir(f"{_AUBIE_HOME}/AUBIEETERNAL")
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server

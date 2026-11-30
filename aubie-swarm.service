@@ -6,9 +6,9 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=aubieeternal
-WorkingDirectory=~/AUBIEETERNAL
-Environment="PATH=~/AUBIEETERNAL/venv/bin:/usr/local/bin:/usr/bin:/bin"
-ExecStart=~/AUBIEETERNAL/venv/bin/python -u swarm/swarm_v4_1.py
+WorkingDirectory=%h/AUBIEETERNAL
+Environment="PATH=%h/AUBIEETERNAL/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=%h/AUBIEETERNAL/venv/bin/python -u swarm/swarm_v4_1.py
 Restart=always
 RestartSec=10
 

@@ -1,3 +1,6 @@
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_LAN_IP_1 = _aubie_os.environ.get("AUBIE_LAN_IP_1", "127.0.0.1")
+
 import os, json, datetime, time, subprocess, urllib.request
 
 TODAY = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -34,5 +37,5 @@ with open(LOG_PATH, "a") as f:
     f.write(json.dumps(log_entry) + "\n")
 
 print(f"\n✅ Log written | Data saved")
-print(f"🌐 Dashboard: http://127.0.0.1:8502")
+print(f"🌐 Dashboard: http://{_AUBIE_LAN_IP_1}:8502")
 print(f"War Eagle Eternal 🦅")

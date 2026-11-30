@@ -1,3 +1,6 @@
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import streamlit as st
 
 # Serve Family Co-Learning lesson videos at /app/static/videos/... when present.
@@ -34,12 +37,12 @@ OLLAMA_BASE_URL = _os_ollama.environ.get("OLLAMA_BASE_URL", "http://localhost:11
 def _resolve_data_dir():
     try:
         _socket.gethostbyname("localhost")
-        return "/mnt/data"  # StartOS
+        return f"{_AUBIE_MNT_1}"  # StartOS
     except Exception:
         pass
     import os
-    if os.path.exists("/mnt/data"):
-        return "/mnt/data"
+    if os.path.exists(f"{_AUBIE_MNT_1}"):
+        return f"{_AUBIE_MNT_1}"
     home = os.path.expanduser("~")
     path = os.path.join(home, ".aubieeternal", "main")
     os.makedirs(path, exist_ok=True)
@@ -71,7 +74,7 @@ except ImportError:
 # "Set API Keys" action. This runs at import time so Shield Rune + swarm
 # calls work without the user manually entering a key in the sidebar.
 from pathlib import Path as _PathInit
-_env_path = _PathInit("/mnt/data/api_keys.env")
+_env_path = _PathInit(f"{_AUBIE_MNT_1}/api_keys.env")
 if _env_path.exists():
     for _line in _env_path.read_text().splitlines():
         if "=" in _line:
@@ -1064,7 +1067,7 @@ with st.sidebar:
 
     # Admin view toggle — default off; persist on this computer
     from pathlib import Path as _NavPath
-    _ADMIN_PREFS = _NavPath("/mnt/data/portal_ui_prefs.json")
+    _ADMIN_PREFS = _NavPath(f"{_AUBIE_MNT_1}/portal_ui_prefs.json")
     if "admin_view" not in st.session_state:
         _av = False
         try:
@@ -1399,7 +1402,7 @@ elif "AI Models" in active:
 
     if st.button("💾 Save All Keys to Disk", key="save_all_keys_btn"):
         try:
-            env_path = "/mnt/data/api_keys.env"
+            env_path = f"{_AUBIE_MNT_1}/api_keys.env"
             existing = {}
             try:
                 with open(env_path) as f:
@@ -2734,7 +2737,7 @@ elif "Quantum Lab" in active:
     with _ql_tabs[2]:
         st.markdown("**Live coherence + wonder signal analysis. Is high coherence itself anomalous?**")
         import json as _jql, pathlib as _plql
-        _status_path = _plql.Path("/mnt/data/swarm_status.json") if _plql.Path("/mnt/data").exists() \
+        _status_path = _plql.Path(f"{_AUBIE_MNT_1}/swarm_status.json") if _plql.Path(f"{_AUBIE_MNT_1}").exists() \
                        else _plql.Path(os.path.expanduser("~/.aubieeternal/main/swarm_status.json"))
         _swarm_s = {}
         if _status_path.exists():
@@ -2907,7 +2910,7 @@ import json as _json
 from pathlib import Path as _Path
 from datetime import datetime as _dt
 
-_AUBIE_DIR = _Path("/mnt/data")
+_AUBIE_DIR = _Path(f"{_AUBIE_MNT_1}")
 _AUBIE_DIR.mkdir(parents=True, exist_ok=True)
 
 _MODE_FILE    = _AUBIE_DIR / "swarm_mode.json"
@@ -3146,7 +3149,7 @@ if "Swarm Mode" in active:
 
 if "DEFCON" in active:
     st.markdown('<div class="card-title">🔴 DEFCON EXPERIMENTS</div>', unsafe_allow_html=True)
-    st.warning("⚠️ Each button writes `/mnt/data/defcon_trigger.json` — swarm picks it up on next tick.")
+    st.warning(f"⚠️ Each button writes `{_AUBIE_MNT_1}/defcon_trigger.json` — swarm picks it up on next tick.")
 
     # ── Show last result if available ──────────────────────────────────────
     if _RESULT_FILE.exists():
@@ -3222,10 +3225,10 @@ if "Truth Lattice" in active:
     from datetime import datetime as _tl_dt
 
     # File paths — swarm mirrors to /mnt/data/
-    _TL_LIVE    = _tl_Path("/mnt/data/master_truth_log.jsonl")
-    _TL_WONDER  = _tl_Path("/mnt/data/wonder_log.jsonl")
-    _TL_STATUS  = _tl_Path("/mnt/data/swarm_status.json")
-    _TL_BACKUP  = _tl_Path("/mnt/data/repo/master_truth_log_backup.jsonl")
+    _TL_LIVE    = _tl_Path(f"{_AUBIE_MNT_1}/master_truth_log.jsonl")
+    _TL_WONDER  = _tl_Path(f"{_AUBIE_MNT_1}/wonder_log.jsonl")
+    _TL_STATUS  = _tl_Path(f"{_AUBIE_MNT_1}/swarm_status.json")
+    _TL_BACKUP  = _tl_Path(f"{_AUBIE_MNT_1}/repo/master_truth_log_backup.jsonl")
 
     st.markdown('<div class="card-title">🔮 Background activity — recent notes</div>', unsafe_allow_html=True)
     st.caption('This page shows the latest background notes from your local model. The default setting is Off, but daily morning jobs still run even if you do not see them.')
@@ -3349,7 +3352,7 @@ if "Truth Lattice" in active:
         st.markdown(
             '<div class="card" style="border-left:3px solid #ff9500;text-align:center;">'
             '<div style="color:#ff9500;padding:1rem;">'
-            '⚠️ No entries yet — swarm_v4.py needs to mirror to /mnt/data/<br>'
+            f'⚠️ No entries yet — swarm_v4.py needs to mirror to {_AUBIE_MNT_1}/<br>'
             '<span style="font-size:0.75rem;color:#445577;">See the patch below to connect swarm output</span>'
             '</div></div>',
             unsafe_allow_html=True
@@ -3445,14 +3448,14 @@ if "Truth Lattice" in active:
         except Exception as e:
             st.caption(f"Chart unavailable: {e}")
     else:
-        st.caption("Wonder chart appears once swarm is writing to /mnt/data/wonder_log.jsonl")
+        st.caption(f"Wonder chart appears once swarm is writing to {_AUBIE_MNT_1}/wonder_log.jsonl")
 
     # ── Swarm patch instructions ──────────────────────────────────────────────
     st.divider()
     st.markdown("### 🔧 Connect Swarm Output")
-    st.markdown("Add these two lines to `swarm_v4.py` to mirror logs to `/mnt/data/`:")
-    st.code("""# Add near top of swarm_v4.py (after WORK_DIR definition):
-MNT_MAIN = Path("/mnt/data")
+    st.markdown(f"Add these two lines to `swarm_v4.py` to mirror logs to `{_AUBIE_MNT_1}/`:")
+    st.code(f"""# Add near top of swarm_v4.py (after WORK_DIR definition):
+MNT_MAIN = Path("{_AUBIE_MNT_1}")
 MNT_MAIN.mkdir(parents=True, exist_ok=True)
 MNT_TRUTH_LOG   = MNT_MAIN / "master_truth_log.jsonl"
 MNT_WONDER_LOG  = MNT_MAIN / "wonder_log.jsonl"
@@ -3466,9 +3469,9 @@ MNT_STATUS      = MNT_MAIN / "swarm_status.json"
 # TAB: DIGEST
 # ══════════════════════════════════════════════════════════════════════════════
 if "Digest" in active:
-    _DIGEST_FILE  = _Path("/mnt/data/repo/tier2_digest.txt")
-    _INSIGHTS_DIR = _Path("/mnt/data/repo/insights/daily")
-    _SYNTH_STATE  = _Path("/mnt/data/repo/insights/.last_synthesis_date")
+    _DIGEST_FILE  = _Path(f"{_AUBIE_MNT_1}/repo/tier2_digest.txt")
+    _INSIGHTS_DIR = _Path(f"{_AUBIE_MNT_1}/repo/insights/daily")
+    _SYNTH_STATE  = _Path(f"{_AUBIE_MNT_1}/repo/insights/.last_synthesis_date")
 
     st.markdown('<div class="card-title">🌅 SOVEREIGN DIGEST — Swarm Output & Daily Insights</div>', unsafe_allow_html=True)
 
@@ -3499,7 +3502,7 @@ if "Digest" in active:
         if st.button("⚡ Run Synthesis Now", key="force_synthesis"):
             import subprocess as _sp
             try:
-                _sp.Popen(["python3", "/mnt/data/repo/morning_synthesis.py", "--force"],
+                _sp.Popen(["python3", f"{_AUBIE_MNT_1}/repo/morning_synthesis.py", "--force"],
                           stdout=_sp.PIPE, stderr=_sp.STDOUT)
                 st.info("🔄 Launched in background — check insights in ~2 min")
             except Exception as e:
@@ -3547,7 +3550,7 @@ if "Digest" in active:
                         st.warning("Set your nsec in the 📡 Nostr Bridge tab first.")
                     else:
                         try:
-                            sig_path = _Path("/mnt/data/nostr_broadcast.json")
+                            sig_path = _Path(f"{_AUBIE_MNT_1}/nostr_broadcast.json")
                             sig_path.write_text(json.dumps({
                                 "type":    "broadcast_insight",
                                 "date":    selected_date,
@@ -3599,7 +3602,7 @@ if "Digest" in active:
     st.divider()
     st.markdown("### 🌅 Morning Synthesis")
     _today_synth = datetime.date.today().isoformat()
-    _synth_path  = _Path(f"/mnt/data/repo/insights/daily/{_today_synth}.md")
+    _synth_path  = _Path(f"{_AUBIE_MNT_1}/repo/insights/daily/{_today_synth}.md")
     if _synth_path.exists():
         st.success(f"✅ Today\'s synthesis ready — {_today_synth}")
         with st.expander("📄 View today\'s synthesis", expanded=False):
@@ -3614,8 +3617,8 @@ if "Digest" in active:
             with st.spinner("Running synthesis (1-2 min with Ollama)..."):
                 try:
                     import sys as _sys_synth
-                    if "/mnt/data/repo" not in _sys_synth.path:
-                        _sys_synth.path.insert(0, "/mnt/data/repo")
+                    if f"{_AUBIE_MNT_1}/repo" not in _sys_synth.path:
+                        _sys_synth.path.insert(0, f"{_AUBIE_MNT_1}/repo")
                     from morning_synthesis import run_full_synthesis as _rfs
                     _ms_result = _rfs(force=True)
                     if _ms_result and _ms_result.get("status") == "complete":
@@ -3650,8 +3653,8 @@ if "Family Co-Learning" in active:
     # ── Import family_hud (graceful fallback if not installed yet) ────────────
     try:
         import sys as _sys
-        if "/mnt/data/repo" not in _sys.path:
-            _sys.path.insert(0, "/mnt/data/repo")
+        if f"{_AUBIE_MNT_1}/repo" not in _sys.path:
+            _sys.path.insert(0, f"{_AUBIE_MNT_1}/repo")
         from family_hud import FamilySession, LESSONS as _HUD_LESSONS, detect_polyvagal as _detect_pv
         _HUD_AVAILABLE = True
     except ImportError:
@@ -3659,7 +3662,7 @@ if "Family Co-Learning" in active:
         _HUD_LESSONS   = {}
 
     # ── Connection mode banner ────────────────────────────────────────────────
-    _STARTOS_ALIVE = _Path("/mnt/data/swarm_status.json").exists()
+    _STARTOS_ALIVE = _Path(f"{_AUBIE_MNT_1}/swarm_status.json").exists()
     mode_color  = "#00ff88" if _STARTOS_ALIVE else "#ff9500"
     mode_label  = "🟢 FULL SOVEREIGN (StartOS connected)" if _STARTOS_ALIVE else "🟡 NOSTR BRIDGE MODE (no local StartOS detected)"
     mode_detail = "Swarm processing locally · qwen2.5:14b · max privacy" if _STARTOS_ALIVE else "Encrypted Nostr events · public relay fallback · sovereign keys"
@@ -3675,7 +3678,7 @@ if "Family Co-Learning" in active:
     # ── Load live swarm status for Child Rune tracker ─────────────────────────
     _sw = {}
     try:
-        _sw_path = _Path("/mnt/data/swarm_status.json")
+        _sw_path = _Path(f"{_AUBIE_MNT_1}/swarm_status.json")
         if _sw_path.exists():
             _sw = json.loads(_sw_path.read_text())
     except Exception:
@@ -4165,7 +4168,7 @@ if "Nostr Bridge" in active:
     """, unsafe_allow_html=True)
 
     # ── Mode indicator ────────────────────────────────────────────────────────
-    _STARTOS_ALIVE = _Path("/mnt/data/swarm_status.json").exists()
+    _STARTOS_ALIVE = _Path(f"{_AUBIE_MNT_1}/swarm_status.json").exists()
     if _STARTOS_ALIVE:
         st.success("🟢 StartOS detected — Nostr Bridge is on standby (not needed right now)")
     else:
@@ -4204,7 +4207,7 @@ if "Nostr Bridge" in active:
 
     if st.button("💾 Save Nostr Keys to Disk", key="save_nostr_keys"):
         try:
-            env_path = "/mnt/data/api_keys.env"
+            env_path = f"{_AUBIE_MNT_1}/api_keys.env"
             existing = {}
             try:
                 with open(env_path) as f:
@@ -4218,7 +4221,7 @@ if "Nostr Bridge" in active:
             if st.session_state.get("nostr_nsec"): existing["NOSTR_NSEC"] = st.session_state["nostr_nsec"]
             with open(env_path, "w") as f:
                 for k, v in existing.items(): f.write(f"{k}={v}\n")
-            st.success("✅ Nostr keys saved to /mnt/data/api_keys.env")
+            st.success(f"✅ Nostr keys saved to {_AUBIE_MNT_1}/api_keys.env")
         except Exception as e:
             st.error(f"Save failed: {e}")
 
@@ -4320,7 +4323,7 @@ if "Grokipedia" in active:
     # ── Load live count from swarm ────────────────────────────────────────────
     _gp_sw = {}
     try:
-        _gp_status = _Path("/mnt/data/swarm_status.json")
+        _gp_status = _Path(f"{_AUBIE_MNT_1}/swarm_status.json")
         if _gp_status.exists():
             _gp_sw = json.loads(_gp_status.read_text())
     except Exception:
@@ -4458,7 +4461,7 @@ if "Grokipedia" in active:
         gp_md = "\n".join(md_lines)
 
         try:
-            gp_path = _Path("/mnt/data/repo/GROKIPEDIA.md")
+            gp_path = _Path(f"{_AUBIE_MNT_1}/repo/GROKIPEDIA.md")
             gp_path.write_text(gp_md)
             st.success(f"✅ Written to {gp_path} — git push picks it up within 24s")
         except Exception as e:
@@ -4478,7 +4481,7 @@ if "Grokipedia" in active:
 def _family_login_block():
     """Show family login if no family selected. Returns current family dict or None."""
     import sys as _fsys
-    if "/mnt/data/repo" not in _fsys.path: _fsys.path.insert(0, "/mnt/data/repo")
+    if f"{_AUBIE_MNT_1}/repo" not in _fsys.path: _fsys.path.insert(0, f"{_AUBIE_MNT_1}/repo")
     try:
         from family_profiles import FamilyAuth as _FA, load_family_stats as _lfs, update_streak as _us
         _auth = _FA()
@@ -4731,7 +4734,7 @@ if "Daily Quests" in active:
                          use_container_width=True):
                 try:
                     import sys as _rsys
-                    if "/mnt/data/repo" not in _rsys.path: _rsys.path.insert(0,"/mnt/data/repo")
+                    if f"{_AUBIE_MNT_1}/repo" not in _rsys.path: _rsys.path.insert(0,f"{_AUBIE_MNT_1}/repo")
                     from family_profiles import load_family_stats as _lfs_r, save_family_stats as _sfs_r
                     _st_r = _lfs_r(_fid)
                     _st_r["child_rune_ceremony_triggered"] = True
@@ -4739,7 +4742,7 @@ if "Daily Quests" in active:
                     _st_r.setdefault("badges",[]).append("🔴 Child Rune Genesis")
                     _sfs_r(_fid, _st_r)
                     # Signal to swarm
-                    _Path("/mnt/data/child_rune_trigger.json").write_text(json.dumps({
+                    _Path(f"{_AUBIE_MNT_1}/child_rune_trigger.json").write_text(json.dumps({
                         "family_id": _fid, "timestamp": _dt.now().isoformat(),
                         "frags": frags, "triggered_by": "family_hud"
                     }))
@@ -4862,7 +4865,7 @@ if "Sandbox Lab" in active:
     st.markdown('<div class="card-title">🧪 SANDBOX LAB — Custom Lessons · Hypothesis Tester · Experiments</div>', unsafe_allow_html=True)
 
     # ── Per-family experiment log ─────────────────────────────────────────────
-    exp_log = _Path(f"/mnt/data/families/{_fid}/experiments.jsonl")
+    exp_log = _Path(f"{_AUBIE_MNT_1}/families/{_fid}/experiments.jsonl")
     exp_log.parent.mkdir(parents=True, exist_ok=True)
 
     tabs_sb = st.tabs(["⚔️ Steelman Playground", "🔬 Hypothesis Tester", "🧬 Simulation Runner", "📋 Experiment Log", "⚙️ Build Code"])
@@ -4961,7 +4964,7 @@ if "Sandbox Lab" in active:
             with open(exp_log, "a") as f:
                 f.write(json.dumps(entry) + "\n")
             if share_with_lattice:
-                shared_log = _Path("/mnt/data/repo/insights/experiments.jsonl")
+                shared_log = _Path(f"{_AUBIE_MNT_1}/repo/insights/experiments.jsonl")
                 with open(shared_log, "a") as f:
                     f.write(json.dumps(entry) + "\n")
             st.success(f"✅ Experiment '{sim_name}' logged! {'Shared with lattice.' if share_with_lattice else 'Private.'}")
@@ -5395,7 +5398,7 @@ if "Parent Dashboard" in active:
         enc_msg = st.text_input("Message", placeholder="Keep going everyone — War Eagle! 🦅", key="pd_enc_msg")
         if st.button("📡 Broadcast via Nostr", key="pd_broadcast") and enc_msg:
             try:
-                bc_path = _Path("/mnt/data/nostr_broadcast.json")
+                bc_path = _Path(f"{_AUBIE_MNT_1}/nostr_broadcast.json")
                 bc_path.write_text(json.dumps({
                     "type":      "group_encouragement",
                     "message":   enc_msg,
@@ -5625,7 +5628,7 @@ if "Share to X" in active:
     # ── Auto-generated share templates ───────────────────────────────────────
     _sw_x = {}
     try:
-        _sw_p = _Path("/mnt/data/swarm_status.json")
+        _sw_p = _Path(f"{_AUBIE_MNT_1}/swarm_status.json")
         if _sw_p.exists(): _sw_x = json.loads(_sw_p.read_text())
     except Exception: pass
 
@@ -5706,7 +5709,7 @@ if "Share to X" in active:
     with sc3:
         if st.button("📡 Queue to Nostr", key="share_nostr"):
             try:
-                bc = _Path("/mnt/data/nostr_broadcast.json")
+                bc = _Path(f"{_AUBIE_MNT_1}/nostr_broadcast.json")
                 bc.write_text(json.dumps({
                     "type":      "family_share",
                     "content":   edited_text[:500],
@@ -6367,7 +6370,7 @@ if "Swarm Evolution" in active:
 
     try:
         import sys as _esys
-        if "/mnt/data/repo" not in _esys.path: _esys.path.insert(0,"/mnt/data/repo")
+        if f"{_AUBIE_MNT_1}/repo" not in _esys.path: _esys.path.insert(0,f"{_AUBIE_MNT_1}/repo")
         from swarm_evolution import EvolutionEngine as _EE, _load_state as _els, QUESTS_CACHE as _QC
         _engine    = _EE(api_key=st.session_state.get("key_xai",""))
         _ev_state  = _els()
@@ -6420,7 +6423,7 @@ if "Swarm Evolution" in active:
                                     st.success(f"✅ '{lesson.get('title','')}' added to family_hud.py!")
                                     st.rerun()
                                 else:
-                                    st.error("Could not add lesson — check that family_hud.py is in /mnt/data/repo/")
+                                    st.error(f"Could not add lesson — check that family_hud.py is in {_AUBIE_MNT_1}/repo/")
                         with col_a2:
                             reject_reason = st.text_input("Rejection reason (optional)", key=f"rej_reason_{prop['id']}")
                             if st.button(f"❌ Reject", key=f"reject_{prop['id']}"):
@@ -6474,7 +6477,7 @@ if "Swarm Evolution" in active:
             st.markdown("**Swarm continuously adapts difficulty, XP multipliers, and featured content.**")
             st.caption("Runs every ~24h. Does NOT modify source files — writes evolution_config.json.")
 
-            cfg_path = _Path("/mnt/data/evolution_config.json")
+            cfg_path = _Path(f"{_AUBIE_MNT_1}/evolution_config.json")
             if cfg_path.exists():
                 try:
                     cfg = json.loads(cfg_path.read_text())
@@ -6536,7 +6539,7 @@ if "Submit Curriculum" in active:
 
     try:
         import sys as _csys
-        if "/mnt/data/repo" not in _csys.path: _csys.path.insert(0, "/mnt/data/repo")
+        if f"{_AUBIE_MNT_1}/repo" not in _csys.path: _csys.path.insert(0, f"{_AUBIE_MNT_1}/repo")
         from curriculum_proposals import CurriculumReviewer as _CR, seed_initial_proposals as _sip
         try: _sip()
         except Exception: pass
@@ -6560,7 +6563,7 @@ if "Submit Curriculum" in active:
                 with st.spinner("Aubie is thinking of a new lesson…"):
                     try:
                         import sys as _asys
-                        if "/mnt/data/repo" not in _asys.path: _asys.path.insert(0, "/mnt/data/repo")
+                        if f"{_AUBIE_MNT_1}/repo" not in _asys.path: _asys.path.insert(0, f"{_AUBIE_MNT_1}/repo")
                         from curriculum_autogen import run_curriculum_autogen as _rca
                         _result = _rca(force=True)
                     except Exception as _e:
@@ -6856,9 +6859,9 @@ Policy text: {policy_text}"""
 
         # Try to load from repo, fall back to inline
         _charter_paths = [
-            _Path("/mnt/data/repo/POLICYHOLDER_FIRST_CHARTER_v0_2.md"),
-            _Path("/mnt/data/repo/governance/POLICYHOLDER_FIRST_CHARTER_v0_2.md"),
-            _Path("/mnt/data/repo/archive/POLICYHOLDER_FIRST_CHARTER.md"),
+            _Path(f"{_AUBIE_MNT_1}/repo/POLICYHOLDER_FIRST_CHARTER_v0_2.md"),
+            _Path(f"{_AUBIE_MNT_1}/repo/governance/POLICYHOLDER_FIRST_CHARTER_v0_2.md"),
+            _Path(f"{_AUBIE_MNT_1}/repo/archive/POLICYHOLDER_FIRST_CHARTER.md"),
         ]
         _charter_loaded = False
         for _cp in _charter_paths:
@@ -6912,8 +6915,8 @@ The compensation cap is tied to median Subscriber premium. If talent costs rise,
         st.markdown('<div style="color:#00cfff;font-family:Orbitron,monospace;font-size:0.82rem;margin-bottom:12px;">📜 SOVEREIGN FAMILY RECIPROCAL GOVERNANCE CHARTER v1.0</div>', unsafe_allow_html=True)
 
         _flaw_paths = [
-            _Path("/mnt/data/repo/archive/SOVEREIGN_FAMILY_LAW_CHARTER.md"),
-            _Path("/mnt/data/repo/governance/SOVEREIGN_FAMILY_LAW_CHARTER.md"),
+            _Path(f"{_AUBIE_MNT_1}/repo/archive/SOVEREIGN_FAMILY_LAW_CHARTER.md"),
+            _Path(f"{_AUBIE_MNT_1}/repo/governance/SOVEREIGN_FAMILY_LAW_CHARTER.md"),
         ]
         _flaw_loaded = False
         for _fp in _flaw_paths:
@@ -7216,13 +7219,13 @@ if "Humanity Impact" in active:
 
     try:
         import sys as _hsys
-        if "/mnt/data/repo" not in _hsys.path: _hsys.path.insert(0, "/mnt/data/repo")
+        if f"{_AUBIE_MNT_1}/repo" not in _hsys.path: _hsys.path.insert(0, f"{_AUBIE_MNT_1}/repo")
         from humanity_impact import HumanityImpactMapper as _HIM, HUMANITY_DOMAINS as _HD, IMPACT_LEVELS as _IL
         _mapper = _HIM(api_key=st.session_state.get("key_xai",""))
 
         # ── Today's report ────────────────────────────────────────────────────
         st.markdown("### 📊 Today's Humanity Impact")
-        today_path = _Path(f"/mnt/data/repo/insights/humanity/{_dt.now().strftime('%Y-%m-%d')}.md")
+        today_path = _Path(f"{_AUBIE_MNT_1}/repo/insights/humanity/{_dt.now().strftime('%Y-%m-%d')}.md")
         if today_path.exists():
             with st.expander("📄 View today's full impact report", expanded=True):
                 st.markdown(today_path.read_text())
@@ -7401,7 +7404,7 @@ if "AI Honesty" in active:
 
     try:
         import sys as _ahsys
-        if "/mnt/data/repo" not in _ahsys.path: _ahsys.path.insert(0,"/mnt/data/repo")
+        if f"{_AUBIE_MNT_1}/repo" not in _ahsys.path: _ahsys.path.insert(0,f"{_AUBIE_MNT_1}/repo")
         from ai_honesty import HonestyLayer as _HL
         _hl = _HL()
         stats = _hl.get_swarm_honesty_stats(100)
@@ -7993,8 +7996,8 @@ if "Provenance" in active:
     # Try to load PROVENANCE.md from repo
     import pathlib as _pl
     _prov_paths = [
-        _pl.Path("/mnt/data/repo/PROVENANCE.md"),
-        _pl.Path("/mnt/data/repo/governance/PROVENANCE.md"),
+        _pl.Path(f"{_AUBIE_MNT_1}/repo/PROVENANCE.md"),
+        _pl.Path(f"{_AUBIE_MNT_1}/repo/governance/PROVENANCE.md"),
     ]
     for _pp in _prov_paths:
         if _pp.exists():
@@ -8480,7 +8483,7 @@ if "Simulation Probe" in active:
 
         # Today's probe if available
         import pathlib as _pl_sp
-        _today_probe = _pl_sp.Path(f"/mnt/data/repo/insights/probe/{datetime.date.today().isoformat()}.md")
+        _today_probe = _pl_sp.Path(f"{_AUBIE_MNT_1}/repo/insights/probe/{datetime.date.today().isoformat()}.md")
         if _today_probe.exists():
             with st.expander("📄 Today's Full Probe Report", expanded=True):
                 st.markdown(_today_probe.read_text())
@@ -8755,7 +8758,7 @@ if "Lattice Nodes" in active:
 
     with _ln_tabs[1]:
         import pathlib as _pl_ln
-        _nodes_dir = _pl_ln.Path("/mnt/data/repo/insights/lattice_nodes")
+        _nodes_dir = _pl_ln.Path(f"{_AUBIE_MNT_1}/repo/insights/lattice_nodes")
         if _nodes_dir.exists():
             _node_files = sorted(_nodes_dir.glob("*.json"), reverse=True)[:20]
             if _node_files:
@@ -8816,7 +8819,7 @@ if "Admin Dashboard" in active:
     try:
         import json as _json_ad
         import pathlib as _pl_ad
-        _ss_path = _pl_ad.Path("/mnt/data/swarm_status.json")
+        _ss_path = _pl_ad.Path(f"{_AUBIE_MNT_1}/swarm_status.json")
         if _ss_path.exists():
             _swarm_s = _json_ad.loads(_ss_path.read_text())
     except Exception:
@@ -10442,7 +10445,7 @@ if "Polyvagal Oracle" in active:
         if st.button("✅ Log State Check", key="pv_log", type="primary"):
             _sv  = _pv_states[_pv_sel]
             import json as _json_pv, pathlib as _pl_pv, datetime as _dt_pv, hashlib as _hs_pv
-            _log = _pl_pv.Path("/mnt/data/polyvagal_states.jsonl") if _pl_pv.Path("/mnt/data").exists() \
+            _log = _pl_pv.Path(f"{_AUBIE_MNT_1}/polyvagal_states.jsonl") if _pl_pv.Path(f"{_AUBIE_MNT_1}").exists() \
                    else _pl_pv.Path(os.path.expanduser("~/.aubieeternal/main/polyvagal_states.jsonl"))
             _entry = {"timestamp":_dt_pv.datetime.now().isoformat(),"family_id":_fid_pv,
                       "member":_pv_who,"state":_pv_sel[:7],"state_value":_sv["value"],
@@ -10458,7 +10461,7 @@ if "Polyvagal Oracle" in active:
 
         # State history
         import pathlib as _pl_pvh
-        _log2 = _pl_pvh.Path("/mnt/data/polyvagal_states.jsonl") if _pl_pvh.Path("/mnt/data").exists() \
+        _log2 = _pl_pvh.Path(f"{_AUBIE_MNT_1}/polyvagal_states.jsonl") if _pl_pvh.Path(f"{_AUBIE_MNT_1}").exists() \
                 else _pl_pvh.Path(os.path.expanduser("~/.aubieeternal/main/polyvagal_states.jsonl"))
         if _log2.exists():
             _entries = []
@@ -10685,7 +10688,7 @@ if "Polyvagal Oracle" in active:
 
         if st.button("📊 Log Pre-Session", key="pvc_log", type="primary") and _pvc_lesson:
             import json as _jpvc, pathlib as _ppvc, datetime as _dpvc
-            _pvl = _ppvc.Path("/mnt/data/pvc_research.jsonl") if _ppvc.Path("/mnt/data").exists() \
+            _pvl = _ppvc.Path(f"{_AUBIE_MNT_1}/pvc_research.jsonl") if _ppvc.Path(f"{_AUBIE_MNT_1}").exists() \
                    else _ppvc.Path(os.path.expanduser("~/.aubieeternal/main/pvc_research.jsonl"))
             _sv_int = {"🟢 Ventral (2)":2,"🟡 Sympathetic (1)":1,"🔴 Dorsal (0)":0}.get(_pvc_state,1)
             _rec = {"timestamp":_dpvc.datetime.now().isoformat(),"family_id":_fid_pv,
@@ -10697,7 +10700,7 @@ if "Polyvagal Oracle" in active:
 
         # Simple correlation display if data exists
         import pathlib as _pp2
-        _pvl2 = _pp2.Path("/mnt/data/pvc_research.jsonl") if _pp2.Path("/mnt/data").exists() \
+        _pvl2 = _pp2.Path(f"{_AUBIE_MNT_1}/pvc_research.jsonl") if _pp2.Path(f"{_AUBIE_MNT_1}").exists() \
                 else _pp2.Path(os.path.expanduser("~/.aubieeternal/main/pvc_research.jsonl"))
         if _pvl2.exists():
             import json as _jp2
@@ -10815,7 +10818,7 @@ if "Grokipedia" in active and "Epistemic" not in active:
 
             # Show today's entries
             import pathlib as _pl_gk
-            _gk_day_dir = _pl_gk.Path("/mnt/data/repo/grokipedia") if _pl_gk.Path("/mnt/data").exists() \
+            _gk_day_dir = _pl_gk.Path(f"{_AUBIE_MNT_1}/repo/grokipedia") if _pl_gk.Path(f"{_AUBIE_MNT_1}").exists() \
                           else _pl_gk.Path(os.path.expanduser("~/.aubieeternal/main/repo/grokipedia"))
             if _gk_day_dir.exists():
                 _today_files = sorted(_gk_day_dir.glob(f"*{_gk.today}*.json"))
@@ -11407,7 +11410,7 @@ submit a PR or contact us — translation is the second-highest-impact contribut
             import json as _jdl, pathlib as _pdl, datetime as _ddl, socket as _sdl
             try:
                 _sdl.gethostbyname("localhost")
-                _dl = _pdl.Path("/mnt/data/deployment_requests.jsonl")
+                _dl = _pdl.Path(f"{_AUBIE_MNT_1}/deployment_requests.jsonl")
             except Exception:
                 _dl = _pdl.Path(os.path.expanduser("~/.aubieeternal/main/deployment_requests.jsonl"))
             with open(_dl, "a") as f:
@@ -11593,13 +11596,13 @@ python epistemic_drift_detector.py --ci --fail-on RED || echo "⚠️ Drift dete
 """, language="bash")
 
         st.markdown("### Add to COMMIT_EPISTEMIC.sh")
-        st.code("""# Add these lines before git push:
+        st.code(f"""# Add these lines before git push:
 echo "Running reliability checks..."
 python hermesbench_integration.py --nightly
 python epistemic_drift_detector.py --ci
 
 # The checks exit nonzero on failure but don't block the push
-# They log results to /mnt/data/hermesbench_evals/ for review
+# They log results to {_AUBIE_MNT_1}/hermesbench_evals/ for review
 """, language="bash")
 
 # ══════════════════════════════════════════════════════════════════════════════

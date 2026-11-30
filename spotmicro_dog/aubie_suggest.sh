@@ -12,7 +12,7 @@
 # response, captured here via shell redirection, so there's no path for it
 # to touch the filesystem beyond the one pre-approved SSH command.
 set -u
-DIR=~/AUBIEETERNAL/spotmicro_dog
+DIR=$HOME/AUBIEETERNAL/spotmicro_dog
 SNAP_DIR="$DIR/diag_snapshots"
 RUN_DIR="$DIR/suggestion_runs"
 TRIGGER_FILE="$SNAP_DIR/.trigger_reason"
@@ -34,7 +34,7 @@ $TRIGGER_REASON
 
 Full latest diagnostic snapshot is at: $LATEST_SNAPSHOT - read it with the Read tool. It contains: robot uptime/load, docker container status, last 60 lines of the app container's logs, last 20 lines of each of the two on-robot watchdog logs, and a live diag_info health check.
 
-If you want a fresher live check, you may run exactly this via Bash (this is the only Bash command that will actually execute regardless of what's requested - the robot's SSH server forces it): ssh -i $SSH_KEY -o ConnectTimeout=8 -o BatchMode=yes arduino@127.0.0.1 diag
+If you want a fresher live check, you may run exactly this via Bash (this is the only Bash command that will actually execute regardless of what's requested - the robot's SSH server forces it): ssh -i $SSH_KEY -o ConnectTimeout=8 -o BatchMode=yes arduino@${AUBIE_TAILNET_IP_1:-127.0.0.1} diag
 
 Respond with a plain-language diagnosis (what likely happened, citing the actual evidence) and a concrete suggested next step, as your final answer text - do not attempt to write any files yourself, you have no file-write access. Keep it under 300 words. If the evidence doesn't clearly point to a cause, say so honestly rather than guessing."
 
@@ -45,7 +45,7 @@ Respond with a plain-language diagnosis (what likely happened, citing the actual
   echo "# --- claude analysis below ---"
 } > "$RUN_LOG"
 
-~/.local/bin/claude -p "$PROMPT" \
+$HOME/.local/bin/claude -p "$PROMPT" \
   --permission-mode dontAsk \
   --allowedTools "Read,Grep,Bash(ssh -i $SSH_KEY*)" \
   >> "$RUN_LOG" 2>&1

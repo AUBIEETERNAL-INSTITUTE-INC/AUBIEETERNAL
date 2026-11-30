@@ -1,6 +1,9 @@
 """aubieeternal Build talks to local Qwen via Ollama — no Grok in the middle."""
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import json
 import os
 import shlex
@@ -16,8 +19,8 @@ MODEL_MAP = {"qwen-14b": "qwen2.5:14b", "qwen-7b": "qwen2.5:7b", "qwen2.5:14b": 
 SESS = Path.home() / "AUBIEETERNAL" / "memory" / "self_audit" / "qwen_sessions"
 SESS.mkdir(parents=True, exist_ok=True)
 
-SYSTEM = """You are aubieeternal Build, the coding agent on this Ryzen rig (hostname aubieeternal).
-You are ON the machine. cwd is {cwd}. Never invent ~/my_project.
+SYSTEM = f"""You are aubieeternal Build, the coding agent on this Ryzen rig (hostname aubieeternal).
+You are ON the machine. cwd is {{cwd}}. Never invent {_AUBIE_HOME}/my_project.
 Use tools. Prefer list_dir then read_file on README.md / CLAUDE.md to explain the repo.
 You may pass target_directory OR directory_path; target_file OR file_path — both work.
 search_tool: pass query (name also works). Then use_tool if you need a house kit.
@@ -150,7 +153,7 @@ def _exec(name: str, args: dict, cwd: str) -> str:
         extra = args.get("args") if isinstance(args.get("args"), dict) else {}
         try:
             import sys
-            sys.path.insert(0, "~/AUBIEETERNAL")
+            sys.path.insert(0, f"{_AUBIE_HOME}/AUBIEETERNAL")
             from agent_toolbox import all_tools
             tools = all_tools()
             if kit == "list_kits":

@@ -18,6 +18,9 @@ Isolation (no sudo, no daemon):
     hard kill at ~22 s; optional systemd --user scope with memory/CPU/task caps.
 """
 from __future__ import annotations
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import ipaddress, json, os, re, shutil, socket, subprocess, tempfile, threading, time
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -194,18 +197,18 @@ def _bwrap_cmd(run_dir: str, url: str) -> list[str]:
            "--ro-bind-try", "/etc/ca-certificates", "/etc/ca-certificates",
            "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache",
            "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/dev/shm", "--tmpfs", "/tmp", "--tmpfs", "/home",
-           "--dir", "~", "--dir", "/sbx/py", "--dir", "/sbx/browsers",
+           "--dir", f"{_AUBIE_HOME}", "--dir", "/sbx/py", "--dir", "/sbx/browsers",
            "--ro-bind", str(WORKER), "/sbx/worker.py"]
     for pkg in ("playwright", "greenlet", "pyee"):
         cmd += ["--ro-bind", str(SITE / pkg), f"/sbx/py/{pkg}"]
     cmd += ["--ro-bind", str(shell), f"/sbx/browsers/{shell.name}",
             "--bind", run_dir, "/sbx/run",
-            "--setenv", "HOME", "~", "--setenv", "PATH", "/usr/bin:/bin",
+            "--setenv", "HOME", f"{_AUBIE_HOME}", "--setenv", "PATH", "/usr/bin:/bin",
             "--setenv", "PYTHONPATH", "/sbx/py", "--setenv", "PYTHONDONTWRITEBYTECODE", "1",
             "--setenv", "PLAYWRIGHT_BROWSERS_PATH", "/sbx/browsers",
             "--setenv", "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS", "1",
             "--setenv", "SBX_BUDGET", str(BUDGET_S), "--setenv", "TMPDIR", "/tmp",
-            "--chdir", "~", "/usr/bin/python3", "-B", "/sbx/worker.py", url]
+            "--chdir", f"{_AUBIE_HOME}", "/usr/bin/python3", "-B", "/sbx/worker.py", url]
     if shutil.which("systemd-run") and os.environ.get("XDG_RUNTIME_DIR"):
         cmd = ["systemd-run", "--user", "--scope", "--quiet", "--collect", "-p", "MemoryMax=1500M",
                "-p", "CPUQuota=200%", "-p", "TasksMax=600", "--nice=10"] + cmd

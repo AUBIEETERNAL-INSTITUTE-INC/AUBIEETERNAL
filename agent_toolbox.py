@@ -15,6 +15,10 @@ Adding a tool by hand: write a function taking (args, run_id) that returns a
 string, then register it in TOOLBOX at the bottom. That's the whole contract.
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import os
 import re
 import json
@@ -25,11 +29,11 @@ import datetime
 
 import httpx
 
-BASE = "~/AUBIEETERNAL"
-MEMORY = "~/AUBIEETERNAL_MEMORY"
+BASE = f"{_AUBIE_HOME}/AUBIEETERNAL"
+MEMORY = f"{_AUBIE_HOME}/AUBIEETERNAL_MEMORY"
 CUSTOM_DIR = os.path.join(BASE, "agent_tools")
 WISHLIST = os.path.join(BASE, "agent_tool_wishlist.md")
-DOG = "http://127.0.0.1:8420"
+DOG = f"http://{_AUBIE_TAILNET_IP_1}:8420"
 SELF = "http://localhost:8800"
 
 os.makedirs(CUSTOM_DIR, exist_ok=True)
@@ -124,8 +128,8 @@ def t_move_file(args, run_id):
     dst = pick(args, "dst", "dest", "destination", "to")
     if not src or not dst:
         return 'need args {"src": "...", "dst": "..."}'
-    if not dst.startswith(("~/", "/tmp/")):
-        return "refused: destination must be under ~/ or /tmp/"
+    if not dst.startswith((f"{_AUBIE_HOME}/", "/tmp/")):
+        return f"refused: destination must be under {_AUBIE_HOME}/ or /tmp/"
     try:
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.move(src, dst)
@@ -149,8 +153,8 @@ def t_copy_file(args, run_id):
 
 def t_make_dir(args, run_id):
     path = pick(args, "path", "dir", "directory")
-    if not path.startswith(("~/", "/tmp/")):
-        return "refused: must be under ~/ or /tmp/"
+    if not path.startswith((f"{_AUBIE_HOME}/", "/tmp/")):
+        return f"refused: must be under {_AUBIE_HOME}/ or /tmp/"
     try:
         os.makedirs(path, exist_ok=True)
         return f"created {path}"
@@ -236,9 +240,9 @@ def t_dog_command(args, run_id):
 
 
 def t_dog_status(args, run_id):
-    ping = sh("ping -c 1 -W 2 127.0.0.1 >/dev/null 2>&1 && echo ONLINE || echo OFFLINE", 8)
+    ping = sh(f"ping -c 1 -W 2 {_AUBIE_TAILNET_IP_1} >/dev/null 2>&1 && echo ONLINE || echo OFFLINE", 8)
     if "ONLINE" not in ping:
-        return "Aubie is OFFLINE (not reachable at 127.0.0.1)"
+        return f"Aubie is OFFLINE (not reachable at {_AUBIE_TAILNET_IP_1})"
     try:
         with httpx.Client(timeout=8) as c:
             d = c.get(f"{SELF}/proxy/distance").json()
@@ -689,8 +693,8 @@ def t_find_grants(args, run_id):
 
 # ── Arduino / the sketch on the dog ────────────────────────────
 # The sketch lives on Aubie, not Ryzen, so these SSH across.
-DOG_SSH = ("ssh -i ~/.ssh/aubie_key "
-           "-o StrictHostKeyChecking=no -o ConnectTimeout=8 arduino@127.0.0.1")
+DOG_SSH = (f"ssh -i {_AUBIE_HOME}/.ssh/aubie_key "
+           f"-o StrictHostKeyChecking=no -o ConnectTimeout=8 arduino@{_AUBIE_TAILNET_IP_1}")
 SKETCH_DIR = "~/spotmicro_dog/sketch"
 SKETCH = SKETCH_DIR + "/sketch.ino"
 FQBN = "arduino:zephyr:unoq"
@@ -715,8 +719,8 @@ def t_sketch_pull(args, run_id):
     """
     os.makedirs(LOCAL_SKETCH_DIR, exist_ok=True)
 
-    out = sh(f"scp -i ~/.ssh/aubie_key -o StrictHostKeyChecking=no "
-             f"-o ConnectTimeout=8 arduino@127.0.0.1:{SKETCH} {LOCAL_SKETCH}", 90)
+    out = sh(f"scp -i {_AUBIE_HOME}/.ssh/aubie_key -o StrictHostKeyChecking=no "
+             f"-o ConnectTimeout=8 arduino@{_AUBIE_TAILNET_IP_1}:{SKETCH} {LOCAL_SKETCH}", 90)
 
     if not os.path.exists(LOCAL_SKETCH):
         return ("dog_unreachable: could not pull the sketch. Is Aubie powered on "
@@ -743,8 +747,8 @@ def t_sketch_push(args, run_id):
 
     t_sketch_backup({}, run_id)   # snapshot whatever is on the dog
 
-    out = sh(f"scp -i ~/.ssh/aubie_key -o StrictHostKeyChecking=no "
-             f"-o ConnectTimeout=8 {LOCAL_SKETCH} arduino@127.0.0.1:{SKETCH}", 90)
+    out = sh(f"scp -i {_AUBIE_HOME}/.ssh/aubie_key -o StrictHostKeyChecking=no "
+             f"-o ConnectTimeout=8 {LOCAL_SKETCH} arduino@{_AUBIE_TAILNET_IP_1}:{SKETCH}", 90)
     if "No route" in out or "timed out" in out or "refused" in out.lower():
         return "dog_unreachable: could not push. Is Aubie online?\n  " + out
     return ("Pushed the Ryzen copy to the dog (its previous version was backed up).\n"
@@ -815,8 +819,8 @@ def t_sketch_write(args, run_id):
     except Exception as e:
         return f"could not stage the sketch: {e}"
 
-    out = sh(f"scp -i ~/.ssh/aubie_key -o StrictHostKeyChecking=no "
-             f"{local} arduino@127.0.0.1:{SKETCH}", 90)
+    out = sh(f"scp -i {_AUBIE_HOME}/.ssh/aubie_key -o StrictHostKeyChecking=no "
+             f"{local} arduino@{_AUBIE_TAILNET_IP_1}:{SKETCH}", 90)
     os.unlink(local)
     return f"wrote {len(content)} bytes to the sketch (backup made). {out}"
 
@@ -834,14 +838,14 @@ def t_sketch_patch(args, run_id):
     with open(local, "w") as f:
         f.write(payload)
 
-    sh(f"scp -i ~/.ssh/aubie_key -o StrictHostKeyChecking=no "
-       f"{local} arduino@127.0.0.1:/tmp/patch.json", 60)
+    sh(f"scp -i {_AUBIE_HOME}/.ssh/aubie_key -o StrictHostKeyChecking=no "
+       f"{local} arduino@{_AUBIE_TAILNET_IP_1}:/tmp/patch.json", 60)
     os.unlink(local)
 
     script = (
         "import json;"
         "d=json.load(open('/tmp/patch.json'));"
-        f"p='{SKETCH}'.replace('~','~');"
+        f"p='{SKETCH}'.replace('~','{_AUBIE_HOME}');"
         "s=open(p).read();"
         "n=s.count(d['old']);"
         "print('occurrences:',n);"

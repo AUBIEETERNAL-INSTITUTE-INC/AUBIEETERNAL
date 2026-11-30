@@ -2,6 +2,9 @@
 """Approve / reject / list Grokipedia pending drafts. Used by Discord & SimpleX."""
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import argparse
 import sys
 from datetime import datetime
@@ -22,7 +25,7 @@ from grokipedia_lib import (  # noqa: E402
 TZ = ZoneInfo("America/New_York")
 LEDGER = Path.home() / "vanhorn-repo" / "skills" / "it-support" / "aubie-error-ledger.md"
 if not LEDGER.exists():
-    LEDGER = Path("/mnt/data/aubie-error-ledger.md")
+    LEDGER = Path(f"{_AUBIE_MNT_1}/aubie-error-ledger.md")
 
 
 def _log(action: str, detail: str) -> None:

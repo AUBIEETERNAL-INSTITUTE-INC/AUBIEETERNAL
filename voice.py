@@ -16,6 +16,10 @@ Add to assistant_server.py:
     app.include_router(voice_router)
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -25,8 +29,8 @@ import httpx
 
 router = APIRouter()
 
-BASE = "~/AUBIEETERNAL"
-MEMORY = "~/AUBIEETERNAL_MEMORY"
+BASE = f"{_AUBIE_HOME}/AUBIEETERNAL"
+MEMORY = f"{_AUBIE_HOME}/AUBIEETERNAL_MEMORY"
 CONVOS = os.path.join(BASE, "conversations")
 OLLAMA = "http://localhost:11434/api/generate"
 MODEL = "qwen2.5:14b"
@@ -224,9 +228,9 @@ beyond you, and that Mateo works with Claude for jobs like this.
 
 Write a clear, technical specification he can paste to Claude. Include:
 - what needs to be built, in one sentence
-- the relevant environment (Ryzen rig at ~/AUBIEETERNAL,
+- the relevant environment (Ryzen rig at {_AUBIE_HOME}/AUBIEETERNAL,
   FastAPI on port 8800, Ollama with qwen2.5:14b, RTX 3060, robot dog at
-  127.0.0.1, archive at ~/AUBIEETERNAL_MEMORY)
+  {_AUBIE_TAILNET_IP_1}, archive at {_AUBIE_HOME}/AUBIEETERNAL_MEMORY)
 - the specific requirements you can infer
 - anything that needs deciding
 

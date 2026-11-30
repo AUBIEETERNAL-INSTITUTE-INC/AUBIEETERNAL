@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import sqlite3, json, sys, glob
 from pathlib import Path
 
-DB_PATH = Path("~/.cache/uv/archive-v0/GZdtKubGA3PMwmh7/lib/python3.11/site-packages/open_webui/data/webui.db")
+DB_PATH = Path(f"{_AUBIE_HOME}/.cache/uv/archive-v0/GZdtKubGA3PMwmh7/lib/python3.11/site-packages/open_webui/data/webui.db")
 if not DB_PATH.exists():
-    dbs = glob.glob("~/.cache/uv/archive-v0/*/lib/python3.11/site-packages/open_webui/data/webui.db")
+    dbs = glob.glob(f"{_AUBIE_HOME}/.cache/uv/archive-v0/*/lib/python3.11/site-packages/open_webui/data/webui.db")
     if not dbs: print("ERROR: No webui.db found."); sys.exit(1)
     DB_PATH = Path(sorted(dbs, key=lambda p: Path(p).stat().st_size, reverse=True)[0])
 

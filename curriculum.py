@@ -24,13 +24,16 @@ this module — no source edit, no restart. See curriculum_proposals.py's
 `merge_approved_proposal()` for the writer side of that file.
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json
 from pathlib import Path
 
 try:
     from family_profiles import DATA_DIR
 except Exception:
-    DATA_DIR = Path("/mnt/data")
+    DATA_DIR = Path(f"{_AUBIE_MNT_1}")
 
 EXTRA_PATH = DATA_DIR / "curriculum_extra.json"
 

@@ -16,6 +16,9 @@ swarm loop (see maybe_trigger_curriculum_autogen() in swarm_v4_1.py), or
 on demand (force=True) from a "suggest one now" button.
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import datetime
 import json
 import re
@@ -26,7 +29,7 @@ import requests
 try:
     from family_profiles import DATA_DIR
 except Exception:
-    DATA_DIR = Path("/mnt/data")
+    DATA_DIR = Path(f"{_AUBIE_MNT_1}")
 
 STATE_PATH   = DATA_DIR / "curriculum_autogen_state.json"
 OLLAMA_URL   = "http://localhost:11434"

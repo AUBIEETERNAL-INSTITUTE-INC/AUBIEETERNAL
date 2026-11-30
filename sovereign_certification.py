@@ -24,11 +24,14 @@ Usage:
     new_certs = engine.check_and_award("family_alpha")
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json, datetime, hashlib
 from pathlib import Path
 
-FAMILIES_DIR  = Path("/mnt/data/families")
-CERT_LOG      = Path("/mnt/data/repo/insights/certifications.jsonl")
+FAMILIES_DIR  = Path(f"{_AUBIE_MNT_1}/families")
+CERT_LOG      = Path(f"{_AUBIE_MNT_1}/repo/insights/certifications.jsonl")
 CERT_LOG.parent.mkdir(parents=True, exist_ok=True)
 
 # ── Certification requirements ────────────────────────────────────────────────

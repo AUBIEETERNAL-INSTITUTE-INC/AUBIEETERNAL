@@ -28,7 +28,7 @@ pkill -9 chromium 2>/dev/null
 sleep 1
 exec chromium --kiosk --noerrdialogs --disable-infobars --no-first-run \
   --allow-file-access-from-files \
-  --unsafely-treat-insecure-origin-as-secure='http://127.0.0.1:8800' \
+  --unsafely-treat-insecure-origin-as-secure="http://${AUBIE_TAILNET_IP_2:-127.0.0.1}:8800" \
   --use-fake-ui-for-media-stream \
   --autoplay-policy=no-user-gesture-required \
-  'file://~/kiosk/home.html'
+  "file://$HOME/kiosk/home.html"

@@ -21,11 +21,14 @@ Briefings: 6AM | 12PM | 6PM | 11PM
 Triggers: BTC ±5% | Vision | DEFCON | Wonder Spike | Coherence Break
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import os, json, time, datetime, random, requests, subprocess
 from pathlib import Path
 
 # ── Config ────────────────────────────────────────────────────────────────────
-WORK_DIR        = Path("~/work")
+WORK_DIR        = Path(f"{_AUBIE_HOME}/work")
 VISION_TRIGGER  = WORK_DIR / "vision_trigger.json"
 DEFCON_TRIGGER  = WORK_DIR / "defcon_trigger.json"
 MASTER_STATUS   = WORK_DIR / "master_status.json"

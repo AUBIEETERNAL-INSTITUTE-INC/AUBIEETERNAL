@@ -36,7 +36,7 @@ echo "✅ Directories ready"
 echo ""
 echo "📁 Generated files:"
 ls -la ~/.aubieeternal/main/repo/epistemic_commons/api/ 2>/dev/null || \
-ls -la /mnt/data/repo/epistemic_commons/api/ 2>/dev/null || \
+ls -la ${AUBIE_MNT_1:-/mnt/data}/repo/epistemic_commons/api/ 2>/dev/null || \
 echo "  (files generated in data directory)"
 
 # Step 7: Commit and push

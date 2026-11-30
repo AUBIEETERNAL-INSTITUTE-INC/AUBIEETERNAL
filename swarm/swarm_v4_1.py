@@ -22,6 +22,10 @@ Briefings: 6AM | 12PM | 6PM | 11PM
 Triggers: BTC ±5% | Vision | DEFCON | Wonder Spike | Child Rune
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import os, json, sys, time, datetime, random, requests, subprocess, threading
 
 # ── Timezone for scheduling ───────────────────────────────────────────────────
@@ -40,8 +44,8 @@ from pathlib import Path
 
 # ── Config ────────────────────────────────────────────────────────────────────
 # ── Path resolution: prefer /mnt/data/repo, fall back to ~ ─────────
-_REPO_DIR = Path("/mnt/data/repo")
-_FALLBACK  = Path("~")
+_REPO_DIR = Path(f"{_AUBIE_MNT_1}/repo")
+_FALLBACK  = Path(f"{_AUBIE_HOME}")
 WORK_DIR   = _REPO_DIR if _REPO_DIR.exists() else _FALLBACK
 WORK_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -77,7 +81,7 @@ except Exception:
     _gpedia = None
 
 VISION_TRIGGER   = WORK_DIR / "vision_trigger.json"
-DEFCON_TRIGGER   = Path("/mnt/data/defcon_trigger.json")  # read by Streamlit UI
+DEFCON_TRIGGER   = Path(f"{_AUBIE_MNT_1}/defcon_trigger.json")  # read by Streamlit UI
 MASTER_STATUS    = WORK_DIR / "master_status.json"
 TRUTH_LOG        = WORK_DIR / "master_truth_log.jsonl"
 MEMORY_PALACE    = WORK_DIR / "memory_palace.jsonl"
@@ -89,7 +93,7 @@ CONTEXT_CACHE    = WORK_DIR / "context_cache.json"
 GITHUB_REPO      = WORK_DIR  # git push runs from here
 
 # ── /mnt/data mirror paths (shared with Streamlit UI) ────────────────────────
-MNT_MAIN        = Path("/mnt/data")
+MNT_MAIN        = Path(f"{_AUBIE_MNT_1}")
 MNT_MAIN.mkdir(parents=True, exist_ok=True)
 MNT_TRUTH_LOG   = MNT_MAIN / "master_truth_log.jsonl"
 MNT_WONDER_LOG  = MNT_MAIN / "wonder_log.jsonl"
@@ -123,7 +127,7 @@ SWARMS_PER_TICK          = 2   # how many of the 26 Tier1 swarm groups get a wav
 # swarms + daughters run per tick, and the budget ceiling for if a paid
 # Grok key is ever enabled.
 # ══════════════════════════════════════════════════════════════════════════════
-SWARM_MODE_FILE = Path("/mnt/data/swarm_mode.json")
+SWARM_MODE_FILE = Path(f"{_AUBIE_MNT_1}/swarm_mode.json")
 # Honest background activity (no fake $ caps). Daily jobs always run.
 # Off    = no background model chatter (default)
 # Light  = at most 1 short background call every ~10 min
@@ -695,9 +699,9 @@ def maybe_trigger_living_lattice():
 # Works in both Mode 1 (StartOS local) and Mode 2 (Nostr fallback)
 # ══════════════════════════════════════════════════════════════════════════════
 
-_GLASSES_SIGNAL  = Path("/mnt/data/glasses_signal.json")
-_GLASSES_REPLY   = Path("/mnt/data/glasses_reply.json")
-_GLASSES_LOG     = Path("/mnt/data/glasses_events.jsonl")
+_GLASSES_SIGNAL  = Path(f"{_AUBIE_MNT_1}/glasses_signal.json")
+_GLASSES_REPLY   = Path(f"{_AUBIE_MNT_1}/glasses_reply.json")
+_GLASSES_LOG     = Path(f"{_AUBIE_MNT_1}/glasses_events.jsonl")
 
 def handle_glasses_signal():
     """
@@ -2128,7 +2132,7 @@ def write_status():
             },
             "grokipedia_grow": {
                 "next": "02:15 America/New_York (user timer)",
-                "pending_path": str(Path("/mnt/data/grokipedia_pending.json")),
+                "pending_path": str(Path(f"{_AUBIE_MNT_1}/grokipedia_pending.json")),
             },
         },
         "grokipedia_entries": grokipedia_count,
@@ -2187,7 +2191,7 @@ def launch_swarm():
     print(f"📧 Email watch ACTIVE — daily digest at 7AM (private), urgent deadlines spoken ~every 15min")
     print(f"🌐 Epistemic Commons ACTIVE — daily CC0 publish at 8AM (commons letter + API endpoints)")
     print(f"🕸️  Living Lattice ACTIVE — daily anonymous signal publish at 10AM")
-    print(f"🥽 Glasses signal handler ACTIVE — /mnt/data/glasses_signal.json\n")
+    print(f"🥽 Glasses signal handler ACTIVE — {_AUBIE_MNT_1}/glasses_signal.json\n")
 
     update_grokipedia()  # load real count from JSON
     tick        = 0

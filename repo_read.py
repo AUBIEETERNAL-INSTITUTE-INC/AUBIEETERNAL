@@ -1,16 +1,19 @@
 """Read-only repo access for the assistant. No writes."""
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import os
 import subprocess
 
-ROOT = os.path.realpath(os.environ.get("AUBIE_REPO_ROOT", "~/AUBIEETERNAL"))
-EXTRA_ROOTS = [os.path.realpath("~/aubie-it-discord")]
+ROOT = os.path.realpath(os.environ.get("AUBIE_REPO_ROOT", f"{_AUBIE_HOME}/AUBIEETERNAL"))
+EXTRA_ROOTS = [os.path.realpath(f"{_AUBIE_HOME}/aubie-it-discord")]
 ROOTS = [ROOT] + [r for r in EXTRA_ROOTS if os.path.isdir(r)]
 MAX_BYTES = 24000
 SKIP = {".git", "venv", ".venv", "__pycache__", "node_modules", "aubie_storage", ".env"}
 
 def _safe(path: str) -> str:
     raw = path.lstrip("/")
-    bases = list(ROOTS) + ["~"]
+    bases = list(ROOTS) + [f"{_AUBIE_HOME}"]
     candidates = [os.path.realpath(raw if os.path.isabs(path) else os.path.join(base, raw)) for base in bases]
     for full in candidates:
         for root in ROOTS:
@@ -95,7 +98,7 @@ def find_name(name: str, max_hits: int = 20) -> str:
             dirnames[:] = [d for d in dirnames if d not in SKIP and not d.startswith(".")]
             for filename in filenames:
                 if filename.lower() == want or want in filename.lower():
-                    hits.append(os.path.relpath(os.path.join(dirpath, filename), "~"))
+                    hits.append(os.path.relpath(os.path.join(dirpath, filename), f"{_AUBIE_HOME}"))
                     if len(hits) >= max_hits:
                         return "\n".join(hits) + "\n...truncated"
     return "\n".join(hits) or "(none)"

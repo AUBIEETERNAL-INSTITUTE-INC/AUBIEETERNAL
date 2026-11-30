@@ -17,6 +17,9 @@ Usage:
     session.end()
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json
 import datetime
 import random
@@ -25,9 +28,9 @@ import requests
 from pathlib import Path
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-WORK_DIR       = Path("/mnt/data/repo")
+WORK_DIR       = Path(f"{_AUBIE_MNT_1}/repo")
 TRUTH_LOG      = WORK_DIR / "master_truth_log.jsonl"
-SESSION_STATE  = Path("/mnt/data/family_session.json")
+SESSION_STATE  = Path(f"{_AUBIE_MNT_1}/family_session.json")
 # ── Path resolution: StartOS vs WSL vs local ─────────────────────────────────
 import platform as _platform, subprocess as _subprocess
 def _detect_ollama_url():
@@ -10977,10 +10980,10 @@ class FamilySession:
         6. Auto-unlock child-rune-genesis lesson in session
         Returns ceremony event dict if fired, None otherwise.
         """
-        status_path   = Path("/mnt/data/swarm_status.json")
-        spawn_path    = Path("/mnt/data/repo/child_rune_trigger.json")
-        ceremony_flag = Path("/mnt/data/repo/.child_rune_ceremony_done")
-        insights_dir  = Path("/mnt/data/repo/insights/daily")
+        status_path   = Path(f"{_AUBIE_MNT_1}/swarm_status.json")
+        spawn_path    = Path(f"{_AUBIE_MNT_1}/repo/child_rune_trigger.json")
+        ceremony_flag = Path(f"{_AUBIE_MNT_1}/repo/.child_rune_ceremony_done")
+        insights_dir  = Path(f"{_AUBIE_MNT_1}/repo/insights/daily")
 
         try:
             if not status_path.exists():
@@ -11118,7 +11121,7 @@ for the swarm to process. The **Child Rune Genesis lesson** is now unlocked.
             ceremony_file.write_text(ceremony_md)
 
             # ── 4. Log to truth log at maximum Wonder ─────────────────────────
-            for log_path in [TRUTH_LOG, Path("/mnt/data/master_truth_log.jsonl")]:
+            for log_path in [TRUTH_LOG, Path(f"{_AUBIE_MNT_1}/master_truth_log.jsonl")]:
                 try:
                     with open(log_path, "a") as f:
                         f.write(json.dumps({

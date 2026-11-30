@@ -7,6 +7,10 @@ TUI:     `build`  (wraps grok --agent aubieeternal-build)
 """
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TAILNET_IP_2 = _aubie_os.environ.get("AUBIE_TAILNET_IP_2", "127.0.0.1")
+_AUBIE_HOME = _aubie_os.path.expanduser("~")
+
 import asyncio
 import json
 import os
@@ -29,19 +33,19 @@ INDEX = HERE / "index.html"
 DEFAULT_CWD = str(HOME / "AUBIEETERNAL")
 GROK_BIN = os.environ.get("GROK") or str(HOME / ".local/bin/grok")
 AGENT = "aubieeternal-build"
-TAILSCALE_HOST = "127.0.0.1"
+TAILSCALE_HOST = f"{_AUBIE_TAILNET_IP_2}"
 LOCAL_MODELS = {"qwen-14b", "qwen-7b", "qwen2.5:14b", "qwen2.5:7b"}
 LOCAL_TOOLS = "read_file,list_dir,grep,search_replace,run_terminal_command,write,search_tool,use_tool"
 LOCAL_DENY = "enter_plan_mode,ask_user_question,spawn_subagent"
 RULES = (
     "You are aubieeternal Build on this Ryzen box. cwd is the real repo. "
-    "You MUST call tools. Never invent paths like ~/my_project. "
+    f"You MUST call tools. Never invent paths like {_AUBIE_HOME}/my_project. "
     "Exact tool arguments (wrong names fail): "
-    "list_dir {\"target_directory\":\"~/AUBIEETERNAL\"} "
+    f"list_dir {{\"target_directory\":\"{_AUBIE_HOME}/AUBIEETERNAL\"}} "
     "NOT directory_path. "
-    "read_file {\"target_file\":\"~/AUBIEETERNAL/README.md\"} "
+    f"read_file {{\"target_file\":\"{_AUBIE_HOME}/AUBIEETERNAL/README.md\"}} "
     "NOT file_path. "
-    "grep {\"path\":\"~/AUBIEETERNAL\",\"pattern\":\"...\"}. "
+    f"grep {{\"path\":\"{_AUBIE_HOME}/AUBIEETERNAL\",\"pattern\":\"...\"}}. "
     "search_replace {\"file_path\":\"...\",\"old_string\":\"...\",\"new_string\":\"...\"}. "
     "write {\"file_path\":\"...\",\"content\":\"...\"}. "
     "run_terminal_command {\"command\":\"ls\"}. "

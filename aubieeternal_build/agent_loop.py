@@ -52,6 +52,9 @@ Usage:
 """
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_TAILNET_IP_1 = _aubie_os.environ.get("AUBIE_TAILNET_IP_1", "127.0.0.1")
+
 import argparse
 import json
 import os
@@ -75,13 +78,13 @@ LOG_ROOT.mkdir(parents=True, exist_ok=True)
 DEFAULT_MAX_ITERATIONS = 12
 DEFAULT_MAX_SECONDS = 600  # 10 minutes
 
-SYSTEM = """You are aubieeternal Build's autonomy loop, running on the Ryzen \
-rig (hostname aubieeternal), cwd {cwd}. You were given ONE goal and must \
+SYSTEM = f"""You are aubieeternal Build's autonomy loop, running on the Ryzen \
+rig (hostname aubieeternal), cwd {{cwd}}. You were given ONE goal and must \
 drive yourself to it, one tool call at a time, deciding the next step from \
 the result of the last one. Do not ask the human what to do next — decide, \
 act, check the result, adjust.
 
-GOAL: {goal}
+GOAL: {{goal}}
 
 Rules:
 - Call exactly one tool per turn. Read before you write. After editing a
@@ -92,7 +95,7 @@ Rules:
   push; systemctl restart/stop/disable of any service; deleting a file;
   installing or upgrading a package (pip/apt); touching anything under
   institute_memory/; writing to or SSHing into the aubie-tutor board
-  (127.0.0.1). Attempting these through another tool will be blocked
+  ({_AUBIE_TAILNET_IP_1}). Attempting these through another tool will be blocked
   anyway and costs you a turn, so ask up front.
 - When the goal is actually accomplished, call finish_task(summary, success)
   with success=true and a short summary of what changed and how you verified

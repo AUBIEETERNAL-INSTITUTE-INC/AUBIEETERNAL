@@ -29,10 +29,13 @@ Usage:
         flag_for_human_review(scored)
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json, re, datetime, requests
 from pathlib import Path
 
-WORK_DIR       = Path("/mnt/data/repo")
+WORK_DIR       = Path(f"{_AUBIE_MNT_1}/repo")
 HONESTY_LOG    = WORK_DIR / "ai_honesty_log.jsonl"
 FLAGGED_LOG    = WORK_DIR / "flagged_for_review.jsonl"
 OLLAMA_URL     = "http://localhost:11434/v1/chat/completions"

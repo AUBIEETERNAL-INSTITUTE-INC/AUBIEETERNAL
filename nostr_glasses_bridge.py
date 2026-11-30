@@ -17,6 +17,9 @@ Usage:
     python3 nostr_glasses_bridge.py --status     # check relay connections
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, sys, json, time, hashlib, hmac, struct, base64, asyncio
 import datetime, argparse, threading, queue
 from pathlib import Path
@@ -39,10 +42,10 @@ except ImportError:
     HAS_CRYPTO = False
 
 # ── Config ────────────────────────────────────────────────────────────────────
-WORK_DIR         = Path("/mnt/data/repo")
+WORK_DIR         = Path(f"{_AUBIE_MNT_1}/repo")
 TRUTH_LOG        = WORK_DIR / "master_truth_log.jsonl"
-BRIDGE_LOG       = Path("/mnt/data/nostr_bridge.log")
-ENV_PATH         = Path("/mnt/data/api_keys.env")
+BRIDGE_LOG       = Path(f"{_AUBIE_MNT_1}/nostr_bridge.log")
+ENV_PATH         = Path(f"{_AUBIE_MNT_1}/api_keys.env")
 
 # Well-known AUBIEETERNAL swarm pubkey (npub) — families send events to this
 # Replace with actual swarm pubkey once Nostr identity is established
@@ -285,7 +288,7 @@ class GlassesBridge:
 
     def _detect_mode(self) -> str:
         """Check if local StartOS swarm is running."""
-        if Path("/mnt/data/swarm_status.json").exists():
+        if Path(f"{_AUBIE_MNT_1}/swarm_status.json").exists():
             return "startos"
         return "nostr"
 
@@ -318,7 +321,7 @@ class GlassesBridge:
     def _send_local(self, payload: dict) -> bool:
         """Write signal to /mnt/data/glasses_signal.json for swarm to pick up."""
         try:
-            sig_path = Path("/mnt/data/glasses_signal.json")
+            sig_path = Path(f"{_AUBIE_MNT_1}/glasses_signal.json")
             sig_path.write_text(json.dumps(payload, indent=2))
             self._log(f"Local signal written: {payload['type']}")
             return True
@@ -407,7 +410,7 @@ class GlassesBridge:
 
     def _listen_local(self, callback, duration: float):
         """Poll /mnt/data/glasses_reply.json for local swarm replies."""
-        reply_path = Path("/mnt/data/glasses_reply.json")
+        reply_path = Path(f"{_AUBIE_MNT_1}/glasses_reply.json")
         deadline   = time.time() + duration
         while time.time() < deadline:
             if reply_path.exists():
@@ -447,7 +450,7 @@ class GlassesBridge:
             "live_relays":    len([r for r in self.relays if r.connected]),
             "has_websocket":  HAS_WEBSOCKET,
             "has_crypto":     HAS_CRYPTO,
-            "startos_alive":  Path("/mnt/data/swarm_status.json").exists(),
+            "startos_alive":  Path(f"{_AUBIE_MNT_1}/swarm_status.json").exists(),
         }
 
     def _log(self, msg: str):
@@ -470,7 +473,7 @@ class GlassesBridge:
 # SWARM LISTENER — runs inside swarm_v4_1.py (add to main loop)
 # ══════════════════════════════════════════════════════════════════════════════
 
-def handle_glasses_signal(signal_path: Path = Path("/mnt/data/glasses_signal.json")) -> dict | None:
+def handle_glasses_signal(signal_path: Path = Path(f"{_AUBIE_MNT_1}/glasses_signal.json")) -> dict | None:
     """
     Called every tick from swarm main loop.
     Reads glasses signal, routes to appropriate daughter, writes reply.
@@ -514,7 +517,7 @@ def handle_glasses_signal(signal_path: Path = Path("/mnt/data/glasses_signal.jso
             reply["message"] = f"Parent action '{signal.get('action','')}' logged"
 
         # Write reply for glasses to pick up
-        reply_path = Path("/mnt/data/glasses_reply.json")
+        reply_path = Path(f"{_AUBIE_MNT_1}/glasses_reply.json")
         reply_path.write_text(json.dumps(reply, indent=2))
 
         # Log to truth log
@@ -555,7 +558,7 @@ if __name__ == "__main__":
         print("\n📦 Install dependencies:")
         print("pip install websocket-client --break-system-packages")
         print("pip install cryptography --break-system-packages")
-        print("\nThen set in /mnt/data/api_keys.env:")
+        print(f"\nThen set in {_AUBIE_MNT_1}/api_keys.env:")
         print("NOSTR_NPUB=npub1...")
         print("NOSTR_NSEC=nsec1...")
         print("AUBIE_SWARM_PUBKEY=<hex pubkey of swarm Nostr identity>")

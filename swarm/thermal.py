@@ -5,6 +5,9 @@ Limits are configurable below. Never changes power or fan settings (needs sudo).
 """
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os
 import subprocess
 import time
@@ -18,7 +21,7 @@ MAX_WAIT_S = int(os.environ.get("AUBIE_GPU_MAX_WAIT_S", "300"))
 
 LEDGER = Path(os.environ.get(
     "AUBIE_LEDGER",
-    str(Path("/mnt/data/aubie-error-ledger.md") if Path("/mnt/data").exists() else Path.home() / "aubie-error-ledger.md"),
+    str(Path(f"{_AUBIE_MNT_1}/aubie-error-ledger.md") if Path(f"{_AUBIE_MNT_1}").exists() else Path.home() / "aubie-error-ledger.md"),
 ))
 _PEAK_C = 0
 

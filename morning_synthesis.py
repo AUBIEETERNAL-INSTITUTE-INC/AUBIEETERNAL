@@ -3,6 +3,9 @@ morning_synthesis.py v5 — AUBIEETERNAL Integrated Morning Synthesis
 Fixed version with proper Simulation Probe + Rune Memory integration
 """
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import os, sys, json, datetime, requests, argparse, subprocess
 from pathlib import Path
 
@@ -11,7 +14,7 @@ def _resolve():
     import socket
     try:
         socket.gethostbyname("localhost")
-        return Path("/mnt/data")
+        return Path(f"{_AUBIE_MNT_1}")
     except Exception:
         p = Path(os.path.expanduser("~/.aubieeternal/main"))
         p.mkdir(parents=True, exist_ok=True)

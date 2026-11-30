@@ -1,12 +1,15 @@
 """Shared Grokipedia helpers — principles JSON is the source of truth."""
 from __future__ import annotations
 
+import os as _aubie_os  # privacy cleanup 2026-11: private hosts/paths come from env, with safe defaults
+_AUBIE_MNT_1 = _aubie_os.environ.get("AUBIE_MNT_1", "/mnt/data")
+
 import json
 import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-_MNT = Path("/mnt/data")
+_MNT = Path(f"{_AUBIE_MNT_1}")
 # Durable copies live on /mnt/data when available (shared by swarm, portal, bots).
 PRINCIPLES_PATH = (_MNT / "grokipedia_principles.json") if _MNT.exists() else (REPO / "grokipedia_principles.json")
 SOURCES_PATH = REPO / "grokipedia_sources.txt"
