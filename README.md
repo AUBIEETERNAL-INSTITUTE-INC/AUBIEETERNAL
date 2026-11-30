@@ -29,8 +29,8 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 **Nov 30, 2026: lesson videos on the public site**
 
-- The lesson videos page (`aubie_ai_video.html`) now lists each confirmed What is Money lesson video in series order, with a short summary written from the caption. Lesson 1 stays on the page. Lesson 2, Cash Flow, is added (posted on Facebook on November 12, 2026).
-- The homepage nav and footer now link to that page.
+- The lesson videos page (`aubie_ai_video.html`) lists each confirmed What is Money lesson video in series order, with a short summary written from the caption: Lessons 1–5, plus a More family reels section for One Job, One Yes. The homepage nav and footer link to that page.
+- Adding a future posted lesson is one entry in `videos/lessons.json`, then `python3 scripts/build_lesson_videos_page.py` to regenerate the static HTML (the page works with JavaScript turned off). Standing rule: every lesson posted to Facebook, Instagram, or WhatsApp also goes on this page and into the portal Lesson Library.
 
 **Nov 29, 2026: privacy cleanup**
 
