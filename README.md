@@ -27,6 +27,13 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Nov 30, 2026: learner portal, lessons and safety updates**
+
+- Learner portal: a Lesson Library with an Ask the tutor box (What is Money 1, 2 and 4). The Institute library layout and a grouped six-group sidebar are now on by default (`AUBIE_PORTAL_LIBRARY_LAYOUT` and `AUBIE_PORTAL_GROUPED_NAV=0` turn them off). A walkable campus map prototype was added. The long-running portal now reloads stale modules, so updates show up without a restart.
+- Lessons: interactive lesson steps with hints and badges, Family Games (all 10), a Digital Safety lesson in the Library, lesson XP in family progress, in-browser Python coding practice with auto-checked feedback, and a Math Hall track with the first 3 Family Co-Learning packs (draft).
+- Safety: family messaging (Family Messaging, Family Groups, Family Messages) sits behind a grown-up gate. Family passcodes are out of git and were rotated, and the Admin view is locked behind the grown-up passcode.
+- Housekeeping: a daily status note and swarm insight files (with one private folder path scrubbed), library page tests updated for the new default layout, and `test_intel_to_proposals` now runs with a temporary data folder, so it passes on any machine.
+
 **Nov 30, 2026: lesson videos on the public site**
 
 - The lesson videos page (`aubie_ai_video.html`) lists each confirmed What is Money lesson video in series order, with a short summary written from the caption: Lessons 1–5, plus a More family reels section for One Job, One Yes. The homepage nav and footer link to that page. The Lesson 5 picture shows the Shared Notebook Game only.
