@@ -231,6 +231,7 @@ Page text:
 THIN = re.compile(r"too thin to tell", re.I)
 # bullets that say nothing: missing-info apologies, site furniture, empty change notes
 FILLER = re.compile(r"\bno (specific )?(information|details?)\b|\bnot (provided|mentioned|specified|stated)\b|"
+                    r"\b(text|page) (does not|doesn't) (provide|mention|specify|state|say)\b|"
                     r"interactive map|cookie|newsletter|\bsign[ -]?up\b|\blog ?in\b|"
                     r"new since last scan:\s*(nothing|none|no (notable|significant))", re.I)
 

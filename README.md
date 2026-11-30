@@ -27,6 +27,10 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Nov 30, 2026: weekly school research report fix**
+
+- `school_monitor.py` now drops "the text does not provide ..." filler notes, so they no longer show up in the weekly report or in the format ideas the lesson writer reads. A test for this was added to `test_school_monitor.py`.
+
 **Nov 29, 2026: privacy cleanup**
 
 - Removed private home-network details from the code and docs: local network names, private IP addresses, private VPN names and addresses, and personal folder paths. They are replaced with safe placeholders (`localhost`, `127.0.0.1`, `aubie-host`, `~`, `/mnt/data`).

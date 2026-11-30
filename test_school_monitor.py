@@ -102,6 +102,9 @@ kept, dropped = sm._keep("- Tech about 1.5 hours a day\n- Classes of 12 learners
 check("real numbers kept", "1.5 hours" in kept and "12 learners" in kept and "Morning discussion" in kept)
 check("invented number dropped", "15,000" not in kept and dropped == 1)
 check("filler dropped", "No specific" not in kept and "map" not in kept and "nothing notable" not in kept)
+kept2, _ = sm._keep("- How they teach: The text does not provide specific details on lesson length\n"
+                   "- Units grouped by topic", pg)
+check("'the text does not provide' filler dropped", "does not provide" not in kept2 and "Units grouped" in kept2)
 
 # undeclared charset is read as UTF-8, so an em dash doesn't become a stray 'â'
 class R:
