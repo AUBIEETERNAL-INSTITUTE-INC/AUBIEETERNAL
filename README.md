@@ -34,6 +34,7 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 - Parents' privacy guide as a web page: `privacy.html` (the web copy of `docs/PARENT_PRIVACY.md`).
 - Easier to read: lighter grey text that meets WCAG AA contrast, underlined footer links, and no Google Fonts download, so pages show sooner and visitors' browsers make no request to Google for fonts.
 - Pointing aubieeternal-institute.org at these pages is a DNS and GitHub Pages settings step, not part of this change.
+- Privacy cleanup: `family_onboard.py` no longer contains a private network hostname or home network address. The portal URL defaults to `http://localhost:8501` (set `AUBIE_URL` to change it), and the glasses host defaults to `127.0.0.1` (set `AUBIE_HOST_IP`).
 
 ## Who This Is For
 

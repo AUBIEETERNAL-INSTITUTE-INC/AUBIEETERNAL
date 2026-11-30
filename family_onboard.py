@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-STREAMLIT_URL  = os.getenv("AUBIE_URL", "http://aubie-host:60193")
+STREAMLIT_URL  = os.getenv("AUBIE_URL", "http://localhost:8501")
 FAMILIES_DIR   = Path("/mnt/data/families")
 ONBOARD_DIR    = Path(__file__).parent
 
@@ -120,7 +120,7 @@ def setup_family(code: str, kid_name: str = "", parent_name: str = "",
         "nostr_nsec":   "",
         "paired_npub":  "",
         "relays":       ["wss://relay.damus.io", "wss://nos.lol", "wss://relay.nostr.band"],
-        "startos_ip":   "127.0.0.1",
+        "startos_ip":   os.getenv("AUBIE_HOST_IP", "127.0.0.1"),
         "auto_detect":  True,
         "brightness":   70,
         "font_size":    "medium",
