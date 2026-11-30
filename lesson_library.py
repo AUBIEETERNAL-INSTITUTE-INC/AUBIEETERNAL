@@ -1,6 +1,6 @@
 """Lesson Library catalog (phase 1): the filmed "What is Money" lesson packs open to learners and families.
 
-Three lessons today (1, 2 and 4; Lesson 3 joins when its video exists). Each has a markdown pack and a video.
+Six lessons today (What is Money 1–6). Each has a markdown pack and a video.
 This module only reads files. It never edits a lesson pack.
 
 What a learner or the tutor may see is a deliberate subset of the pack:
@@ -26,8 +26,17 @@ _PHASE1 = (
      "videos/lesson-01-what-is-money/lesson-01-final.mp4", "videos/lesson-01-what-is-money/script.md"),
     ("what-is-money-02", 2, "lessons/what-is-money/lesson-02-cash-flow.md",
      "videos/lesson-02-cash-flow/lesson-02-final.mp4", "videos/lesson-02-cash-flow/script.md"),
+    ("what-is-money-03", 3, "lessons/what-is-money/lesson-03-history-of-money.md",
+     "videos/lesson-03-history-of-money/lesson-03-final-1080x1920.mp4",
+     "videos/lesson-03-history-of-money/script.md"),
     ("what-is-money-04", 4, "lessons/what-is-money/lesson-04-sound-vs-unsound-money.md",
      "videos/lesson-04-sound-vs-unsound-money/lesson-04-final.mp4", "videos/lesson-04-sound-vs-unsound-money/script.md"),
+    ("what-is-money-05", 5, "lessons/what-is-money/lesson-05-why-bitcoin-is-interesting.md",
+     "videos/lesson-05-why-bitcoin-is-interesting/lesson-05-final-1080x1920.mp4",
+     "videos/lesson-05-why-bitcoin-is-interesting/script.md"),
+    ("what-is-money-06", 6, "lessons/what-is-money/lesson-06-practical-family-money.md",
+     "videos/lesson-06-practical-family-money/lesson-06-final-1080x1920.mp4",
+     "videos/lesson-06-practical-family-money/script.md"),
 )
 
 
@@ -103,12 +112,21 @@ _AGES = re.compile(r"about ages (\d+)\s*[–—-]\s*(\d+)")
 def _age_labels(text: str) -> tuple[str, str]:
     line = next((ln for ln in text.splitlines() if ln.startswith("**Who it's for:**")), "")
     younger = older = ""
-    m = re.search(r"younger learners \(about ages (\d+)\s*[–—-]\s*(\d+)\)", line)
+    m = (
+        re.search(r"younger learners \(about ages (\d+)\s*[–—-]\s*(\d+)\)", line)
+        or re.search(r"younger learners \(about K[–—-]\d+, ages (\d+)\s*[–—-]\s*(\d+)\)", line)
+        or re.search(r"younger learners ages\s*~?(\d+)\s*[–—-]\s*(\d+)", line)
+    )
     if m:
         younger = f"Younger learners (about ages {m.group(1)}–{m.group(2)})"
-    m = re.search(r"older kids \(about ages (\d+)\s*[–—-]\s*(\d+)\)", line)
+    m = (
+        re.search(r"older kids \(about ages (\d+)\s*[–—-]\s*(\d+)\)", line)
+        or re.search(r"older learners \(about ages (\d+)\s*[–—-]\s*(\d+)\)", line)
+    )
     if m:
         older = f"Older stretch notes (about ages {m.group(1)}–{m.group(2)})"
+    elif re.search(r"\bteens\b", line, re.I) and re.search(r"\badults\b", line, re.I) and not older:
+        older = "Older stretch notes (teens and adults)"
     return younger, older
 
 

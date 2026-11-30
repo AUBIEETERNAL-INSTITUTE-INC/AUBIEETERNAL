@@ -115,15 +115,15 @@ def test_tracks_match_the_plan_and_are_in_the_library_or_marked_for_the_map():
 def test_search_track_filter_and_neighbors_are_pure():
     lessons = ll.library()
     money = [item for item in lessons if item.series == "What is Money"]
-    assert len(money) == 3
+    assert len(money) == 6
     assert pl.filter_track(lessons, "All") == lessons
     assert pl.filter_track(lessons, "Intro to Python")[0].series == "Intro to Python"
     assert [item.id for item in pl.search_lessons(lessons, "Python")] == ["intro-python-01"]
     assert pl.search_lessons(lessons, "   ") == lessons
-    first, mid, last = money[0], money[1], money[2]
-    assert pl.neighbors(lessons, first) == (None, mid)
-    assert pl.neighbors(lessons, mid) == (first, last)
-    assert pl.neighbors(lessons, last) == (mid, None)
+    first, second, last = money[0], money[1], money[-1]
+    assert pl.neighbors(lessons, first) == (None, second)
+    assert pl.neighbors(lessons, second) == (first, money[2])
+    assert pl.neighbors(lessons, last) == (money[-2], None)
 
 
 def test_visible_copy_avoids_banned_words_and_outside_brands():
@@ -177,7 +177,7 @@ def test_layout_list_keeps_existing_buttons_and_adds_chips_and_search(monkeypatc
     assert "What is Money" in radios["Tracks"] and "Digital Safety" in radios["Tracks"] and "Intro to Python" in radios["Tracks"]
     assert radios["Show lessons for"] == ["All", "Younger learners", "Older stretch notes"]
     assert "Family progress" in [b.label for b in at.button]
-    assert [b.label for b in at.button if b.label == "Open lesson"] == ["Open lesson"] * 5
+    assert [b.label for b in at.button if b.label == "Open lesson"] == ["Open lesson"] * 8
 
 
 def test_layout_lesson_page_has_modes_tutor_notes_neighbors_and_video(monkeypatch):
@@ -207,7 +207,7 @@ def test_layout_back_button_returns_to_the_list(monkeypatch):
     at.button(key="ll_open_what-is-money-04").click().run()
     at.button(key="ll_back").click().run()
     assert not at.exception, at.exception
-    assert [b.label for b in at.button if b.label == "Open lesson"] == ["Open lesson"] * 5
+    assert [b.label for b in at.button if b.label == "Open lesson"] == ["Open lesson"] * 8
 
 
 def test_home_shows_institute_hero_tracks_and_shortcuts(monkeypatch):
@@ -234,7 +234,7 @@ def test_flag_off_library_is_the_original_list(monkeypatch):
     assert not at.exception, at.exception
     text = _text(at)
     assert "Lesson Library" in text
-    assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * 5
+    assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * 8
     assert list(at.radio[0].options) == ["All", "Younger learners", "Older stretch notes"]
     assert "Find a lesson" not in [e.label for e in at.text_input]
 

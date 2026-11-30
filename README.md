@@ -27,6 +27,11 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Nov 30, 2026: Lesson Library rows for What is Money Lessons 3, 5 and 6**
+
+- The portal Lesson Library now lists What is Money Lessons 1–6. Lessons 1, 2 and 4 were already there; Lessons 3, 5 and 6 are added in this change. Lesson 6 uses the Practical Family Money video. Lesson 3 does not yet have a reviewed script file in the repo; the Library still opens the markdown and the video.
+- In the same update, the public lesson videos page lists Lessons 1–6, with the Lesson 6 title “Practical family money: spend, save, and share” and the Three Jars Week end card as the picture. The Library title for Lesson 6 comes from the pack heading: “Practical family money: saving, spending, and basic value.”
+
 **Nov 30, 2026: learner portal, lessons and safety updates**
 
 - Learner portal: a Lesson Library with an Ask the tutor box (What is Money 1, 2 and 4). The Institute library layout and a grouped six-group sidebar are now on by default (`AUBIE_PORTAL_LIBRARY_LAYOUT` and `AUBIE_PORTAL_GROUPED_NAV=0` turn them off). A walkable campus map prototype was added. The long-running portal now reloads stale modules, so updates show up without a restart.

@@ -1,4 +1,4 @@
-"""Lesson Library catalog: exactly the three phase-1 lessons, files present, learner-safe sections only."""
+"""Lesson Library catalog: What is Money lessons 1–6, files present, learner-safe sections only."""
 
 import re
 from pathlib import Path
@@ -7,15 +7,15 @@ import pytest
 
 import lesson_library as ll
 
-IDS = ["what-is-money-01", "what-is-money-02", "what-is-money-04"]
+IDS = ["what-is-money-01", "what-is-money-02", "what-is-money-03", "what-is-money-04", "what-is-money-05", "what-is-money-06"]
 _NAMES = ("Mat" + "thew", "Gab" + "riela", "Van" + "horn")      # built from pieces: no personal names are spelled out in this repo
 LESSON2_SOURCE = Path.home() / "m_hub" / "institute" / "lessons" / "lesson-02-cash-flow" / "lesson-02-cash-flow.md"
 
 
-def test_catalog_lists_exactly_the_three_phase1_lessons():
+def test_catalog_lists_what_is_money_lessons_1_through_6():
     lessons = ll.catalog()
     assert [lesson.id for lesson in lessons] == IDS
-    assert [lesson.number for lesson in lessons] == [1, 2, 4]                 # Lesson 3 waits for its video
+    assert [lesson.number for lesson in lessons] == [1, 2, 3, 4, 5, 6]
     assert {lesson.series for lesson in lessons} == {"What is Money"}
 
 
@@ -23,7 +23,10 @@ def test_each_lesson_has_markdown_and_a_real_video_in_the_worktree():
     for lesson in ll.catalog():
         assert lesson.md_path.is_file() and lesson.md_path.stat().st_size > 5000
         assert lesson.video_path.is_file() and lesson.video_path.suffix == ".mp4" and lesson.video_path.stat().st_size > 1_000_000
-        assert lesson.script_path is not None and lesson.script_path.is_file()
+        if lesson.id == "what-is-money-03":
+            assert lesson.script_path is None   # no reviewed script file is in the repo yet
+        else:
+            assert lesson.script_path is not None and lesson.script_path.is_file()
         assert ll.ROOT in lesson.md_path.parents and ll.ROOT in lesson.video_path.parents      # inside the repo, not ~/m_hub
 
 
@@ -31,8 +34,14 @@ def test_titles_ids_and_age_bands_come_from_the_lesson_files():
     by_id = {lesson.id: lesson for lesson in ll.catalog()}
     assert by_id["what-is-money-01"].title.startswith("What money is")
     assert by_id["what-is-money-02"].title.startswith("Cash flow")
+    assert by_id["what-is-money-03"].title.startswith("History of money")
     assert by_id["what-is-money-04"].title.startswith("Sound vs unsound money")
+    assert by_id["what-is-money-05"].title.startswith("Why Bitcoin is interesting")
+    assert by_id["what-is-money-06"].title.startswith("Practical family money")
     assert "ages 5–10" in by_id["what-is-money-01"].younger and "ages 11–12" in by_id["what-is-money-01"].older
+    assert "ages 5–10" in by_id["what-is-money-03"].younger and "ages 6–12" in by_id["what-is-money-03"].older
+    assert "ages 6–11" in by_id["what-is-money-05"].younger and "teens and adults" in by_id["what-is-money-05"].older
+    assert "ages 5–11" in by_id["what-is-money-06"].younger and "ages 11–18" in by_id["what-is-money-06"].older
     for lesson in by_id.values():
         assert lesson.younger and lesson.older
         assert not re.search(r"(?i)\b(k[–-]5|grade|school|class|teacher|student|degree)\b", lesson.label + lesson.age_text)
@@ -57,7 +66,7 @@ def test_missing_markdown_or_video_fails_loudly(tmp_path):
     with pytest.raises(ll.LessonLibraryError, match="lesson-01-final.mp4"):
         ll.catalog(tmp_path)
     with pytest.raises(ll.LessonLibraryError, match="unknown lesson id"):
-        ll.get("what-is-money-03")
+        ll.get("what-is-money-99")
 
 
 @pytest.mark.parametrize("lesson_id", IDS)
@@ -71,7 +80,8 @@ def test_learner_text_has_kid_and_adult_layers_and_no_internal_material(lesson_i
         assert internal not in shown, internal
     assert not re.search(r"\*\*A[123]\.\*\*", shown)                    # the check-question answers never reach the tutor
     assert "Answer key" not in shown and "## Practice problems" not in shown
-    assert "Bitcoin" not in shown                                        # these three lessons never teach it
+    if lesson_id != "what-is-money-05":
+        assert "Bitcoin" not in shown                                    # Lesson 5 is the Bitcoin lesson
 
 
 def test_tutor_context_adds_goals_mistakes_and_questions_but_reading_does_not():
