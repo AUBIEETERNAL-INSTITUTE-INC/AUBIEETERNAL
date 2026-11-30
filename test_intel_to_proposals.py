@@ -1,8 +1,13 @@
 """Standalone check (no Ollama, no network, temp dirs only): the Sunday follow-up turns a new
 school-report page into ONE pending proposal with sources, files an #institute idea, skips
 near-duplicates, retries when the model is down. Run: python3 test_intel_to_proposals.py"""
-import json, sys, tempfile, shutil
+import json, os, sys, tempfile, shutil
 from pathlib import Path
+# Hermetic data folder: the modules below create folders under $AUBIE_MNT_1 when they
+# are imported (default /mnt/data, which does not exist on the rig). Point it at a temp
+# folder so the test never needs, or touches, the real data folder.
+_DATA_TMP = Path(tempfile.mkdtemp(prefix="aubie-mnt-"))
+os.environ["AUBIE_MNT_1"] = str(_DATA_TMP)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import intel_to_proposals as itp, curriculum_autogen as ca, curriculum_proposals as cp, idea_inbox as ii, curriculum
 fails = 0
@@ -44,3 +49,5 @@ check("ideas.md got 3 #institute lines with URLs", ii.DOORS["institute"].read_te
 check("business door untouched", not ii.DOORS["business"].exists())
 check("second run is a no-op", itp.run()["reason"] == "already processed")
 print(f"\n{fails} failures")
+shutil.rmtree(_DATA_TMP, ignore_errors=True); shutil.rmtree(tmp, ignore_errors=True)
+sys.exit(1 if fails else 0)
