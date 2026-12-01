@@ -1,0 +1,96 @@
+"""Lesson Library catalog: What is Money lessons 1–6, files present, learner-safe sections only."""
+
+import re
+from pathlib import Path
+
+import pytest
+
+import lesson_library as ll
+
+IDS = ["what-is-money-01", "what-is-money-02", "what-is-money-03", "what-is-money-04", "what-is-money-05", "what-is-money-06"]
+_NAMES = ("Mat" + "thew", "Gab" + "riela", "Van" + "horn")      # built from pieces: no personal names are spelled out in this repo
+LESSON2_SOURCE = Path.home() / "m_hub" / "institute" / "lessons" / "lesson-02-cash-flow" / "lesson-02-cash-flow.md"
+
+
+def test_catalog_lists_what_is_money_lessons_1_through_6():
+    lessons = ll.catalog()
+    assert [lesson.id for lesson in lessons] == IDS
+    assert [lesson.number for lesson in lessons] == [1, 2, 3, 4, 5, 6]
+    assert {lesson.series for lesson in lessons} == {"What is Money"}
+
+
+def test_each_lesson_has_markdown_and_a_real_video_in_the_worktree():
+    for lesson in ll.catalog():
+        assert lesson.md_path.is_file() and lesson.md_path.stat().st_size > 5000
+        assert lesson.video_path.is_file() and lesson.video_path.suffix == ".mp4" and lesson.video_path.stat().st_size > 1_000_000
+        if lesson.id == "what-is-money-03":
+            assert lesson.script_path is None   # no reviewed script file is in the repo yet
+        else:
+            assert lesson.script_path is not None and lesson.script_path.is_file()
+        assert ll.ROOT in lesson.md_path.parents and ll.ROOT in lesson.video_path.parents      # inside the repo, not ~/m_hub
+
+
+def test_titles_ids_and_age_bands_come_from_the_lesson_files():
+    by_id = {lesson.id: lesson for lesson in ll.catalog()}
+    assert by_id["what-is-money-01"].title.startswith("What money is")
+    assert by_id["what-is-money-02"].title.startswith("Cash flow")
+    assert by_id["what-is-money-03"].title.startswith("History of money")
+    assert by_id["what-is-money-04"].title.startswith("Sound vs unsound money")
+    assert by_id["what-is-money-05"].title.startswith("Why Bitcoin is interesting")
+    assert by_id["what-is-money-06"].title.startswith("Practical family money")
+    assert "ages 5–10" in by_id["what-is-money-01"].younger and "ages 11–12" in by_id["what-is-money-01"].older
+    assert "ages 5–10" in by_id["what-is-money-03"].younger and "ages 6–12" in by_id["what-is-money-03"].older
+    assert "ages 6–11" in by_id["what-is-money-05"].younger and "teens and adults" in by_id["what-is-money-05"].older
+    assert "ages 5–11" in by_id["what-is-money-06"].younger and "ages 11–18" in by_id["what-is-money-06"].older
+    for lesson in by_id.values():
+        assert lesson.younger and lesson.older
+        assert not re.search(r"(?i)\b(k[–-]5|grade|school|class|teacher|student|degree)\b", lesson.label + lesson.age_text)
+
+
+def test_age_filter():
+    lessons = ll.catalog()
+    assert ll.FILTERS == ("All", "Younger learners", "Older stretch notes")
+    assert [x.id for x in ll.filter_lessons(lessons, "All")] == IDS
+    assert [x.id for x in ll.filter_lessons(lessons, "Younger learners")] == IDS
+    assert [x.id for x in ll.filter_lessons(lessons, "Older stretch notes")] == IDS
+    only_younger = [ll.Lesson(**{**l.__dict__, "older": ""}) for l in lessons]
+    assert ll.filter_lessons(only_younger, "Older stretch notes") == []
+
+
+def test_missing_markdown_or_video_fails_loudly(tmp_path):
+    with pytest.raises(ll.LessonLibraryError, match="missing"):
+        ll.catalog(tmp_path)
+    (tmp_path / "lessons" / "what-is-money").mkdir(parents=True)
+    src = ll.catalog()[0]
+    (tmp_path / src.md_path.relative_to(ll.ROOT)).write_text(src.md_path.read_text())
+    with pytest.raises(ll.LessonLibraryError, match="lesson-01-final.mp4"):
+        ll.catalog(tmp_path)
+    with pytest.raises(ll.LessonLibraryError, match="unknown lesson id"):
+        ll.get("what-is-money-99")
+
+
+@pytest.mark.parametrize("lesson_id", IDS)
+def test_learner_text_has_kid_and_adult_layers_and_no_internal_material(lesson_id):
+    s = ll.sections(ll.get(lesson_id))
+    assert s.kid.startswith("## For younger learners") and s.adult.startswith("## For the grown-up guide")
+    assert len(s.kid) > 1500 and len(s.adult) > 4000 and s.reflection and s.activity
+    shown = s.reading + "\n" + s.tutor_context
+    for internal in (*_NAMES, "DRAFT ONLY", "Do not post", "Suggested XP", "Social drafts", "Video hand-off",
+                     "Studio", "[VERIFY", "Weekly routine", "Mark Complete", "Coherence notes", "Commercial-separation"):
+        assert internal not in shown, internal
+    assert not re.search(r"\*\*A[123]\.\*\*", shown)                    # the check-question answers never reach the tutor
+    assert "Answer key" not in shown and "## Practice problems" not in shown
+    if lesson_id != "what-is-money-05":
+        assert "Bitcoin" not in shown                                    # Lesson 5 is the Bitcoin lesson
+
+
+def test_tutor_context_adds_goals_mistakes_and_questions_but_reading_does_not():
+    s = ll.sections(ll.get("what-is-money-01"))
+    assert "## Learning goals" in s.tutor_context and "## Common mistakes" in s.tutor_context and "## Check for understanding" in s.tutor_context
+    assert "**Q1.**" in s.tutor_context
+    assert "## Learning goals" not in s.reading
+
+
+@pytest.mark.skipif(not LESSON2_SOURCE.exists(), reason="the m_hub source of Lesson 2 is not on this machine")
+def test_lesson_two_was_copied_unchanged():
+    assert ll.get("what-is-money-02").md_path.read_bytes() == LESSON2_SOURCE.read_bytes()

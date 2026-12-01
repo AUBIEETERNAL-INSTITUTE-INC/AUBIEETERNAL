@@ -1,0 +1,58 @@
+{
+ "lesson_id": "what-is-money-02",
+ "lesson_md": "lessons/what-is-money/lesson-02-cash-flow.md",
+ "steps": [
+  {
+   "id": "q-positive", "kind": "quiz", "xp": 5,
+   "prompt": "If more tokens come in than go out, what kind of flow is it?",
+   "choices": ["Positive", "Negative", "Even"],
+   "answer": 0,
+   "why": "More in than out means the flow is positive, and the jar grows.",
+   "hint": "Think of the bathtub. If the tap runs faster than the drain, does the water go up or down?",
+   "source": ["If more tokens come in than go out, the flow is **positive**. The jar grows."]
+  },
+  {
+   "id": "q-even-week", "kind": "quiz", "xp": 5,
+   "prompt": "Maya takes in 10 tokens. She spends 7, saves 2, and gives 1. Is her spend-now flow positive, negative, or even?",
+   "choices": ["Positive", "Negative", "Even"],
+   "answer": 2,
+   "why": "Everything going out adds up first, then you compare it with the 10 that came in. The saved tokens still belong to the family.",
+   "hint": "First add up everything that left the spend-now jar: spending, saving, and giving. Then compare that total with what came in.",
+   "never_say": ["equals 0", "= 0", "is zero", "10 - 10"],
+   "source": ["Maya takes in 10 tokens. She spends 7, saves 2, and gives 1. Is her spend-now flow positive, negative, or even?"]
+  },
+  {
+   "id": "m-bathtub", "kind": "match", "xp": 10,
+   "prompt": "Match each part of the bathtub picture to what it stands for.",
+   "pairs": [["The tap", "Money in"], ["The drain", "Money out"], ["The water in the tub", "What you have right now"]],
+   "hint": "Water comes into a tub from one place and leaves through another. Which one is like tokens arriving?",
+   "source": ["The **tap** is money in.", "The **drain** is money out.", "The **water in the tub** is what you have right now."]
+  },
+  {
+   "id": "m-money-out", "kind": "match", "xp": 10,
+   "prompt": "Match each choice from Maya's week to the kind of money out it is.",
+   "pairs": [["Cups and lemons for the stand", "Spending"], ["Tokens moved to her save-for-later jar", "Saving"], ["A token for the family's sharing jar", "Giving"]],
+   "hint": "Spending gets something now. Saving keeps tokens for later. Giving passes tokens along to help someone.",
+   "source": ["Cups and lemons (spending to run the stand)", "Moved to her save-for-later jar", "Given to the family’s sharing jar"]
+  },
+  {
+   "id": "ch-week-flow", "kind": "challenge", "xp": 15,
+   "prompt": "Mini challenge: work out Maya's weekly flow in Python, with pretend tokens.",
+   "hint": "Make the two boxes first. Then make a third box that holds the first one minus the second one, and print it.",
+   "source": ["Spend-now jar at week’s end: 10 − 8 = **2**.", "cash flow = money in − money out"],
+   "exercise": {
+    "id": "ch-week-flow",
+    "concept": "cash flow = money in minus money out",
+    "title": "Maya's week",
+    "prompt": "Maya took in 10 pretend tokens and 8 left her spend-now jar. Make money_in hold 10 and money_out hold 8. Then make flow hold money_in minus money_out, and print flow. The screen should show 2.",
+    "starter": "# 1. money_in holds 10\n# 2. money_out holds 8\n# 3. flow holds money_in minus money_out\n# 4. print flow\n",
+    "solution": "money_in = 10\nmoney_out = 8\nflow = money_in - money_out\nprint(flow)\n",
+    "tests": [
+     {"id": "shows-2", "kind": "stdout", "expect": "2", "feedback": "The screen should show 2. Did you print flow at the end?"},
+     {"id": "flow-box", "kind": "call", "call": "flow", "expect": 2, "feedback": "After your code runs, the box called flow should hold 2."},
+     {"id": "in-box", "kind": "call", "call": "money_in", "expect": 10, "feedback": "The box called money_in should hold 10."}
+    ]
+   }
+  }
+ ]
+}

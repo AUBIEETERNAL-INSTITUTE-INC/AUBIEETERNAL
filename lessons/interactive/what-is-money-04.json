@@ -1,0 +1,39 @@
+{
+ "lesson_id": "what-is-money-04",
+ "lesson_md": "lessons/what-is-money/lesson-04-sound-vs-unsound-money.md",
+ "steps": [
+  {
+   "id": "q-sound", "kind": "quiz", "xp": 5,
+   "prompt": "In this lesson, what is sound money?",
+   "choices": ["Money that keeps doing its three jobs well, because people can trust how much of it there is and the rules", "Whatever kind of money you already like best", "Only money made of metal"],
+   "answer": 0,
+   "why": "Sound and unsound are test results, not team names. Sound money keeps doing its jobs well, especially saving for later.",
+   "hint": "The lesson says sound and unsound are test results, not team names. Which choice describes a test result?",
+   "source": ["**Sound money** is money that keeps doing its three jobs well", "sound and unsound are test results, not team names."]
+  },
+  {
+   "id": "q-later-jar", "kind": "quiz", "xp": 5,
+   "prompt": "Maya has 5 notes in her Later jar. Lemonade goes from 1 note a cup to 2 notes a cup. What can her 5 notes buy now?",
+   "choices": ["5 cups", "2 cups, with 1 note left over", "10 cups"],
+   "answer": 1,
+   "why": "At 2 notes a cup, 2 cups use 4 notes and 1 note is left. The jar shrank in what it could buy, even though Maya did not spend.",
+   "hint": "Count in twos: how many groups of 2 notes fit inside 5 notes? Is anything left?",
+   "never_say": ["2 cups", "two cups", "1 note left"],
+   "source": ["Those 5 notes now buy only **2 cups**, with **1 note** left over", "Lemonade goes from 1 note a cup to 2 notes a cup."]
+  },
+  {
+   "id": "m-scorecard", "kind": "match", "xp": 10,
+   "prompt": "Match each problem to the scorecard check it fails.",
+   "pairs": [["A cup of leftover lemonade spoils", "Does it last?"], ["It is one big lump, so you cannot make change", "Can it be divided?"], ["Anyone can make a copy that looks the same", "Is it hard to fake?"], ["New notes appear much faster than things to buy", "Can people trust the supply and the rules?"]],
+   "hint": "Read the four-check scorecard again. Each problem uses a word that points at one check: spoils, change, copy, new notes.",
+   "source": ["**Does it last?** A cup of leftover lemonade spoils.", "**Can it be divided?** Can you make change, or is it one big lump?", "**Is it hard to fake?** If anyone can make a copy that looks the same", "**Can people trust the supply and the rules?**"]
+  },
+  {
+   "id": "s-extra-notes", "kind": "sort", "xp": 10,
+   "prompt": "Tap the steps of the extra-notes story in the order they happen.",
+   "order": ["Maya saves 5 notes while lemonade is 1 note a cup", "The vault keeper writes 10 more notes", "The family posts a new price of 2 notes a cup", "Maya's 5 notes now buy fewer cups"],
+   "hint": "The price changed because of something the vault keeper did. Which came first, the new notes or the new price?",
+   "source": ["Maya has **5 notes** in her Later jar.", "Then the vault keeper writes **10 more notes**", "The family posts a new lemonade price: **2 notes** a cup."]
+  }
+ ]
+}

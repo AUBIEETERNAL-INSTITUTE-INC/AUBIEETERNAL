@@ -1,0 +1,85 @@
+{
+  "_how_to_add": "Standing rule (30 Nov 2026): every lesson posted to Facebook, Instagram, or WhatsApp also goes on this public page and into the portal Lesson Library. To add one to the public page, append an object to 'lessons' or 'more_reels' (id, tag, title, video, poster, summary, try_it, optional orientation), then from the repo root run: python3 scripts/build_lesson_videos_page.py — and commit the JSON, any new files under videos/, the regenerated aubie_ai_video.html, and the script if you changed it. Only include a video after it is confirmed posted (or marked final and approved for posting). Use learners-and-families wording, pretend tokens only, no investment advice, and no Bitcoin overclaims. The portal Lesson Library is a separate change on its own branch after that checkout is recovered; use the same id and title there.",
+  "page": {
+    "title": "AUBIEETERNAL Institute – Lesson Videos",
+    "description": "Family Co-Learning videos from AUBIEETERNAL Institute. Watch together, then try it together.",
+    "canonical": "https://video.aubieeternal-institute.org/",
+    "heading": "🦅 AUBIEETERNAL Institute",
+    "subhead": "Family Co-Learning videos. Watch together, then try it together.",
+    "more_heading": "More family reels"
+  },
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "tag": "What is Money · Lesson 1",
+      "title": "What money is and why people use it",
+      "video": "videos/lesson-01-what-is-money/lesson-01-final.mp4",
+      "poster": "videos/lesson-01-what-is-money/thumb-1.png",
+      "orientation": "landscape",
+      "summary": "Why lemonade won't buy stickers, and how money's three jobs fix that: paying for things, comparing prices, and saving for later.",
+      "try_it": "Set up a pretend-token Swap Market at home. No real money needed."
+    },
+    {
+      "id": "lesson-02",
+      "tag": "What is Money · Lesson 2",
+      "title": "Cash flow: money in and money out",
+      "video": "videos/lesson-02-cash-flow/lesson-02-final.mp4",
+      "poster": "videos/lesson-02-cash-flow/thumb-1.png",
+      "orientation": "landscape",
+      "summary": "The lemonade stand earned 10 pretend tokens, then 12 went out and the jar was empty. Cash flow is money in minus money out over a week or a month — when more comes in than goes out, the jar grows.",
+      "try_it": "Keep a one-week token chart at home, sorting pretend tokens into earning, gifts, spending, saving, and giving. No real money needed."
+    },
+    {
+      "id": "lesson-03",
+      "tag": "What is Money · Lesson 3",
+      "title": "History of money",
+      "video": "videos/lesson-03-history-of-money/lesson-03-final-1080x1920.mp4",
+      "poster": "videos/lesson-03-history-of-money/poster.png",
+      "orientation": "portrait",
+      "summary": "Shells. Stone wheels. Gold coins. Paper receipts. People have paid each other with all of them. Money has taken many shapes, but the jobs it does stay the same.",
+      "try_it": "Try a Money Through Time market at home with pretend tokens only. No real money needed."
+    },
+    {
+      "id": "lesson-04",
+      "tag": "What is Money · Lesson 4",
+      "title": "Sound vs unsound money",
+      "video": "videos/lesson-04-sound-vs-unsound-money/lesson-04-final-1080x1920.mp4",
+      "poster": "videos/lesson-04-sound-vs-unsound-money/cover-1080x1920.png",
+      "orientation": "portrait",
+      "summary": "Maya's lemonade costs 1 pretend note. Then the note keeper makes 10 more notes, and the same lemonade costs 2. Sound money keeps doing its jobs — paying, comparing, and saving for later — when people can trust how much of it there is. No investment advice.",
+      "try_it": "Try the Sound or Unsound game at home. Pretend tokens only. No real money needed."
+    },
+    {
+      "id": "lesson-05",
+      "tag": "What is Money · Lesson 5",
+      "title": "The Shared Notebook Game",
+      "video": "videos/lesson-05-why-bitcoin-is-interesting/lesson-05-final-1080x1920.mp4",
+      "poster": "videos/lesson-05-why-bitcoin-is-interesting/poster.png",
+      "orientation": "portrait",
+      "summary": "Try the Shared Notebook Game. Everyone keeps a matching copy of a notebook, announces each trade, and marks it with a key card. Then see what happens if someone adds extra tokens, spends one token twice, or turns a key card face down.",
+      "try_it": "Play the Shared Notebook Game at home, about 15 to 20 minutes, with pretend tokens only. No real money needed."
+    },
+    {
+      "id": "lesson-06",
+      "tag": "What is Money · Lesson 6",
+      "title": "Practical family money: spend, save, and share",
+      "video": "videos/lesson-06-practical-family-money/lesson-06-final-1080x1920.mp4",
+      "poster": "videos/lesson-06-practical-family-money/poster.png",
+      "orientation": "portrait",
+      "summary": "Maya gets 10 pretend tokens a week. A snack costs 2. A kite costs 24. She plans first: 5 tokens to Spend, 4 to Later, and 1 to Share. Four tokens a week, for six weeks, is 24 — and she still has tokens to spend. Price is not the same as value. Ask: do I need it, or want it? And what do I give up?",
+      "try_it": "Try the Three Jars Week at home, about 20 to 25 minutes, with pretend tokens only. No real money needed."
+    }
+  ],
+  "more_reels": [
+    {
+      "id": "one-job-one-yes",
+      "tag": "Family reel",
+      "title": "One Job, One Yes",
+      "video": "videos/one-job-one-yes/one-job-one-yes-final-1080x1920.mp4",
+      "poster": "videos/one-job-one-yes/poster.png",
+      "orientation": "portrait",
+      "summary": "Four plates on the table, and no forks. When everyone does every job, something gets missed. Give each person one job, and let a parent or caregiver say yes when the table is ready.",
+      "try_it": "Set the table this way at your next meal: one person has plates, one has cups, one has forks, one has napkins. A parent or caregiver looks it over and says yes when it's ready."
+    }
+  ]
+}

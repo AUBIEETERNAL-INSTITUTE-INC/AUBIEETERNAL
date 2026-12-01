@@ -1,0 +1,137 @@
+{
+ "lessons": {
+  "what-is-money-01": "lessons/what-is-money/lesson-01-what-money-is.md",
+  "what-is-money-02": "lessons/what-is-money/lesson-02-cash-flow.md",
+  "what-is-money-04": "lessons/what-is-money/lesson-04-sound-vs-unsound-money.md",
+  "intro-python-01": "lessons/intro-python/lesson-01-first-python-program.md",
+  "digital-safety-meta-apps": "lessons/digital-safety/lesson-meta-apps-safety-and-privacy.md"
+ },
+ "words": [
+  {
+   "word": "durable",
+   "lesson": "what-is-money-01",
+   "clue": "It does not spoil or fall apart easily.",
+   "source": "**Durable:** it does not spoil or fall apart easily."
+  },
+  {
+   "word": "portable",
+   "lesson": "what-is-money-01",
+   "clue": "You can carry it.",
+   "source": "**Portable:** you can carry it."
+  },
+  {
+   "word": "divisible",
+   "lesson": "what-is-money-01",
+   "clue": "You can split it into smaller amounts, like making change.",
+   "source": "**Divisible:** you can split it into smaller amounts (like making change)."
+  },
+  {
+   "word": "scarce",
+   "lesson": "what-is-money-01",
+   "clue": "There is not an endless pile of it.",
+   "source": "**Scarce:** there is not an endless pile of it"
+  },
+  {
+   "word": "barter",
+   "lesson": "what-is-money-01",
+   "clue": "Trading one thing for another thing, with no money.",
+   "source": "Think about a trade with no money at all."
+  },
+  {
+   "word": "price",
+   "lesson": "what-is-money-01",
+   "clue": "It lets you compare things: this costs 2, that costs 8.",
+   "source": "Prices let you compare things"
+  },
+  {
+   "word": "income",
+   "lesson": "what-is-money-02",
+   "clue": "A grown-up word for money in.",
+   "source": "Grown-ups often call money in *income*."
+  },
+  {
+   "word": "saving",
+   "lesson": "what-is-money-02",
+   "clue": "Moving tokens into a later-use jar. They are still yours.",
+   "source": "**Saving:** you move tokens into a later-use jar."
+  },
+  {
+   "word": "giving",
+   "lesson": "what-is-money-02",
+   "clue": "Passing tokens along to help someone.",
+   "source": "**Giving:** you pass tokens along to help someone"
+  },
+  {
+   "word": "spending",
+   "lesson": "what-is-money-02",
+   "clue": "Using tokens to get something now.",
+   "source": "**Spending:** you use tokens to get something now"
+  },
+  {
+   "word": "tap",
+   "lesson": "what-is-money-02",
+   "clue": "In the bathtub picture, this is money in.",
+   "source": "The **tap** is money in."
+  },
+  {
+   "word": "drain",
+   "lesson": "what-is-money-02",
+   "clue": "In the bathtub picture, this is money out.",
+   "source": "The **drain** is money out."
+  },
+  {
+   "word": "inflation",
+   "lesson": "what-is-money-04",
+   "clue": "A general rise in prices.",
+   "source": "Grown-ups call a general rise in prices **inflation**."
+  },
+  {
+   "word": "scorecard",
+   "lesson": "what-is-money-04",
+   "clue": "Four checks you can use on any kind of money.",
+   "source": "A simple four-check scorecard (use it on any kind of money)"
+  },
+  {
+   "word": "supply",
+   "lesson": "what-is-money-04",
+   "clue": "How much of the money there is.",
+   "source": "Can people trust the supply and the rules?"
+  },
+  {
+   "word": "print",
+   "lesson": "intro-python-01",
+   "clue": "The Python word that shows something on the screen.",
+   "source": "The word `print` tells Python to show something on the screen."
+  },
+  {
+   "word": "variable",
+   "lesson": "intro-python-01",
+   "clue": "A name that holds a value, like a labeled box.",
+   "source": "A variable is a name that holds a value, like a labeled box."
+  },
+  {
+   "word": "function",
+   "lesson": "intro-python-01",
+   "clue": "A small helper with a name.",
+   "source": "A function is a small helper with a name."
+  },
+  {
+   "word": "pause",
+   "lesson": "digital-safety-meta-apps",
+   "clue": "The habit of stopping before clicking or sharing.",
+   "source": "**Pause Before Clicking or Sharing.**"
+  },
+  {
+   "word": "scam",
+   "lesson": "digital-safety-meta-apps",
+   "clue": "A trick that can arrive from a fake account or a taken-over account.",
+   "source": "A scam can still arrive from a person, a fake account, or even a friend's account that was taken over."
+  },
+  {
+   "word": "settings",
+   "lesson": "digital-safety-meta-apps",
+   "clue": "These can drift after app updates, so check them again.",
+   "source": "Settings drift after updates."
+  }
+ ]
+}

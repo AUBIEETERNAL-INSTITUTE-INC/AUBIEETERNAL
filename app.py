@@ -965,6 +965,29 @@ with st.sidebar:
 
     st.markdown("---")
 
+    # A long-running portal can still hold older copies of these local modules after an update. Reload them once
+    # so the passcode lock never runs half-old (old plaintext logins stop at once; nothing is written).
+    import importlib as _il_mods, portal_nav as _pn_mod, family_profiles as _fp_mod
+    if not hasattr(_pn_mod, "try_unlock_admin"):
+        _il_mods.reload(_pn_mod)
+    if not hasattr(_fp_mod, "verify_grownup"):
+        _il_mods.reload(_fp_mod)
+    from portal_nav import try_unlock_admin as _pnav_gate_unlock  # grown-up passcode gate for Admin view
+    # The portal re-reads app.py every run but keeps other modules. After a layout merge, a stale
+    # lesson_library_ui would hide the new list, and a stale portal_layout would keep the old DEFAULT_ON.
+    import sys as _sys_mods
+    _ll_live = _sys_mods.modules.get("lesson_library_ui")
+    if _ll_live is not None and not hasattr(_ll_live, "_render_list_layout"):
+        _il_mods.reload(_ll_live)
+    _pl_live = _sys_mods.modules.get("portal_layout")
+    if _pl_live is not None:
+        from pathlib import Path as _pl_guard_path
+        try:
+            _pl_disk = _pl_guard_path(_pl_live.__file__).stat().st_mtime
+        except (OSError, TypeError, AttributeError):
+            _pl_disk = None
+        if _pl_disk is not None and getattr(_pl_live, "_aubie_disk_mtime", None) != _pl_disk:
+            _il_mods.reload(_pl_live)
     # ── Categorized Navigation ────────────────────────────────────────────────
     # Family-facing nav is always shown. Builder / jargon tabs live under
     # "Behind the scenes" and only appear when Admin view is on (default off).
@@ -990,6 +1013,7 @@ with st.sidebar:
         "🎮 Games": [
             "🃏 Flash Cards",
             "🌊 Cash Flow Quest",
+            "🎲 Family Games",
             "🦅 Sovereign Life",
             "💰 Sovereign Cashflow",
             "🔧 Sovereign Builder",
@@ -998,6 +1022,7 @@ with st.sidebar:
             "🔮 Oracle",
         ],
         "👨‍👩‍👧 Family": [
+            "📖 Lesson Library",
             "🥽 Family Co-Learning",
             "🧬 Family Lattice",
             "👨‍👩‍👧 Parent Guide",
@@ -1005,8 +1030,6 @@ with st.sidebar:
             "📈 Parent Dashboard",
             "👵 Grandparent Wisdom",
             "👑 Family Dynasty",
-            "💬 Family Messaging",
-            "👥 Family Groups",
         ],
         "📚 Grokipedia": [
             "📚 Grokipedia",
@@ -1018,6 +1041,9 @@ with st.sidebar:
 
     _NAV_BEHIND = {
         "🛠️ Behind the scenes": [
+            # Grown-up only: messaging between families (Nostr). Kid view cannot open these (see portal_nav).
+            "💬 Family Messaging",
+            "👥 Family Groups",
             # Models & labs
             "🤖 AI Models",
             "🧠 Memory Palace",
@@ -1065,43 +1091,41 @@ with st.sidebar:
         ],
     }
 
-    # Admin view toggle — default off; persist on this computer
-    from pathlib import Path as _NavPath
-    _ADMIN_PREFS = _NavPath(f"{_AUBIE_MNT_1}/portal_ui_prefs.json")
+    # Admin view — grown-ups only. Off by default, kept for this browser session only (never read from or
+    # written to any prefs file), and unlocked with the grown-up (operator) passcode, checked against its hash.
     if "admin_view" not in st.session_state:
-        _av = False
-        try:
-            if _ADMIN_PREFS.exists():
-                _av = bool(json.loads(_ADMIN_PREFS.read_text()).get("admin_view", False))
-        except Exception:
-            _av = False
-        st.session_state.admin_view = _av
-
+        st.session_state.admin_view = False
     _admin_on = st.checkbox(
         "Admin view",
         value=bool(st.session_state.admin_view),
-        help="Show builder and technical tabs under Behind the scenes. Off by default for families.",
+        help="Grown-ups only: shows builder and technical tabs. Needs the grown-up passcode each visit.",
         key="admin_view_checkbox",
     )
-    if _admin_on != bool(st.session_state.admin_view):
-        st.session_state.admin_view = _admin_on
-        try:
-            _ADMIN_PREFS.parent.mkdir(parents=True, exist_ok=True)
-            _prev = {}
-            if _ADMIN_PREFS.exists():
-                try:
-                    _prev = json.loads(_ADMIN_PREFS.read_text())
-                except Exception:
-                    _prev = {}
-            _prev["admin_view"] = bool(_admin_on)
-            _ADMIN_PREFS.write_text(json.dumps(_prev, indent=2))
-        except Exception:
-            pass
+    if not _admin_on and st.session_state.admin_view:
+        st.session_state.admin_view = False
         st.rerun()
+    if _admin_on and not st.session_state.admin_view:
+        _gp = st.text_input("Grown-up passcode", type="password", key="admin_view_passcode")
+        if st.button("Unlock Admin view", key="admin_view_unlock"):
+            from family_profiles import verify_grownup as _verify_grownup
+            if _pnav_gate_unlock(st.session_state, _gp, _verify_grownup):
+                st.rerun()
+            st.error("That passcode did not unlock Admin view.")
 
+    try:                                    # the Family Games menu entry follows the lesson-interactive flag
+        import lesson_interactive as _li_flag
+        _fg_on = _li_flag.enabled()
+    except Exception:
+        _fg_on = False
+    if not _fg_on:
+        _NAV_FAMILY["🎮 Games"] = [t for t in _NAV_FAMILY["🎮 Games"] if "Family Games" not in t]
     _NAV_CATEGORIES = dict(_NAV_FAMILY)
     if st.session_state.admin_view:
         _NAV_CATEGORIES.update(_NAV_BEHIND)
+    import portal_nav as _pnav  # campus prototype: grouped sidebar, flag AUBIE_PORTAL_GROUPED_NAV (default off)
+    _pnav_on = _pnav.grouped_nav_enabled()
+    if _pnav_on:
+        _NAV_CATEGORIES = _pnav.grouped_categories(_NAV_FAMILY, _NAV_BEHIND if st.session_state.admin_view else None)
 
     # Expand/collapse state per category
     if "nav_open" not in st.session_state:
@@ -1137,6 +1161,8 @@ with st.sidebar:
                     _label = "💬 Ask Aubie"
                 elif _cat.startswith("🆘") and _tab_name == "Parent Guide":
                     _label = "🆘 Getting help"
+                if _pnav_on:
+                    _label = _pnav.friendly_label(_tab)
                 _is_active_tab = (_active_now in _tab or _tab_name in _active_now)
                 _btn_style = "primary" if _is_active_tab else "secondary"
                 if st.button(
@@ -1154,7 +1180,12 @@ with st.sidebar:
         st.rerun()
 
 # ── Hero Header ───────────────────────────────────────────────────────────────
-st.markdown(f'''
+import portal_layout as _playout
+if _playout.enabled():
+    _playout.inject_chrome_css()
+    _playout.render_chrome()
+else:
+    st.markdown(f'''
 <div class="hero">
   <div class="hero-title">AUBIEETERNAL</div>
   <div class="hero-sub">Sovereign · Local-First · Hyperlattice · Powered by Local SI</div>
@@ -1168,7 +1199,7 @@ memories = len(load_memory_palace())
 badges = len(st.session_state.badges)
 stamps = len(load_runes())
 
-if q == 0 and xp == 0 and memories == 0 and badges == 0 and stamps == 0:
+if _playout.enabled() or (q == 0 and xp == 0 and memories == 0 and badges == 0 and stamps == 0):
     pass
 else:
     c1, c2, c3, c4, c5 = st.columns(5)
@@ -1187,6 +1218,29 @@ else:
 st.markdown("<br>", unsafe_allow_html=True)
 
 active = st.session_state.active_tab
+import portal_nav as _pnav_gate  # grown-up gate: family messaging pages need Admin view (also blocks ?tab= links)
+if _pnav_gate.grownup_only(active) and not st.session_state.get("admin_view"):
+    st.info("This page is for grown-ups. A grown-up can turn on Admin view in the sidebar to open it.")
+    active = _pnav_gate.BLOCKED_ROUTE
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TAB: LESSON LIBRARY (separate module; app.py stays thin)
+# ══════════════════════════════════════════════════════════════════════════════
+if "Lesson Library" in active:
+    try:
+        # Later tabs prepend another repo path to sys.path. Load this app's Lesson Library, not that one.
+        import sys as _ll_sys
+        from pathlib import Path as _ll_path
+        _ll_dir = _ll_path(__file__).resolve().parent
+        if str(_ll_dir) not in _ll_sys.path:
+            _ll_sys.path.insert(0, str(_ll_dir))
+        _ll_mod = _ll_sys.modules.get("lesson_library_ui")
+        if _ll_mod is not None and _ll_path(getattr(_ll_mod, "__file__", "")).resolve().parent != _ll_dir:
+            del _ll_sys.modules["lesson_library_ui"]
+        import lesson_library_ui
+        lesson_library_ui.render(active)
+    except Exception:
+        st.error("The Lesson Library is not available right now. Please try again later.")
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB: ORACLE (Chat)
@@ -2895,8 +2949,10 @@ elif "Provenance" in active:
     st.success("All on-chain assets are now publicly documented in PROVENANCE.md")
 
 # ── Footer ────────────────────────────────────────────────────────────────────
-st.markdown("<br><br>", unsafe_allow_html=True)
-st.markdown('''
+# Hidden when the library layout is on: family pages use the Institute footer instead.
+if not _playout.enabled():
+    st.markdown("<br><br>", unsafe_allow_html=True)
+    st.markdown('''
 <div style="text-align:center;font-family:Share Tech Mono,monospace;font-size:0.7rem;color:#223344;letter-spacing:0.2em;">
 AUBIEETERNAL · SOVEREIGN · LOCAL-FIRST · HUMAN + GROK + ON-CHAIN FOREVER
 </div>
@@ -7636,6 +7692,18 @@ if "Cash Flow Quest" in active:
         import traceback; st.code(traceback.format_exc())
 
 
+if "Family Games" in active:
+    try:
+        import family_games_ui
+        family_games_ui.render(active)
+    except Exception:
+        st.error("Family Games are not available right now. Please try again later.")
+
+if active == "Campus Map" and _pnav.grouped_nav_enabled():  # campus prototype (walkable map page)
+    import campus_ui
+    campus_ui.render()
+
+
 if "Sovereign Life" in active:
     try:
         from sovereign_life_game import render_sovereign_life as _rsl
@@ -10936,7 +11004,13 @@ if "Grokipedia" in active and "Epistemic" not in active:
 # Designed for: kids in orphanages, families with no prior tech education,
 # anyone on any device. Works with NO glasses, NO hardware, NO prior knowledge.
 # ══════════════════════════════════════════════════════════════════════════════
-if "Welcome" in active:
+if "Welcome" in active and _playout.enabled():
+    _playout.inject_page_css()
+    _playout.render_home()
+    with st.expander("Sign in or create your family"):
+        _family_login_block()
+
+if "Welcome" in active and not _playout.enabled():
     # Clean, warm, large-text welcome — no jargon
     st.markdown("""
     <style>

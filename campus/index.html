@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AUBIEETERNAL Institute Campus (prototype)</title>
+<style>
+  :root{--bg:#14202b;--card:#1d2c3a;--ink:#eef3f8;--mute:#a7b6c6;--accent:#f7a21b;--ok:#3ccf7e;--soon:#7d8ea3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px}
+  h1{font-size:18px;margin:0}
+  .sp{flex:1}
+  .hint{color:var(--mute);font-size:13px}
+  #wrap{position:relative;margin:0 14px;border-radius:12px;overflow:hidden;background:#24452f}
+  canvas{display:block;width:100%;height:min(62vh,560px);touch-action:none;cursor:pointer}
+  #door{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--card);border:2px solid var(--accent);
+        border-radius:12px;padding:10px 14px;display:none;max-width:92%;box-shadow:0 6px 24px #0008}
+  #door h2{margin:0 0 4px;font-size:17px}
+  #door p{margin:0 0 8px;color:var(--mute);font-size:14px}
+  a.go,button{background:var(--accent);color:#231600;border:0;border-radius:8px;padding:7px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+  button.ghost{background:#2b3d4f;color:var(--ink)}
+  .sw{width:26px;height:26px;border-radius:50%;border:2px solid #0006;padding:0}
+  .sw[aria-pressed="true"]{outline:3px solid var(--accent)}
+  #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:12px 14px 20px;margin:0;list-style:none}
+  #list li{background:var(--card);border-radius:10px;padding:10px 12px}
+  #list b{font-size:15px}
+  .tag{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+  .tag.ready{background:var(--ok);color:#06210f}.tag.starting{background:var(--accent);color:#231600}.tag.soon{background:var(--soon);color:#0d1520}
+  #list p{margin:4px 0 8px;color:var(--mute);font-size:13px}
+  @media (prefers-reduced-motion: reduce){canvas{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🦅 Institute Campus</h1>
+  <span class="hint">Walk with the arrow keys or W A S D, or tap where to go. Walk up to a door and press Enter.</span>
+  <span class="sp"></span>
+  <button class="ghost" id="zoom" aria-pressed="false">🗺️ Whole map</button>
+  <span class="hint">Avatar colour:</span>
+  <span id="swatches" role="group" aria-label="Avatar colour"></span>
+</header>
+<div id="wrap">
+  <canvas id="world" width="1200" height="560" aria-label="Campus map. Use the list of buildings below if you prefer buttons." role="img"></canvas>
+  <div id="door" role="dialog" aria-live="polite"><h2 id="dTitle"></h2><p id="dText"></p><a class="go" id="dGo" href="#">Go inside</a></div>
+</div>
+<ul id="list" aria-label="Buildings"></ul>
+
+<!-- Building data: id, name, emoji, the portal page it opens (tab), where it sits (x, y, w, h in world units),
+     wall colour, status (ready / starting / soon) and one plain line about what is inside. -->
+<script type="application/json" id="campus-buildings">
+[
+ {"id":"admissions","name":"Admissions","emoji":"📝","tab":"Welcome","x":700,"y":820,"w":200,"h":120,"color":"#5a7fa8","status":"starting",
+  "about":"Sign up, make your avatar, pick what you share, and send a note if something looks broken."},
+ {"id":"math","name":"Math Hall","emoji":"➗","tab":"Curriculum Map","x":200,"y":520,"w":180,"h":120,"color":"#3f7fbf","status":"starting",
+  "about":"The Math Hall track: groups of ten, the number line and fair shares, plus Core Math Skills. Find it on the Learning Map.","track":"math-hall"},
+ {"id":"science","name":"Science Lab","emoji":"🔬","tab":"Curriculum Map","x":200,"y":250,"w":180,"h":120,"color":"#3c9a7a","status":"soon",
+  "about":"Wonder and Simulation lessons for now. Science lessons are planned."},
+ {"id":"reading","name":"Reading Room","emoji":"📖","tab":"Lesson Library","x":470,"y":120,"w":180,"h":120,"color":"#a4673a","status":"starting",
+  "about":"Read and Write lessons, plus the Lesson Library."},
+ {"id":"writing","name":"Writing Studio","emoji":"✍️","tab":"Curriculum Map","x":950,"y":120,"w":180,"h":120,"color":"#8a5aa8","status":"starting",
+  "about":"Read and Write lessons for now. More writing practice is planned."},
+ {"id":"history","name":"History House","emoji":"🏺","tab":"Curriculum Map","x":1220,"y":250,"w":180,"h":120,"color":"#9a7a3c","status":"soon",
+  "about":"Coming soon. History lessons still need to be written."},
+ {"id":"sovereign","name":"Sovereign Hall","emoji":"🦅","tab":"Lesson Library","x":700,"y":60,"w":200,"h":140,"color":"#a8473f","status":"ready",
+  "about":"Being self-sovereign: What is Money, Digital Safety, and owning your own learning. Pretend tokens only."},
+ {"id":"games","name":"Games Arcade","emoji":"🎮","tab":"Family Games","x":1220,"y":520,"w":180,"h":120,"color":"#c0562b","status":"ready",
+  "about":"Cash Flow Quest and the Family Games, all in one place."},
+ {"id":"family","name":"Family Hall","emoji":"🎭","tab":"Parent Dashboard","x":1150,"y":800,"w":200,"h":120,"color":"#4f6d7a","status":"soon",
+  "about":"Opt-in only. Share wins with family you invite, after a grown-up says yes."},
+ {"id":"askaubie","name":"Ask Aubie","emoji":"💬","tab":"Oracle","x":740,"y":470,"w":120,"h":80,"color":"#2f6f8f","status":"ready",
+  "about":"Ask a question and get help from the local tutor."}
+]
+</script>
+
+<script>
+"use strict";
+window.CAMPUS_EMBED = /*EMBED*/false;
+(function () {
+  const W = 1600, H = 1000;                       // world size
+  const B = JSON.parse(document.getElementById("campus-buildings").textContent);
+  const cv = document.getElementById("world"), ctx = cv.getContext("2d");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const qs = new URLSearchParams(location.search);
+  let base = qs.get("portal") || "/";
+  if (!base.startsWith("/") || base.startsWith("//")) base = "/";   // same site only
+  const hrefFor = b => base + "?tab=" + encodeURIComponent(b.tab);
+  const target = window.CAMPUS_EMBED ? "_blank" : "_self";
+
+  // ---- avatar (colour saved on this device only) ----
+  const COLOURS = ["#f7a21b", "#3ccf7e", "#4aa3ff", "#e0568c", "#9b6fc4", "#eeeeee"];
+  let shirt = COLOURS[0];
+  try { const s = localStorage.getItem("aubie-campus-avatar"); if (COLOURS.includes(s)) shirt = s; } catch (e) {}
+  const sw = document.getElementById("swatches");
+  COLOURS.forEach(c => {
+    const b = document.createElement("button"); b.className = "sw"; b.style.background = c; b.title = "Avatar colour";
+    b.setAttribute("aria-label", "Avatar colour " + c); b.setAttribute("aria-pressed", String(c === shirt));
+    b.onclick = () => { shirt = c; try { localStorage.setItem("aubie-campus-avatar", c); } catch (e) {}
+      sw.querySelectorAll(".sw").forEach(x => x.setAttribute("aria-pressed", String(x === b))); };
+    sw.append(b);
+  });
+
+  const me = { x: 800, y: 966, tx: null, ty: null, path: [], face: 1, phase: 0, moving: false };
+  // Tap-to-walk finds a way around buildings: a small grid search (20-unit cells), then the avatar follows it.
+  const G = 20, GW = Math.ceil(W / G), GH = Math.ceil(H / G);
+  function walkTo(x, y) {
+    const cell = (px, py) => [Math.max(0, Math.min(GW - 1, Math.floor(px / G))), Math.max(0, Math.min(GH - 1, Math.floor(py / G)))];
+    const free = (i, j) => !blocked(i * G + G / 2, j * G + G / 2);
+    const [si, sj] = cell(me.x, me.y), [ei, ej] = cell(x, y);
+    const prev = new Map(), key = (i, j) => j * GW + i, q = [[si, sj]]; prev.set(key(si, sj), null);
+    let found = false;
+    while (q.length) {
+      const [i, j] = q.shift(); if (i === ei && j === ej) { found = true; break; }
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const ni = i + di, nj = j + dj; if (ni < 0 || nj < 0 || ni >= GW || nj >= GH || prev.has(key(ni, nj)) || !free(ni, nj)) continue;
+        if (di && dj && (!free(i + di, j) || !free(i, j + dj))) continue;      // no corner cutting
+        prev.set(key(ni, nj), [i, j]); q.push([ni, nj]);
+      }
+    }
+    if (!found) { me.path = []; me.tx = null; return; }
+    const pts = []; for (let c = [ei, ej]; c; c = prev.get(key(c[0], c[1]))) pts.unshift([c[0] * G + G / 2, c[1] * G + G / 2]);
+    pts[pts.length - 1] = [x, y]; pts.shift();
+    me.path = pts.filter((p, k) => k % 3 === 2 || k === pts.length - 1);      // every third cell is smooth enough
+    if (me.path.length) [me.tx, me.ty] = me.path.shift(); else me.tx = null;
+  }
+  const keys = {};
+  addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d"].includes(k)) { keys[k] = true; me.tx = null; me.path = []; e.preventDefault(); }
+    if ((k === "enter" || k === "e") && near) { openBuilding(near); }
+  });
+  addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
+
+  // ---- camera ----
+  let cam = { x: 0, y: 0, s: 1 }, overview = false;
+  function fit() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    cam.s = overview ? Math.min(cv.width / W, cv.height / H) : Math.max(cv.width / W, cv.height / H) * 1.25;
+  }
+  addEventListener("resize", fit); fit();
+  const zb = document.getElementById("zoom");
+  zb.onclick = () => { overview = !overview; zb.setAttribute("aria-pressed", String(overview)); zb.textContent = overview ? "🔍 Follow me" : "🗺️ Whole map"; fit(); };
+  cv.addEventListener("pointerdown", e => {
+    const r = cv.getBoundingClientRect(), dpr = cv.width / r.width;
+    const x = (e.clientX - r.left) * dpr / cam.s + cam.x, y = (e.clientY - r.top) * dpr / cam.s + cam.y;
+    const hit = B.find(b => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h);
+    if (hit) walkTo(hit.x + hit.w / 2, hit.y + hit.h + 26); else walkTo(x, y);
+  });
+
+  // ---- world helpers ----
+  const door = b => ({ x: b.x + b.w / 2, y: b.y + b.h + 4 });
+  const blocked = (x, y) => x < 20 || y < 20 || x > W - 20 || y > H - 20 ||
+    B.some(b => x > b.x - 10 && x < b.x + b.w + 10 && y > b.y - 4 && y < b.y + b.h + 8);
+  let seed = 20261129; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const trees = []; for (let i = 0; i < 70; i++) { const x = rnd() * W, y = rnd() * H; if (!blocked(x, y) && Math.hypot(x - 800, y - 510) > 190) trees.push({ x, y, r: 12 + rnd() * 10 }); }
+
+  // ---- door card ----
+  let near = null;
+  const card = document.getElementById("door"), dT = document.getElementById("dTitle"), dX = document.getElementById("dText"), dGo = document.getElementById("dGo");
+  dGo.target = target;
+  function showCard(b) {
+    if (near === b) return; near = b;
+    if (!b) { card.style.display = "none"; return; }
+    dT.textContent = b.emoji + " " + b.name; dX.textContent = b.about; dGo.href = hrefFor(b);
+    dGo.textContent = b.status === "soon" ? "Peek inside (coming soon)" : "Go inside";
+    card.style.display = "block";
+  }
+  function openBuilding(b) { window.open(hrefFor(b), target); }
+
+  // ---- building list (keyboard and screen-reader friendly) ----
+  const TAGS = { ready: ["ready", "Open"], starting: ["starting", "Starting"], soon: ["soon", "Coming soon"] };
+  const list = document.getElementById("list");
+  B.forEach(b => {
+    const li = document.createElement("li"), t = TAGS[b.status] || TAGS.soon;
+    const h = document.createElement("b"); h.textContent = b.emoji + " " + b.name;
+    const tag = document.createElement("span"); tag.className = "tag " + t[0]; tag.textContent = t[1];
+    const p = document.createElement("p"); p.textContent = b.about;
+    const walk = document.createElement("button"); walk.className = "ghost"; walk.textContent = "Walk there";
+    walk.onclick = () => { const d = door(b); walkTo(d.x, d.y + 22); cv.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); };
+    const go = document.createElement("a"); go.className = "go"; go.textContent = "Open"; go.href = hrefFor(b); go.target = target;
+    h.append(tag); li.append(h, p, walk, document.createTextNode(" "), go); list.append(li);
+  });
+
+  // ---- drawing ----
+  function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f)))); return "rgb(" + c.join(",") + ")"; }
+  function drawGround() {
+    ctx.fillStyle = "#2f5a3b"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#cdbb93"; ctx.lineCap = "round"; ctx.lineWidth = 34;
+    B.forEach(b => { const d = door(b); ctx.beginPath(); ctx.moveTo(d.x, d.y + 10); ctx.lineTo(d.x, (d.y + 510) / 2 + 20); ctx.lineTo(800, 510); ctx.stroke(); });
+    ctx.fillStyle = "#d8c8a0"; ctx.beginPath(); ctx.arc(800, 510, 150, 0, 7); ctx.fill();          // plaza
+    ctx.fillStyle = "#3f86b5"; ctx.beginPath(); ctx.arc(800, 640, 34, 0, 7); ctx.fill();           // pond
+    trees.forEach(t => { ctx.fillStyle = "#00000033"; ctx.beginPath(); ctx.ellipse(t.x + 4, t.y + t.r * .8, t.r, t.r * .45, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = "#24703f"; ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, 7); ctx.fill();
+      ctx.fillStyle = "#3a9a58"; ctx.beginPath(); ctx.arc(t.x - t.r * .3, t.y - t.r * .3, t.r * .55, 0, 7); ctx.fill(); });
+  }
+  function drawBuilding(b, t) {
+    const depth = 26, roof = b.id === "sovereign" ? 46 : 30;
+    ctx.fillStyle = "#00000040"; ctx.fillRect(b.x + 8, b.y + b.h - 6, b.w, 16);                     // shadow
+    ctx.fillStyle = shade(b.color, 1.25); ctx.fillRect(b.x, b.y, b.w, depth);                     // top face
+    ctx.fillStyle = b.color; ctx.fillRect(b.x, b.y + depth, b.w, b.h - depth);                    // front wall
+    ctx.fillStyle = shade(b.color, .6); ctx.beginPath();                                          // roof
+    ctx.moveTo(b.x - 8, b.y + 2); ctx.lineTo(b.x + b.w / 2, b.y - roof); ctx.lineTo(b.x + b.w + 8, b.y + 2); ctx.closePath(); ctx.fill();
+    const lit = b.status === "soon" ? "#33414f" : (Math.sin(t / 900 + b.x) > -.2 ? "#ffe9a6" : "#f3d27a");
+    for (let i = 0; i < 3; i++) { ctx.fillStyle = lit; ctx.fillRect(b.x + 16 + i * (b.w - 32) / 3, b.y + depth + 12, (b.w - 32) / 3 - 10, 20); }
+    ctx.fillStyle = "#1c1410"; ctx.fillRect(b.x + b.w / 2 - 13, b.y + b.h - 36, 26, 36);          // door
+    ctx.font = "28px system-ui"; ctx.textAlign = "center"; ctx.fillText(b.emoji, b.x + b.w / 2, b.y + depth - 2);
+    ctx.font = "700 17px system-ui"; ctx.fillStyle = "#0009"; ctx.fillText(b.name, b.x + b.w / 2 + 1, b.y + b.h + 25);
+    ctx.fillStyle = "#fff"; ctx.fillText(b.name, b.x + b.w / 2, b.y + b.h + 24);
+    if (b.status === "soon") { ctx.font = "700 12px system-ui"; ctx.fillStyle = "#cfd8e3"; ctx.fillText("coming soon", b.x + b.w / 2, b.y + b.h + 40); }
+  }
+  function drawAvatar(t) {
+    const { x, y, face } = me, sw = me.moving && !reduce ? Math.sin(me.phase) * 7 : 0;
+    ctx.save(); ctx.translate(x, y); ctx.scale(face, 1);
+    ctx.fillStyle = "#0005"; ctx.beginPath(); ctx.ellipse(0, 2, 13, 5, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#263a52"; ctx.lineWidth = 6; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-3, -16); ctx.lineTo(-3 + sw, 0); ctx.moveTo(3, -16); ctx.lineTo(3 - sw, 0); ctx.stroke();   // legs
+    ctx.fillStyle = shirt; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-9, -38, 18, 24, 5) : ctx.rect(-9, -38, 18, 24); ctx.fill();
+    ctx.strokeStyle = "#f1cba2"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-8, -34); ctx.lineTo(-11 - sw * .6, -20); ctx.moveTo(8, -34); ctx.lineTo(11 + sw * .6, -20); ctx.stroke();   // arms
+    ctx.fillStyle = "#f1cba2"; ctx.beginPath(); ctx.arc(0, -47, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = "#3a2a1a"; ctx.beginPath(); ctx.arc(0, -50, 10, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = "#222"; ctx.beginPath(); ctx.arc(4, -47, 1.6, 0, 7); ctx.fill();
+    ctx.restore();
+    ctx.font = "700 13px system-ui"; ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.fillText("You", x, y - 64);
+  }
+
+  // ---- loop ----
+  let prev = performance.now();
+  function tick(now) {
+    const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    let vx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);
+    let vy = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
+    if (!vx && !vy && me.tx !== null) { const dx = me.tx - me.x, dy = me.ty - me.y, d = Math.hypot(dx, dy); if (d < 4) { me.tx = null; if (me.path.length) [me.tx, me.ty] = me.path.shift(); } else { vx = dx / d; vy = dy / d; } }
+    const len = Math.hypot(vx, vy) || 1, sp = 230 * dt;
+    me.moving = !!(vx || vy);
+    if (me.moving) {
+      const nx = me.x + vx / len * sp, ny = me.y + vy / len * sp;
+      const okx = !blocked(nx, me.y); if (okx) me.x = nx;
+      const oky = !blocked(me.x, ny); if (oky) me.y = ny;
+      if (!okx && !oky) { me.tx = null; me.path = []; }          // truly stuck: stop
+      if (Math.abs(vx) > .1) me.face = vx < 0 ? -1 : 1; me.phase += dt * 12;
+    }
+    showCard(B.find(b => { const d = door(b); return Math.abs(me.x - d.x) < 40 && me.y - d.y > -2 && me.y - d.y < 60; }) || null);
+    const vw = cv.width / cam.s, vh = cv.height / cam.s;          // centre the map when the view is bigger than it
+    cam.x = vw >= W ? (W - vw) / 2 : Math.max(0, Math.min(W - vw, me.x - vw / 2));
+    cam.y = vh >= H ? (H - vh) / 2 : Math.max(0, Math.min(H - vh, me.y - vh / 2));
+    ctx.setTransform(cam.s, 0, 0, cam.s, -cam.x * cam.s, -cam.y * cam.s);
+    drawGround();
+    [...B].sort((a, b) => a.y - b.y).forEach(b => { if (b.y + b.h < me.y) drawBuilding(b, now); });
+    drawAvatar(now);
+    B.forEach(b => { if (b.y + b.h >= me.y) drawBuilding(b, now); });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

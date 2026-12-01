@@ -1,0 +1,40 @@
+{
+ "lesson_id": "digital-safety-meta-apps",
+ "lesson_md": "lessons/digital-safety/lesson-meta-apps-safety-and-privacy.md",
+ "steps": [
+  {
+   "id": "q-rush-message", "kind": "quiz", "xp": 5,
+   "prompt": "A message says \"Click now or your account will be closed.\" What is the first thing to do?",
+   "choices": ["Stop, and show it to a grown-up in the family before tapping anything", "Click the link quickly so the account stays open", "Reply with your password so they can check"],
+   "answer": 0,
+   "why": "When a message rushes you or asks for a password, the first move is to stop and check the story another way.",
+   "hint": "Think about the Pause Before Clicking or Sharing habit. What is the very first move it names?",
+   "source": ["If a message says \"Click now or your account will be closed,\" what is the first thing you do?", "If a message rushes you, asks for a password, a PIN, or money, or tells you to move the conversation off the app, stop."]
+  },
+  {
+   "id": "q-disappearing", "kind": "quiz", "xp": 5,
+   "prompt": "A disappearing WhatsApp message is turned on for 7 days. Which sentence is true?",
+   "choices": ["No one can ever keep a copy", "A copy can still be left in some cases, such as a forward to a chat without disappearing messages, or a backup made before the message disappeared", "WhatsApp staff can read the message because disappearing mode turns encryption off"],
+   "answer": 1,
+   "why": "A forwarded message will not disappear in a chat that has the feature off, and a backup taken before it disappears can keep it. Encryption stays on.",
+   "hint": "What happens to a message that gets forwarded to a chat where disappearing messages are off?",
+   "source": ["A disappearing WhatsApp message is turned on for 7 days.", "a forwarded disappearing message will not disappear in a chat that has the feature off"]
+  },
+  {
+   "id": "m-four-habits", "kind": "match", "xp": 10,
+   "prompt": "Match each family habit to what it means.",
+   "pairs": [["Lock the Door", "Turn on the extra sign-in step"], ["Check Who Can See and Reach You", "Decide who can see your posts and who can message you"], ["Pause Before Clicking or Sharing", "Stop when a message rushes you or asks for a password"], ["Keep Family Ground Rules Open", "Write a short list of rules the family can keep"]],
+   "hint": "Read the four habits in the overview. Each habit's name gives a clue: a lock, who can see, a pause, and rules.",
+   "source": ["**Lock the Door.** Turn on the extra sign-in step", "**Check Who Can See and Reach You.** Decide who can see your posts", "**Pause Before Clicking or Sharing.**", "**Keep Family Ground Rules Open.** Write a short list you can actually keep"]
+  },
+  {
+   "id": "q-message-request", "kind": "quiz", "xp": 5,
+   "prompt": "On Messenger, what happens if you reply to a message request?",
+   "choices": ["Nothing changes, it stays a request", "You are connected with the sender, and what they sent is revealed", "The sender is blocked"],
+   "answer": 1,
+   "why": "Replying connects you with the sender and reveals what they sent. You do not have to reply.",
+   "hint": "The lesson says a new request is a request, not a conversation you already accepted. What would replying change?",
+   "source": ["if you reply to a message request, you are connected with the sender and any content they sent you is revealed", "You do not have to reply."]
+  }
+ ]
+}

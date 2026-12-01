@@ -38,12 +38,12 @@ FAMILIES_DIR.mkdir(parents=True, exist_ok=True)
 FAMILY_REGISTRY_PATH = DATA_DIR / "family_registry.json"
 FAMILY_REGISTRY: dict = {}
 
-# Legacy plaintext passcodes for the 5 original demo accounts ONLY - kept
-# exactly as they always were (deliberately not retrofitted to hashing,
-# since they're trivial "alpha"/"alpha" demo credentials to begin with, not
-# real secrets). Any REAL family created via create_family() below gets a
-# properly hashed passcode in _PASSCODE_HASHES instead - never plaintext.
-PASSCODES: dict = {}
+# Passcodes are NEVER kept in this repository or in the registry file. Only salted
+# PBKDF2-HMAC-SHA256 hashes are stored, in a private file outside the repo
+# (chmod 600, folder chmod 700). AUBIE_FAMILY_PASSCODES_FILE overrides the path.
+# The old plaintext demo passcodes were removed and rotated on 2026-11-29.
+PASSCODE_FILE = Path(os.environ.get("AUBIE_FAMILY_PASSCODES_FILE")
+                     or (Path.home() / ".config" / "aubie" / "family_passcodes.json"))
 _PASSCODE_HASHES: dict = {}   # family_id -> {"salt": hex, "hash": hex} (PBKDF2-HMAC-SHA256)
 
 # What ships as demo accounts on a machine that already has real usage
@@ -104,14 +104,35 @@ _LEGACY_DEMO_REGISTRY = {
         "is_operator":  True,
     },
 }
-_LEGACY_DEMO_PASSCODES: dict = {}  # removed 2026-11: the old demo codes were revoked; families use hashed passcodes
+
+
+def _load_passcode_hashes() -> dict:
+    """Hashes from the private passcode file. Missing or broken file -> no logins (never a fallback)."""
+    try:
+        data = json.loads(Path(PASSCODE_FILE).read_text(encoding="utf-8"))
+        hashes = data.get("hashes", {}) if isinstance(data, dict) else {}
+        return {fid: {"salt": e["salt"], "hash": e["hash"]} for fid, e in hashes.items()
+                if isinstance(e, dict) and isinstance(e.get("salt"), str) and isinstance(e.get("hash"), str)}
+    except Exception:
+        return {}
+
+
+def _save_passcode_hashes() -> None:
+    """Atomic write of the hashes only, folder 700, file 600."""
+    path = Path(PASSCODE_FILE)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    os.chmod(path.parent, 0o700)
+    tmp = path.with_name(path.name + ".tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        json.dump({"version": 1, "hashes": _PASSCODE_HASHES}, fh, indent=2)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)
 
 
 def _save_registry() -> None:
-    FAMILY_REGISTRY_PATH.write_text(json.dumps(
-        {"families": FAMILY_REGISTRY, "passcodes": PASSCODES,
-         "passcode_hashes": _PASSCODE_HASHES}, indent=2,
-    ))
+    """Profiles only. Passcodes (plaintext or hashed) are never written to the registry."""
+    FAMILY_REGISTRY_PATH.write_text(json.dumps({"families": FAMILY_REGISTRY}, indent=2))
 
 
 def _load_registry() -> None:
@@ -119,20 +140,27 @@ def _load_registry() -> None:
     exists; otherwise seeds from the legacy demo accounts ONLY if this
     machine already has real usage under those IDs (protects THIS
     instance's existing families), else starts genuinely empty."""
+    _PASSCODE_HASHES.update(_load_passcode_hashes())
     if FAMILY_REGISTRY_PATH.exists():
         try:
             data = json.loads(FAMILY_REGISTRY_PATH.read_text())
             FAMILY_REGISTRY.update(data.get("families", {}))
-            PASSCODES.update(data.get("passcodes", {}))
-            _PASSCODE_HASHES.update(data.get("passcode_hashes", {}))
+            # Old registries also held passcodes. Hashes move to the private file; plaintext
+            # entries are dropped (those passcodes were rotated) and the registry is rewritten clean.
+            old_hashes = data.get("passcode_hashes") or {}
+            if old_hashes or data.get("passcodes"):
+                for fid, entry in old_hashes.items():
+                    _PASSCODE_HASHES.setdefault(fid, entry)
+                if old_hashes:
+                    _save_passcode_hashes()
+                _save_registry()
             return
         except Exception:
             pass  # corrupt file - fall through and re-seed/start fresh below
 
     existing_usage = any((FAMILIES_DIR / f"{fid}.json").exists() for fid in _LEGACY_DEMO_REGISTRY)
     if existing_usage:
-        FAMILY_REGISTRY.update(_LEGACY_DEMO_REGISTRY)
-        PASSCODES.update(_LEGACY_DEMO_PASSCODES)
+        FAMILY_REGISTRY.update(_LEGACY_DEMO_REGISTRY)   # profiles only; no passcodes
     _save_registry()
 
 
@@ -143,8 +171,22 @@ def _hash_passcode(passcode: str, salt_hex: str | None = None) -> tuple[str, str
 
 
 def _verify_passcode(passcode: str, salt_hex: str, hash_hex: str) -> bool:
-    _, computed = _hash_passcode(passcode, salt_hex)
+    try:
+        _, computed = _hash_passcode(passcode, salt_hex)
+    except (ValueError, TypeError):
+        return False
     return hmac.compare_digest(computed, hash_hex)
+
+
+def normalize_passcode(code: str) -> str:
+    """Typing-friendly form: lowercase, no spaces or dashes."""
+    return re.sub(r"[\s-]+", "", (code or "").lower())
+
+
+def verify_grownup(code: str) -> bool:
+    """True only for a grown-up (operator) family's passcode, checked against its hash."""
+    fam = FamilyAuth().authenticate(code or "")
+    return bool(fam and fam.get("is_operator"))
 
 
 _load_registry()
@@ -206,21 +248,15 @@ _PALETTE = [
 class FamilyAuth:
 
     def authenticate(self, code: str):
-        """Returns family dict or None. Checks real hashed passcodes
-        (self-created families) first, then falls back to the legacy
-        plaintext demo passcodes (REMOVED only)."""
-        code = code.strip()
+        """Returns family dict or None. Only salted hashes are checked; there is no plaintext fallback.
+        Rotated passcodes are hashed in a typing-friendly form (lowercase, no spaces or dashes)."""
+        code = (code or "").strip()
         if not code:
             return None
-
+        forms = {code, normalize_passcode(code)}
         for fid, entry in _PASSCODE_HASHES.items():
-            if fid in FAMILY_REGISTRY and _verify_passcode(code, entry["salt"], entry["hash"]):
+            if fid in FAMILY_REGISTRY and any(_verify_passcode(f, entry["salt"], entry["hash"]) for f in forms if f):
                 return FAMILY_REGISTRY[fid].copy()
-
-        fid = PASSCODES.get(code.lower())
-        if fid and fid in FAMILY_REGISTRY:
-            return FAMILY_REGISTRY[fid].copy()
-
         return None
 
     def login(self, code: str):
@@ -276,6 +312,7 @@ class FamilyAuth:
         }
         salt_hex, hash_hex = _hash_passcode(passcode)
         _PASSCODE_HASHES[family_id] = {"salt": salt_hex, "hash": hash_hex}
+        _save_passcode_hashes()
         FAMILY_REGISTRY[family_id] = entry  # mutate in place - see module docstring
         _save_registry()
         return entry.copy()
@@ -303,7 +340,7 @@ class FamilyAuth:
         if new_passcode:
             salt_hex, hash_hex = _hash_passcode(new_passcode)
             _PASSCODE_HASHES[family_id] = {"salt": salt_hex, "hash": hash_hex}
-            PASSCODES.pop(family_id, None)  # hashed version now takes precedence
+            _save_passcode_hashes()
 
         _save_registry()
         return True
