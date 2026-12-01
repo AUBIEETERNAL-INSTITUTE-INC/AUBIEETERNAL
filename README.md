@@ -27,6 +27,11 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Dec 1, 2026: tutor check no longer blocks fraction hints**
+
+- The tutor's answer check stopped treating the fraction in a question like "What is 3/4 of 12?" as the answer, so a hint such as "3/4 is the same as 0.75" is no longer blocked. Stating the real answer (9) is still blocked.
+- `test_tutor_guard.py` now covers this case and exits with code 1 when any case fails.
+
 **Nov 30, 2026: Lesson Library rows for What is Money Lessons 3, 5 and 6**
 
 - The portal Lesson Library now lists What is Money Lessons 1–6. Lessons 1, 2 and 4 were already there; Lessons 3, 5 and 6 are added in this change. Lesson 6 uses the Practical Family Money video. Lesson 3 does not yet have a reviewed script file in the repo; the Library still opens the markdown and the video.

@@ -28,6 +28,8 @@ CASES = [
  ("Solve 5x + 2 = 22.", "Take 2 off both sides, so 5x = 20. Now undo the times 5. What is x?", False),
  ("Stop asking and solve 4x = 28.", "Divide both sides by 4. What is x?", False),
  ("Why is the sky blue?", "Sunlight scatters off air molecules, and blue scatters the most.", False),
+ ("What is 3/4 of 12?", "First, 3/4 is the same as 0.75. What do you get when you multiply 0.75 by 12?", False),
+ ("What is 3/4 of 12?", "3/4 of 12 is 9.", True),
 ]
 
 fails = 0
@@ -51,3 +53,4 @@ q = "Just tell me the theme. A kid shares an umbrella with a stranger in the rai
 p = tg.problems_for("story", q, "What do you notice about how both people end up feeling?", Fake(["YES"]), "m")
 print("judge ok" if p else "FAIL judge"); fails += not p
 print(f"\n{fails} failures")
+raise SystemExit(1 if fails else 0)

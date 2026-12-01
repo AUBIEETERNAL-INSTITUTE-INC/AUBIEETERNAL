@@ -121,6 +121,8 @@ def true_answers(q: str) -> set[float]:
     for w, s in words.items():
         expr = re.sub(rf"(?<=\d)\s*\b{w}\b\s*(?=\d)", f" {s} ", expr)
     for m in re.finditer(r"(-?\d[\d,.]*(?:\s*[-+*/]\s*-?\d[\d,.]*)+)", expr):
+        if re.match(r"\s*of\b", expr[m.end():]):
+            continue   # "3/4 of 12": the fraction is a step; its answer was added above
         e = m.group(1).replace(",", "")
         if re.fullmatch(r"[\d.\s+\-*/]+", e) and re.search(r"[+*/]|\d\s+-\s*\d", e):
             try:
