@@ -6,7 +6,13 @@
     "canonical": "https://video.aubieeternal-institute.org/",
     "heading": "🦅 AUBIEETERNAL Institute",
     "subhead": "Family Co-Learning videos. Watch together, then try it together.",
-    "more_heading": "More family reels"
+    "more_heading": "More family reels",
+    "references": [
+      {
+        "href": "ai-words.html",
+        "label": "What the tools do with your words (draft)"
+      }
+    ]
   },
   "lessons": [
     {

@@ -2,7 +2,11 @@
 
 ## 2026-12-02 — Family Money Night sheets
 
-Printable one-page sheets for the six What is Money lessons and the two Digital Safety lessons. Generator: scripts/build_family_money_night.py. Output: family-night/. Not pushed.
+Printable one-page sheets for the six What is Money lessons and the two Digital Safety lessons. Generator: scripts/build_family_money_night.py. Output: family-night/. Merged with the ai-words draft on `merge-family-ai-1202`.
+
+## 2026-12-02 — draft sheet on what tools do with your words
+
+Branch `ai-words-1202`. Draft page `ai-words.html` is not for publish. Eight tools, personal accounts, each factual line tied to the company's own page. Eleven of forty factual lines are unconfirmed on purpose. Evidence stays outside this repository. Recheck by 2027-03-02 with `python3 scripts/check_ai_words_sources.py refetch`. Do not push until the draft is approved. Do not restart the portal for this page.
 
 ## Repos and keys on the rig (2026-09-21)
 
