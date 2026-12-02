@@ -27,6 +27,11 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Dec 1, 2026: What is Money Lessons 3 and 6 in the Family Co-Learning pack catalog**
+
+- The portal Lesson Library already listed What is Money Lessons 1–6. This change adds Lessons 3 and 6 to the Family Co-Learning pack catalog (`lesson_packs.py`), so they also show up on the Curriculum Map, in the family lesson tree, and in Family Co-Learning, like Lessons 1, 2, 4 and 5.
+- Lesson 3 uses the existing History of money pack and its 9:16 video. Lesson 6 uses the existing Practical family money pack and its 9:16 video. No new lesson text was written. Lesson 5 was already in this catalog.
+
 **Nov 30, 2026: Lesson Library rows for What is Money Lessons 3, 5 and 6**
 
 - The portal Lesson Library now lists What is Money Lessons 1–6. Lessons 1, 2 and 4 were already there; Lessons 3, 5 and 6 are added in this change. Lesson 6 uses the Practical Family Money video. Lesson 3 does not yet have a reviewed script file in the repo; the Library still opens the markdown and the video.

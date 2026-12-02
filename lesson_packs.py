@@ -69,6 +69,17 @@ CATALOG = [
                 ],
             },
             {
+                "key": "what-is-money-3",
+                "title": "What is Money — Lesson 3: History of money",
+                "age": "All ages",
+                "xp": 30,
+                "markdown": "what-is-money/lesson-03-history-of-money.md",
+                "allow_existing_pack": True,
+                "videos": [
+                    "lesson-03-history-of-money/lesson-03-final-1080x1920.mp4",
+                ],
+            },
+            {
                 "key": "what-is-money-4",
                 "title": "What is Money — Lesson 4: Sound vs unsound money",
                 "age": "All ages",
@@ -91,6 +102,17 @@ CATALOG = [
                 "videos": [
                     "lesson-05-why-bitcoin-is-interesting/lesson-05-final-1920x1080.mp4",
                     "lesson-05-why-bitcoin-is-interesting/lesson-05-final-1080x1920.mp4",
+                ],
+            },
+            {
+                "key": "what-is-money-6",
+                "title": "What is Money — Lesson 6: Practical family money",
+                "age": "All ages",
+                "xp": 30,
+                "markdown": "what-is-money/lesson-06-practical-family-money.md",
+                "allow_existing_pack": True,
+                "videos": [
+                    "lesson-06-practical-family-money/lesson-06-final-1080x1920.mp4",
                 ],
             },
         ],
