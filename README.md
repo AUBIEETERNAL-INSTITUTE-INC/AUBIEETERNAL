@@ -33,6 +33,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 - The portal Lesson Library already had this lesson as `digital-safety-meta-apps` (Digital Safety series, lesson 1), so no new Library row was needed. A test now checks that the Library lists it and that the page entry exists.
 - The lesson file's status header no longer says "DRAFT ONLY ... not yet placed in the live curriculum tree"; it now says the lesson is live. Not changed: no other lesson headers.
 
+**Dec 1, 2026: StartOS Sovereign Operator path removed from the Program Charter**
+
+- `AUBIEETERNAL_Program_Charter.md` Article IV no longer includes the StartOS Sovereign Operator learning path (37 lines removed, that section only). The charter now describes six learning paths, which matches its own heading ("Six Learning Paths"), `degrees.py` and this README.
+- Not changed: the "Bitcoin on StartOS" lessons in the Family HUD are not a learning path and were left alone. The charter had no other StartOS mentions.
+
 **Dec 1, 2026: StartOS Sovereign Operator learning path removed**
 
 - The StartOS Sovereign Operator learning path is removed from `degrees.py`, so the README now lists **six** learning paths, taken from that file (the earlier entry below said seven). The Learning Paths badge, the section heading, and the footer now say 6.
