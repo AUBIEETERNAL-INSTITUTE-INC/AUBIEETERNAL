@@ -242,7 +242,9 @@ def test_library_still_loads_and_paths_match_the_builder():
         assert ll.get(lesson_id).id == lesson_id
         assert (ROOT / rel).is_file()
         assert ll.family_night_path(lesson_id) == rel
+        assert ll.family_night_url(lesson_id) == "https://aubieeternal-institute.org/" + rel
     assert ll.family_night_path("intro-python-01") == ""
+    assert ll.family_night_url("intro-python-01") == ""
     index = (ROOT / "family-night" / "index.html").read_text(encoding="utf-8")
     assert "✓ Ready" in index
     assert not _BANNED.search(_visible(index))

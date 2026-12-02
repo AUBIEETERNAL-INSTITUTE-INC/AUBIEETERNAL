@@ -59,6 +59,9 @@ SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
 
+# Public site base, the same one CNAME, the page canonical links and the portal footer use.
+PUBLIC_BASE_URL = "https://aubieeternal-institute.org/"
+
 # Printable one-page sheets. Side data only: not a field on Lesson and not a new catalog row.
 FAMILY_NIGHT = {
     "what-is-money-01": "family-night/what-is-money-01.html",
@@ -218,6 +221,12 @@ def get(lesson_id: str, root: Path | None = None) -> Lesson:
 def family_night_path(lesson_id: str) -> str:
     """Relative path of the printable sheet, or empty when this lesson has none."""
     return FAMILY_NIGHT.get(lesson_id, "")
+
+
+def family_night_url(lesson_id: str) -> str:
+    """Absolute public URL of the sheet for the portal, which serves no static files. Empty when none."""
+    rel = FAMILY_NIGHT.get(lesson_id, "")
+    return PUBLIC_BASE_URL + rel if rel else ""
 
 
 def filter_lessons(lessons: list[Lesson], band: str) -> list[Lesson]:

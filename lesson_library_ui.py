@@ -115,7 +115,7 @@ def _render_list_layout(lessons: list[ll.Lesson]) -> None:
 
 
 def _render_reading(lesson: ll.Lesson) -> None:
-    href = ll.family_night_path(lesson.id)
+    href = ll.family_night_url(lesson.id)
     if href:
         st.markdown(f"[Print the Family Money Night sheet]({href})")
     parts = ll.sections(lesson)

@@ -30,7 +30,7 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 **Dec 2, 2026: Family Money Night sheets for the six money lessons and the two Digital Safety lessons**
 
 - Each of those lessons now has a one-page sheet to print: the big idea, three talking questions, a 10-minute activity with paper and household items, and one safety tip.
-- Open the list at `family-night/index.html`. The public lessons page and the portal Lesson Library both link to a sheet with the line "Print the Family Money Night sheet" when that lesson has one.
+- Open the list at `family-night/index.html`. The public lessons page and the portal Lesson Library both link to a sheet with the line "Print the Family Money Night sheet" when that lesson has one. The portal serves no static files, so its link is the full public address (`https://aubieeternal-institute.org/family-night/<sheet>.html`) and works once the sheets are published on the public site.
 - The words are reviewed in `lessons/family-night/overrides.json` and built by `scripts/build_family_money_night.py`. These are attachments, not new lessons.
 
 **Dec 2, 2026: Draft sheet, "What the tools do with your words"**
