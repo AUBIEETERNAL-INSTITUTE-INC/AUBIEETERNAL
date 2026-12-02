@@ -24,7 +24,7 @@ def check(label, cond):
     print(f"  {PASS if cond else FAIL} {label}")
 
 print("\n=== 1. Single source of truth ===")
-check("degrees.py defines 7 degrees", len(degrees.DEGREES) == 7)
+check("degrees.py defines 6 degrees", len(degrees.DEGREES) == 6)
 check("transcript_system uses the same list object",
       importlib.import_module("transcript_system").DEGREES is degrees.DEGREES)
 pr_reqs = importlib.import_module("peer_review_system").DEGREE_REVIEW_REQUIREMENTS

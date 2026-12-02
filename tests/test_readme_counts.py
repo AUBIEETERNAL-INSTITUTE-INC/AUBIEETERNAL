@@ -26,9 +26,11 @@ def test_curriculum_counts_in_body_match_the_code():
 
 
 def test_every_learning_path_is_listed_with_its_credits_and_coherence():
-    table = BODY.split("## 🎓 Seven Learning Paths")[1].split("### How completion records work today")[0]
+    table = BODY.split("## 🎓 Six Learning Paths")[1].split("### How completion records work today")[0]
     rows = [r for r in table.splitlines() if r.startswith("| ") and not r.startswith("| Learning Path")]
-    assert len(rows) == len(degrees.DEGREES) == 7
+    assert len(rows) == len(degrees.DEGREES) == 6
+    assert "startos_operator" not in {d["id"] for d in degrees.DEGREES}
+    assert "startos" not in table.lower(), "the dropped StartOS path must not be in the learning-path table"
     for d, row in zip(degrees.DEGREES, rows):
         assert d["name"] in row and f"| {d['credits']} | {d['coherence']:.2f} |" in row, d["id"]
 

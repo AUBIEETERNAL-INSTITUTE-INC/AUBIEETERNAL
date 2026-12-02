@@ -11800,7 +11800,7 @@ if "Peer Review" in active:
         _pr_content  = st.text_area("Full capstone content:", height=200, key="pr_content")
         _pr_degree   = st.selectbox("Learning path:", [
             "truth_architect", "master_epistemic_rigor", "eternal_founder",
-            "startos_operator", "sovereign_ai_researcher", "epistemic_civilization_builder"
+            "sovereign_ai_researcher", "epistemic_civilization_builder"
         ], key="pr_degree")
         _pr_name     = st.text_input("Your name:", key="pr_sname", value="Sovereign Student")
 

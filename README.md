@@ -7,7 +7,7 @@
 
 [![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-398-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Tracks](https://img.shields.io/badge/Curriculum%20Map%20tracks-14-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
-[![Learning Paths](https://img.shields.io/badge/Learning%20Paths-7-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Learning Paths](https://img.shields.io/badge/Learning%20Paths-6-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Reliability](https://img.shields.io/badge/Reliability-HermesBench%20Verified-00cfff?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![License](https://img.shields.io/badge/License-CC0%20Public%20Domain-orange?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 
@@ -15,7 +15,7 @@ No tuition. No paperwork. No gatekeepers. No special hardware.
 Your completion record is saved with a SHA-256 hash on your own computer. Putting that hash on the Bitcoin network is not live yet. The knowledge belongs to no one and cannot be erased.  
 **One $200 laptop. 30 children. A projector. Completely offline.**
 
-[Quick Start](#quick-start) · [Orphanages](#-for-orphanages) · [Learning Paths](#-seven-learning-paths) · [Curriculum](#-curriculum-counts-and-tracks) · [Tools](#-tools) · [Reliability](#-reliability) · [API](#-epistemic-commons-api)
+[Quick Start](#quick-start) · [Orphanages](#-for-orphanages) · [Learning Paths](#-six-learning-paths) · [Curriculum](#-curriculum-counts-and-tracks) · [Tools](#-tools) · [Reliability](#-reliability) · [API](#-epistemic-commons-api)
 
 > ⚠️ **Self-issued credential platform.** Not accredited by any Department of Education-recognized agency. Completions are self-issued and are not academic degrees. Bitcoin anchoring is not live (see Learning Paths below). AUBIEETERNAL Institute is not a college or university and does not grant degrees.
 
@@ -26,6 +26,12 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 ---
 
 ## What's new
+
+**Dec 1, 2026: StartOS Sovereign Operator learning path removed**
+
+- The StartOS Sovereign Operator learning path is removed from `degrees.py`, so the README now lists **six** learning paths, taken from that file (the earlier entry below said seven). The Learning Paths badge, the section heading, and the footer now say 6.
+- Also removed: its option in the Peer Review "Learning path" list in `app.py`, and its node-uptime check in `degrees.py`. `test_pipeline.py` now expects 6.
+- Not changed: `AUBIEETERNAL_Program_Charter.md` still describes the path, and the "Bitcoin on StartOS" lessons in the Family HUD are not a learning path and were left alone. Any peer-review submission already saved under the old path id would now have no reviewer requirement, because the id is no longer in `degrees.py`.
 
 **Dec 1, 2026: Run Your Own AI draft track, and README counts and learning paths corrected**
 
@@ -102,7 +108,7 @@ The SI tutor runs entirely on your hardware. No cloud, no subscriptions, no data
 
 ---
 
-## 🎓 Seven Learning Paths
+## 🎓 Six Learning Paths
 
 The Institute does not grant academic degrees. These are informal, self-issued completion levels. The list below is generated from `degrees.py`, the single source of truth in the code. Credits are your total XP divided by 10 (rounded down).
 
@@ -110,7 +116,6 @@ The Institute does not grant academic degrees. These are informal, self-issued c
 |--------|---------|-----------|---------|
 | 📜 Sovereign Groundwork | 60 | 0.68 | none |
 | 🏛️ Truth Architect | 120 | 0.75 | 1 peer reviewer, score ≥ 60 |
-| 🖥️ StartOS Sovereign Operator | 200 | 0.82 | 1 peer reviewer, score ≥ 60; Node running ≥ 90 days |
 | 🎓 Advanced Completion in Epistemic Rigor | 180 | 0.82 | 2 peer reviewers, score ≥ 70 |
 | ⚡ Eternal Founder (Sovereign Credential) | 250 | 0.88 | 2 peer reviewers, score ≥ 75; 256 child-rune confirmations |
 | 🤖 Sovereign AI Researcher | 300 | 0.90 | 2 peer reviewers, score ≥ 80 |
@@ -297,7 +302,7 @@ Contact: [aubieeternal_institute@pm.me](mailto:aubieeternal_institute@pm.me) · 
 
 **War Eagle Eternal 🦅❤️**
 
-*398 lesson entries · 7 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
+*398 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
 
 The learning program without tuition, paperwork, or gatekeepers.  
 The one that requires you to actually understand things.  
