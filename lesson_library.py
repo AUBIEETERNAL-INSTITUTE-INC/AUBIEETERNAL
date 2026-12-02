@@ -59,6 +59,18 @@ SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
 
+# Printable one-page sheets. Side data only: not a field on Lesson and not a new catalog row.
+FAMILY_NIGHT = {
+    "what-is-money-01": "family-night/what-is-money-01.html",
+    "what-is-money-02": "family-night/what-is-money-02.html",
+    "what-is-money-03": "family-night/what-is-money-03.html",
+    "what-is-money-04": "family-night/what-is-money-04.html",
+    "what-is-money-05": "family-night/what-is-money-05.html",
+    "what-is-money-06": "family-night/what-is-money-06.html",
+    "digital-safety-meta-apps": "family-night/digital-safety-meta-apps.html",
+    "digital-safety-passwords-and-passkeys": "family-night/digital-safety-passwords-and-passkeys.html",
+}
+
 
 class LessonLibraryError(Exception):
     """A listed lesson file is missing or unreadable. Fails loudly instead of showing a half page."""
@@ -201,6 +213,11 @@ def get(lesson_id: str, root: Path | None = None) -> Lesson:
         if lesson.id == lesson_id:
             return lesson
     raise LessonLibraryError(f"unknown lesson id: {lesson_id!r}")
+
+
+def family_night_path(lesson_id: str) -> str:
+    """Relative path of the printable sheet, or empty when this lesson has none."""
+    return FAMILY_NIGHT.get(lesson_id, "")
 
 
 def filter_lessons(lessons: list[Lesson], band: str) -> list[Lesson]:
