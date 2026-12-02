@@ -1,5 +1,9 @@
 # CURRENT.md
 
+## 2026-12-02 — draft sheet on what tools do with your words
+
+Branch `ai-words-1202`. Draft page `ai-words.html` is not for publish. Eight tools, personal accounts, each factual line tied to the company's own page. Eleven of forty factual lines are unconfirmed on purpose. Evidence stays outside this repository. Recheck by 2027-03-02 with `python3 scripts/check_ai_words_sources.py refetch`. Do not push until the draft is approved. Do not restart the portal for this page.
+
 ## Repos and keys on the rig (2026-09-21)
 
 - `~/AUBIEETERNAL` — Institute repo (public): `AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL`.

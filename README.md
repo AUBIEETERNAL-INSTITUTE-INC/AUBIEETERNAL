@@ -27,6 +27,12 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 2, 2026: Draft sheet, "What the tools do with your words"**
+
+- A draft page, `ai-words.html`, puts eight tools side by side. Each factual line is what that company's own page says about words you type, with the plan named and a checked-on date. The page is marked not for publish.
+- The public lessons page links to the draft. The portal Lesson Library does not list it. `proposals/ai-words-portal-link.md` describes a later link, after a yes.
+- Recheck the company pages by March 2, 2027 with `python3 scripts/check_ai_words_sources.py refetch`.
+
 **Dec 2, 2026: Digital Safety lesson 2, "Passwords, passkeys, and 2-step checks," added to the public lessons page and the portal Lesson Library**
 
 - The reel (67 seconds, 9:16) is on the public lesson-videos page (`videos/lessons.json` entry `digital-safety-passwords`, page rebuilt with `scripts/build_lesson_videos_page.py`). The reel and poster are in `videos/digital-safety-passwords/`. The production script is not published.

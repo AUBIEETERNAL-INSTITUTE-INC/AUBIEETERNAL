@@ -50,6 +50,13 @@ def build(data: dict) -> str:
     page = data["page"]
     lessons = data["lessons"]
     more = data.get("more_reels") or []
+    extra_links = ""
+    for ref in page.get("references") or []:
+        href = ref.get("href") or ""
+        label = ref.get("label") or ""
+        if not href or not label:
+            raise SystemExit("a page reference needs href and label")
+        extra_links += f' · <a href="{escape(href, quote=True)}">{escape(label)}</a>'
     parts = [card(item) for item in lessons]
     if more:
         parts.append(f'  <h2 class="more">{escape(page.get("more_heading") or "More family reels")}</h2>\n')
@@ -93,7 +100,7 @@ def build(data: dict) -> str:
 </head>
 <body>
 <header>
-  <nav class="top-nav"><a href="./">Home</a> · Lesson videos</nav>
+  <nav class="top-nav"><a href="./">Home</a> · Lesson videos{extra_links}</nav>
   <h1>{escape(page['heading'])}</h1>
   <p>{escape(page['subhead'])}</p>
 </header>

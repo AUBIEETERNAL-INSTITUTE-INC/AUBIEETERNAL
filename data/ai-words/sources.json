@@ -1,0 +1,526 @@
+{
+  "checked_on": "2026-12-02",
+  "recheck_by": "2027-03-02",
+  "questions": [
+    {
+      "id": "keep",
+      "label": "Does it keep what you type, and for how long?"
+    },
+    {
+      "id": "read",
+      "label": "Can people at the company read it?"
+    },
+    {
+      "id": "teach",
+      "label": "Is it used to teach the tool, and can you switch that off?"
+    },
+    {
+      "id": "delete",
+      "label": "Can you delete your chats?"
+    },
+    {
+      "id": "children",
+      "label": "Is it different for children or accounts for under-13s?"
+    }
+  ],
+  "tools": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "plan": "Personal ChatGPT Free, Plus, or Pro. Not a Business, Enterprise, Edu, or developer account.",
+      "domains": [
+        "help.openai.com",
+        "openai.com"
+      ],
+      "family_step": {
+        "text": "Read the company's page with a grown-up, then decide what your family will type.",
+        "url": "https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services",
+        "checked_on": "2026-12-02"
+      },
+      "claims": {
+        "keep": {
+          "category": "depends",
+          "answer": "After you clear a chat, the company says it is deleted within 30 days, unless it was already separated from your account or must be kept for security or legal reasons.",
+          "quote": "Cleared chats are deleted from our systems within 30 days, unless they have previously been de-identified and disassociated from your account or we have to keep them for security or legal reasons.",
+          "url": "https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services",
+          "checked_on": "2026-12-02",
+          "evidence": "openai-consumer.txt",
+          "sha256": "a8367c11bdcf0cdd2416ee133b6f379f989e8df1504995f8c9efe4ae098c0f8d"
+        },
+        "read": {
+          "category": "depends",
+          "answer": "The company says a limited number of authorized people, and trusted providers, may look at what you type only when needed for listed reasons. One listed reason is to teach the tool, unless you have turned that off.",
+          "quote": "A limited number of authorized OpenAI personnel, as well as trusted service providers that are subject to confidentiality and security obligations, may access user content only as needed for these reasons: (1) investigating abuse or a security incident; (2) to provide support to you if you reach out to us with questions about your account, or to troubleshoot issues affecting the product experience; (3) to handle legal matters; or (4) to improve model performance (unless you have opted out).",
+          "url": "https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services",
+          "checked_on": "2026-12-02",
+          "evidence": "openai-consumer.txt",
+          "sha256": "a8367c11bdcf0cdd2416ee133b6f379f989e8df1504995f8c9efe4ae098c0f8d"
+        },
+        "teach": {
+          "category": "depends",
+          "answer": "On the Free, Plus, and Pro plans for individuals, the company says it may use your content to teach the tool, and that you can choose whether your conversations are used that way.",
+          "quote": "When you use our services for individuals (Free, Plus, Pro), we may use your content to train our models. You can choose whether your conversations help improve our models.",
+          "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "checked_on": "2026-12-02",
+          "evidence": "openai-improve.txt",
+          "sha256": "4616c60ba247f017518d45c0542316962ee8baaed3c0a8b780db5e732f989950"
+        },
+        "delete": {
+          "category": "yes",
+          "answer": "You can clear one chat, or clear the whole history.",
+          "quote": "You can clear specific chat conversations one at a time from your chat history or clear all of your history at once.",
+          "url": "https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services",
+          "checked_on": "2026-12-02",
+          "evidence": "openai-consumer.txt",
+          "sha256": "a8367c11bdcf0cdd2416ee133b6f379f989e8df1504995f8c9efe4ae098c0f8d"
+        },
+        "children": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services",
+          "checked_on": "2026-12-02",
+          "evidence": "openai-consumer.txt",
+          "sha256": "a8367c11bdcf0cdd2416ee133b6f379f989e8df1504995f8c9efe4ae098c0f8d"
+        }
+      }
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "plan": "Signed in to Gemini Apps. A signed-out visit is a different case.",
+      "domains": [
+        "support.google.com",
+        "policies.google.com",
+        "google.com"
+      ],
+      "family_step": {
+        "text": "Read the company's page with a grown-up, then decide what your family will type.",
+        "url": "https://support.google.com/gemini/answer/13594961?hl=en",
+        "checked_on": "2026-12-02"
+      },
+      "claims": {
+        "keep": {
+          "category": "depends",
+          "answer": "In Gemini History, the company says chats auto-delete after 18 months unless you change that to 3 months, 36 months, or no end date.",
+          "quote": "You can change your auto-delete setting in Gemini History from the default of 18 months to 3 months, 36 months, or indefinite.",
+          "url": "https://support.google.com/gemini/answer/13594961?hl=en",
+          "checked_on": "2026-12-02",
+          "evidence": "gemini-privacy-hub.txt",
+          "sha256": "ae252ab02ec53b6bbeff685095511b4b2a075a56c6bcff4456508466590b1389"
+        },
+        "read": {
+          "category": "yes",
+          "answer": "The company says human reviewers, including reviewers from service providers, read some of the data it collects.",
+          "quote": "Human reviewers (including trained reviewers from our service providers) review some of the data we collect for these purposes.",
+          "url": "https://support.google.com/gemini/answer/13594961?hl=en",
+          "checked_on": "2026-12-02",
+          "evidence": "gemini-privacy-hub.txt",
+          "sha256": "ae252ab02ec53b6bbeff685095511b4b2a075a56c6bcff4456508466590b1389"
+        },
+        "teach": {
+          "category": "depends",
+          "answer": "You can choose, in Gemini History, whether your chats and attachments are used to teach the tool.",
+          "quote": "You can control whether Google uses your chat content, including text & attachments, to train generative AI models in Gemini History.",
+          "url": "https://support.google.com/gemini/answer/13594961?hl=en",
+          "checked_on": "2026-12-02",
+          "evidence": "gemini-privacy-hub.txt",
+          "sha256": "ae252ab02ec53b6bbeff685095511b4b2a075a56c6bcff4456508466590b1389"
+        },
+        "delete": {
+          "category": "yes",
+          "answer": "You can delete Gemini Apps chats yourself at any time. The same page says chats a reviewer has read are not removed with that history and may be kept for up to three years.",
+          "quote": "You can also manually delete your Gemini Apps chats anytime.\nChats reviewed by human reviewers (and related data like your language, device type, location info, or feedback) are not deleted when you delete your history. Instead, they are retained for up to three years.",
+          "url": "https://support.google.com/gemini/answer/13594961?hl=en",
+          "checked_on": "2026-12-02",
+          "evidence": "gemini-privacy-hub.txt",
+          "sha256": "ae252ab02ec53b6bbeff685095511b4b2a075a56c6bcff4456508466590b1389"
+        },
+        "children": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://support.google.com/gemini/answer/13594961?hl=en",
+          "checked_on": "2026-12-02",
+          "evidence": "gemini-privacy-hub.txt",
+          "sha256": "ae252ab02ec53b6bbeff685095511b4b2a075a56c6bcff4456508466590b1389"
+        }
+      }
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "plan": "Consumer Claude Free, Pro, or Max, including when those plans use Claude Code. Not a work plan and not a developer account.",
+      "domains": [
+        "support.anthropic.com",
+        "privacy.anthropic.com",
+        "www.anthropic.com",
+        "anthropic.com",
+        "privacy.claude.com"
+      ],
+      "family_step": {
+        "text": "Read the company's page with a grown-up, then decide what your family will type.",
+        "url": "https://www.anthropic.com/legal/privacy",
+        "checked_on": "2026-12-02"
+      },
+      "claims": {
+        "keep": {
+          "category": "depends",
+          "answer": "If you allow chats to be used to improve the tool, the company says it may keep that data, with the link to you removed, for up to 5 years. That period applies to new or resumed chats after the setting is on.",
+          "quote": "If you allow us to use your chats or coding sessions to improve Claude, we may retain your data in a de-identified format for up to 5 years in our model training pipelines. This retention period only applies to new or resumed chats after the model training setting has been enabled.",
+          "url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+          "checked_on": "2026-12-02",
+          "evidence": "claude-retention.txt",
+          "sha256": "d7b0cf73a498832dcf57dd3dfd6f64a71c2de644f94ad4c2b1da6616fc24fa9b"
+        },
+        "read": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://www.anthropic.com/legal/privacy",
+          "checked_on": "2026-12-02",
+          "evidence": "claude-privacy.txt",
+          "sha256": "6a27ff6c3438e28f9044fd83df1a981fb8acf29ec5a678e7b9d23b8675eebad8"
+        },
+        "teach": {
+          "category": "depends",
+          "answer": "The company says it may use what you type and the replies to teach the tool, unless you turn that off in account settings. The same page says a flagged chat, or a chat you report, can still be used.",
+          "quote": "We may use your Inputs and Outputs to train and improve Anthropic AI models, unless you opt out through your account settings. Even if you opt-out, we will use Inputs and Outputs for model improvement when: (i) your conversations are flagged for safety review to improve our ability to detect harmful content, enforce our policies, or advance AI safety research, or (ii) you've explicitly reported the materials to us (for example via our feedback mechanisms).",
+          "url": "https://www.anthropic.com/legal/privacy",
+          "checked_on": "2026-12-02",
+          "evidence": "claude-privacy.txt",
+          "sha256": "6a27ff6c3438e28f9044fd83df1a981fb8acf29ec5a678e7b9d23b8675eebad8"
+        },
+        "delete": {
+          "category": "yes",
+          "answer": "You can delete a conversation at any time. The page says it leaves your chat list right away and leaves the company's stored copy within 30 days.",
+          "quote": "You control your chats with Claude and can delete your conversations at any time. When you delete a conversation it’s:\nRemoved from your chat history immediately\nDeleted from our back-end storage systems within 30 days",
+          "url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+          "checked_on": "2026-12-02",
+          "evidence": "claude-retention.txt",
+          "sha256": "d7b0cf73a498832dcf57dd3dfd6f64a71c2de644f94ad4c2b1da6616fc24fa9b"
+        },
+        "children": {
+          "category": "yes",
+          "answer": "The company says the service is not directed at children under 18, and that it does not knowingly collect information from them.",
+          "quote": "Our Services are not directed towards, and we do not knowingly collect, use, disclose, sell, or share any information from children under the age of 18.",
+          "url": "https://www.anthropic.com/legal/privacy",
+          "checked_on": "2026-12-02",
+          "evidence": "claude-privacy.txt",
+          "sha256": "6a27ff6c3438e28f9044fd83df1a981fb8acf29ec5a678e7b9d23b8675eebad8"
+        }
+      }
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "plan": "Signed in with a personal Microsoft account on the current Copilot app for the web, a desktop, or a phone. Not a work, school, or organization account. Not Copilot inside Microsoft 365 apps. Not the older Copilot app.",
+      "domains": [
+        "support.microsoft.com",
+        "www.microsoft.com",
+        "microsoft.com"
+      ],
+      "family_step": {
+        "text": "Read the company's page with a grown-up, then decide what your family will type.",
+        "url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/overview",
+        "checked_on": "2026-12-02"
+      },
+      "claims": {
+        "keep": {
+          "category": "yes",
+          "answer": "The company says it keeps your earlier conversations so you can open them again or continue them. This page does not give a number of days.",
+          "quote": "Microsoft Copilot keeps your prior conversations with Copilot so you can revisit them or continue them at any time.",
+          "url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls",
+          "checked_on": "2026-12-02",
+          "evidence": "copilot-privacy-controls.txt",
+          "sha256": "a08bd8ece76ac4f6b2ac16557b457254c085d5540c6b03d0fc28973514c124a3"
+        },
+        "read": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls",
+          "checked_on": "2026-12-02",
+          "evidence": "copilot-privacy-controls.txt",
+          "sha256": "a08bd8ece76ac4f6b2ac16557b457254c085d5540c6b03d0fc28973514c124a3"
+        },
+        "teach": {
+          "category": "no",
+          "answer": "The company says what you type, the replies, and file contents in this app are not used to teach the tool's foundation.",
+          "quote": "Prompts, responses, and your file contents when using the Microsoft Copilot app aren't used to train foundation models.",
+          "url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history",
+          "checked_on": "2026-12-02",
+          "evidence": "copilot-activity.txt",
+          "sha256": "31f688bf17d44bf48bb0e47128bc651a1fa99dd1e95849df67a89635fd93b0e6"
+        },
+        "delete": {
+          "category": "yes",
+          "answer": "The company's page shows a Delete control that removes one conversation from chat history, and a privacy dashboard step that deletes the whole history.",
+          "quote": "To delete individual conversations from your chat history:\nOpen Microsoft Copilot and sign in with your Microsoft account.\nIn the Chats list on the left-side navigation, select the conversation you want to manage.\nNext to the chat, select ...More, and then select Delete in the drop-down menu to delete the conversation from your chat history.\nTo delete your entire Copilot chat history, see Manage your Copilot activity history in the privacy dashboard.",
+          "url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls",
+          "checked_on": "2026-12-02",
+          "evidence": "copilot-privacy-controls.txt",
+          "sha256": "a08bd8ece76ac4f6b2ac16557b457254c085d5540c6b03d0fc28973514c124a3"
+        },
+        "children": {
+          "category": "yes",
+          "answer": "The company says you must be at least 13 to use this app, and that the minimum age may be higher in some places. It also says data use may differ for young people.",
+          "quote": "You must be at least 13 years old to use Copilot, and in some countries or regions, the minimum age may be higher depending on regional requirements. Teens can use Copilot in a variety of ways. For example, they can use Copilot to ask questions, get help with homework, summarize information, brainstorm ideas, create images, write stories, or learn new things. For young people, Copilot may use data differently or limit certain features.",
+          "url": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/young-people",
+          "checked_on": "2026-12-02",
+          "evidence": "copilot-young.txt",
+          "sha256": "78422c76f2dc47033c4e85f84df6a0e38dabf196364a31d6f473857b70dac8ee"
+        }
+      }
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "plan": "Logged in on the company's own app or its website. Use through another company's service follows that other policy. Not the business offering.",
+      "domains": [
+        "x.ai",
+        "www.x.ai",
+        "spacexsi.com",
+        "www.spacexsi.com"
+      ],
+      "family_step": {
+        "text": "Read the company's page with a grown-up, then decide what your family will type.",
+        "url": "https://spacexsi.com/legal/privacy-policy",
+        "checked_on": "2026-12-02"
+      },
+      "claims": {
+        "keep": {
+          "category": "depends",
+          "answer": "With Private Chat turned on, the company says those conversations stay out of history and are deleted from its systems within 30 days, unless they must be kept longer for legal, compliance, or safety reasons.",
+          "quote": "when Private Chat is turned on, conversations will not appear in your conversation history and your conversations will be deleted from SpaceXSI systems within 30 days unless it is necessary that they be kept longer for legal, compliance, or safety purposes.",
+          "url": "https://spacexsi.com/legal/privacy-policy",
+          "checked_on": "2026-12-02",
+          "evidence": "grok-privacy.txt",
+          "sha256": "89500c7523052af39d98b27f189c491cb662d3d898fc12a1e48be48ed55eaa64"
+        },
+        "read": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://spacexsi.com/legal/privacy-policy",
+          "checked_on": "2026-12-02",
+          "evidence": "grok-privacy.txt",
+          "sha256": "89500c7523052af39d98b27f189c491cb662d3d898fc12a1e48be48ed55eaa64"
+        },
+        "teach": {
+          "category": "depends",
+          "answer": "When you are logged in, the company says you can choose whether your content is used to improve the products and to teach the tool.",
+          "quote": "When logged into our Service, you can select whether or not you want us to use your User Content to improve our products and services and train our models.",
+          "url": "https://spacexsi.com/legal/terms-of-service",
+          "checked_on": "2026-12-02",
+          "evidence": "grok-terms.txt",
+          "sha256": "50a50e7d641906981e7fa7ad90381b35c0d6a82c5e49817bc68b206ef85e12d8"
+        },
+        "delete": {
+          "category": "yes",
+          "answer": "If you delete conversations or the account, the company says it deletes that data within 30 days unless it must keep it for legal, compliance, or safety reasons.",
+          "quote": "if you choose to delete any or all of your conversations or if you choose to delete your account, we will delete the data within 30 days unless it is necessary to retain the data for legal, compliance, or safety purposes.",
+          "url": "https://spacexsi.com/legal/privacy-policy",
+          "checked_on": "2026-12-02",
+          "evidence": "grok-privacy.txt",
+          "sha256": "89500c7523052af39d98b27f189c491cb662d3d898fc12a1e48be48ed55eaa64"
+        },
+        "children": {
+          "category": "yes",
+          "answer": "The company says the service is not directed at children under 13, and that it does not knowingly collect personal information from them.",
+          "quote": "As noted in the Terms of Service, our Service is not directed at children or minors under the age of 13 and we do not knowingly collect any personal information from them.",
+          "url": "https://spacexsi.com/legal/privacy-policy",
+          "checked_on": "2026-12-02",
+          "evidence": "grok-privacy.txt",
+          "sha256": "89500c7523052af39d98b27f189c491cb662d3d898fc12a1e48be48ed55eaa64"
+        }
+      }
+    },
+    {
+      "id": "meta",
+      "name": "Meta AI",
+      "plan": "Meta AI in the company's apps. The privacy page we opened did not return readable text.",
+      "domains": [
+        "www.facebook.com",
+        "facebook.com",
+        "www.meta.com",
+        "meta.com"
+      ],
+      "family_step": {
+        "text": "Read the company's page with a grown-up, then decide what your family will type.",
+        "url": "https://www.facebook.com/privacy/policy/?locale=en_US",
+        "checked_on": "2026-12-02"
+      },
+      "claims": {
+        "keep": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://www.facebook.com/privacy/policy/?locale=en_US",
+          "checked_on": "2026-12-02",
+          "evidence": "meta-privacy-en.txt",
+          "sha256": "4462494d6e270da1e7086feac6fe01ec338859726dcaa4979d164cf0863c65a8"
+        },
+        "read": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://www.facebook.com/privacy/policy/?locale=en_US",
+          "checked_on": "2026-12-02",
+          "evidence": "meta-privacy-en.txt",
+          "sha256": "4462494d6e270da1e7086feac6fe01ec338859726dcaa4979d164cf0863c65a8"
+        },
+        "teach": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://www.facebook.com/privacy/policy/?locale=en_US",
+          "checked_on": "2026-12-02",
+          "evidence": "meta-privacy-en.txt",
+          "sha256": "4462494d6e270da1e7086feac6fe01ec338859726dcaa4979d164cf0863c65a8"
+        },
+        "delete": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://www.facebook.com/privacy/policy/?locale=en_US",
+          "checked_on": "2026-12-02",
+          "evidence": "meta-privacy-en.txt",
+          "sha256": "4462494d6e270da1e7086feac6fe01ec338859726dcaa4979d164cf0863c65a8"
+        },
+        "children": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://www.facebook.com/privacy/policy/?locale=en_US",
+          "checked_on": "2026-12-02",
+          "evidence": "meta-privacy-en.txt",
+          "sha256": "4462494d6e270da1e7086feac6fe01ec338859726dcaa4979d164cf0863c65a8"
+        }
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Siri / Apple Intelligence",
+      "plan": "Siri, Dictation, and Apple Intelligence on your device. The lines below use the company's Siri privacy page and its Improve page.",
+      "domains": [
+        "www.apple.com",
+        "apple.com"
+      ],
+      "family_step": {
+        "text": "Read the company's page with a grown-up, then decide what your family will type.",
+        "url": "https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/",
+        "checked_on": "2026-12-02"
+      },
+      "claims": {
+        "keep": {
+          "category": "depends",
+          "answer": "A history stays on your device. The company says your audio is not stored unless you opt in to Improve Siri and Dictation or Improve Siri and Apple Intelligence. The same page says what you say is sent to the company unless your device shows that it stays on the device.",
+          "quote": "A history of your Siri and Dictation interactions is stored on your device and may be used to personalize your Siri experience.\nWhen you use Siri or Dictation, your device will indicate in Siri Settings or Keyboard Settings whether the things you say are processed on your device and not sent to Apple. Otherwise, the things you say are sent to and processed by Apple. Your audio data is not stored by Apple unless you opt in to Improve Siri and Dictation or Improve Siri & Apple Intelligence.",
+          "url": "https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/",
+          "checked_on": "2026-12-02",
+          "evidence": "apple-siri.txt",
+          "sha256": "ff1e2b525d101f3b54fb0192fbebf53f8f8dc4da3d000d804e863c18f2b00255"
+        },
+        "read": {
+          "category": "depends",
+          "answer": "If a Siri or Dictation request is selected for review, the company says a reviewer may look at context tied to that request, and that only its employees can access the audio.",
+          "quote": "If one of your Siri or Dictation interactions is selected for review, the request, as well as the response Siri provided, will be analyzed to determine accuracy and to generally improve Siri, Dictation, Search, other language processing functionality in Apple products and services, and Apple’s foundation models. Depending on the context of your request, a reviewer may access additional contextual data directly relevant to the request, such as names of your contacts or apps installed on your devices, in order to grade the effectiveness of Siri’s response. Only Apple employees, subject to strict confidentiality obligations, are able to access audio interactions with Siri and Dictation.",
+          "url": "https://www.apple.com/legal/privacy/data/en/improve-intelligence/",
+          "checked_on": "2026-12-02",
+          "evidence": "apple-improve.txt",
+          "sha256": "9ec11e2784a03a1ef5e166c346d08aefc526c9c9999fa07d469658f764b13465"
+        },
+        "teach": {
+          "category": "depends",
+          "answer": "If you turn on Improve Siri and Apple Intelligence, the company says that choice lets it use this information to teach the tool.",
+          "quote": "By enabling Improve Siri & Apple Intelligence, you agree and consent to Apple’s and its subsidiaries’ and agents’ transmission, collection, maintenance, processing, and use of this information to provide and improve Siri, Dictation, Search, Translate, other language processing functionality in Apple products and services, and to train Apple’s foundation models, as described above.",
+          "url": "https://www.apple.com/legal/privacy/data/en/improve-intelligence/",
+          "checked_on": "2026-12-02",
+          "evidence": "apple-improve.txt",
+          "sha256": "9ec11e2784a03a1ef5e166c346d08aefc526c9c9999fa07d469658f764b13465"
+        },
+        "delete": {
+          "category": "yes",
+          "answer": "The company says you can delete the transcripts stored on your device by turning Siri off in Settings.",
+          "quote": "You can delete the transcripts of your Siri and Dictation requests that are stored on your device by going to Settings > Siri and tapping Turn Off Siri.",
+          "url": "https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/",
+          "checked_on": "2026-12-02",
+          "evidence": "apple-siri.txt",
+          "sha256": "ff1e2b525d101f3b54fb0192fbebf53f8f8dc4da3d000d804e863c18f2b00255"
+        },
+        "children": {
+          "category": "unconfirmed",
+          "answer": "We could not confirm this. Check the company's page",
+          "quote": "",
+          "url": "https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/",
+          "checked_on": "2026-12-02",
+          "evidence": "apple-siri.txt",
+          "sha256": "ff1e2b525d101f3b54fb0192fbebf53f8f8dc4da3d000d804e863c18f2b00255"
+        }
+      }
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "plan": "Running on your own computer. This card is not about a cloud-hosted copy.",
+      "domains": [
+        "ollama.com",
+        "www.ollama.com",
+        "docs.ollama.com"
+      ],
+      "family_step": {
+        "text": "Read the company's page with a grown-up, then decide what your family will type.",
+        "url": "https://ollama.com/privacy",
+        "checked_on": "2026-12-02"
+      },
+      "claims": {
+        "keep": {
+          "category": "no",
+          "answer": "When this tool runs on your own computer, the company says it does not collect, store, send, or have access to what you type, the replies, or other content you process there.",
+          "quote": "We do not collect, store, transmit, or have access to your prompts, responses, model interactions, or other content you process locally.",
+          "url": "https://ollama.com/privacy",
+          "checked_on": "2026-12-02",
+          "evidence": "ollama-privacy.txt",
+          "sha256": "3ba1f8766e572cc839fe74040881f65a5d1cb5d1f71ebc6766080e7442e07a27"
+        },
+        "read": {
+          "category": "no",
+          "answer": "When this tool runs on your own computer, the company says it does not see what you type or your data.",
+          "quote": "We don’t see your prompts or data when you run locally.",
+          "url": "https://ollama.com/privacy",
+          "checked_on": "2026-12-02",
+          "evidence": "ollama-privacy.txt",
+          "sha256": "3ba1f8766e572cc839fe74040881f65a5d1cb5d1f71ebc6766080e7442e07a27"
+        },
+        "teach": {
+          "category": "no",
+          "answer": "The company says it does not use what you type or the replies to teach a tool.",
+          "quote": "We do not use your inputs or outputs to train any AI models or request prompt or response content in support requests.",
+          "url": "https://ollama.com/privacy",
+          "checked_on": "2026-12-02",
+          "evidence": "ollama-privacy.txt",
+          "sha256": "3ba1f8766e572cc839fe74040881f65a5d1cb5d1f71ebc6766080e7442e07a27"
+        },
+        "delete": {
+          "category": "depends",
+          "answer": "The company says your data stays on your machine.",
+          "quote": "Your data stays on your machine.",
+          "url": "https://ollama.com/privacy",
+          "checked_on": "2026-12-02",
+          "evidence": "ollama-privacy.txt",
+          "sha256": "3ba1f8766e572cc839fe74040881f65a5d1cb5d1f71ebc6766080e7442e07a27"
+        },
+        "children": {
+          "category": "depends",
+          "answer": "The company says the service is for people 18 and older, that it does not knowingly collect information from anyone under 18, and that a user says they are at least 13 or a parent agrees.",
+          "quote": "Our services are intended for users aged 18 and older. We do not knowingly collect personal information from anyone under 18. By using the Service, you represent that you are at least 13 or that you are the parent or guardian of such a minor and consent to such minor dependent’s use of the Service.",
+          "url": "https://ollama.com/privacy",
+          "checked_on": "2026-12-02",
+          "evidence": "ollama-privacy.txt",
+          "sha256": "3ba1f8766e572cc839fe74040881f65a5d1cb5d1f71ebc6766080e7442e07a27"
+        }
+      }
+    }
+  ]
+}
