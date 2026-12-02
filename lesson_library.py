@@ -52,6 +52,8 @@ SAFETY_SERIES = "Digital Safety"
 _SAFETY = (
     ("digital-safety-meta-apps", 1, "lessons/digital-safety/lesson-meta-apps-safety-and-privacy.md",
      "Using Facebook, Instagram, WhatsApp, and Messenger safely"),
+    ("digital-safety-passwords-and-passkeys", 2, "lessons/digital-safety/lesson-passwords-and-passkeys.md",
+     "Passwords, passkeys, and 2-step checks"),
 )
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
@@ -248,19 +250,22 @@ def _safety_sections(lesson: Lesson, text: str) -> Sections:
     """Digital Safety layout: 1 overview, 2 app guides, 3 adult coach, 4 activity, 5 reflection + mistakes + check
     questions, 6 sources. Section 6 and the check-question answers are never shown and never given to the tutor."""
     flow = _between(text, "\n## Family Co-Learning Flow", None)
-    parts = {}
+    parts, five_head = {}, ""
     for head, body in _split(flow, 3):
         low = head.lower()
         if low.startswith("1."):
             parts["kid"] = f"## For the whole family\n\n{body}"
         elif low.startswith("2."):
-            parts["guides"] = f"## App-by-app guides\n\n{body}"
+            parts["guides"] = ("## Worked example" if "worked example" in low else "## App-by-app guides") + f"\n\n{body}"
         elif low.startswith("3."):
             parts["adult"] = f"## For the grown-up guide\n\n{body}"
         elif low.startswith("4."):
             parts["activity"] = f"## Family activity\n\n{body}"
         elif low.startswith("5."):
             parts["five"] = body
+            five_head = low
+        elif low.startswith("6.") and "check for understanding" in low:
+            parts["check"] = f"## Check for understanding\n\n{body.split('**Answers**')[0].strip()}"
         # 6. Verified Sources is intentionally dropped
     extra = []
     for head, body in _split(parts.get("five", ""), 4):
@@ -271,6 +276,10 @@ def _safety_sections(lesson: Lesson, text: str) -> Sections:
             extra.append(f"## Common mistakes\n\n{body}")
         elif low.startswith("check for understanding"):
             extra.append(f"## Check for understanding\n\n{body.split('**Answers**')[0].strip()}")
+    if parts.get("check"):
+        extra.append(parts["check"])
+    if "reflection" not in parts and "reflection" in five_head and parts.get("five"):
+        parts["reflection"] = f"## Reflection questions\n\n{parts['five']}"      # one plain question, no sub-headings
     if not parts.get("kid") or not parts.get("adult"):
         raise LessonLibraryError(f"{lesson.id}: Digital Safety sections not found")
     clean = {k: _clean(parts.get(k, "").replace("\n---", "\n")) for k in ("kid", "guides", "adult", "reflection", "activity")}

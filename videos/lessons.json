@@ -78,6 +78,16 @@
       "orientation": "portrait",
       "summary": "A message says \"Click now, or your account will be closed.\" Messages like this want you to rush. Use the Pause: stop and don't tap the link, don't send a password, a code, or money, and check another way, such as calling the person yourself or asking a family member face to face. A private account or a locked chat is a strong lock, but the Pause works on every app.",
       "try_it": "Tonight, about 5 minutes: read one scam warning together and answer out loud, \"If this message arrived tomorrow, what would we do first?\" Then write three short family rules. No new accounts and nothing to buy."
+    },
+    {
+      "id": "digital-safety-passwords",
+      "tag": "Digital Safety · Lesson 2",
+      "title": "Passwords, passkeys, and 2-step checks",
+      "video": "videos/digital-safety-passwords/digital-safety-passwords-final-1080x1920.mp4",
+      "poster": "videos/digital-safety-passwords/poster.png",
+      "orientation": "portrait",
+      "summary": "A toy box has a lock that opens with a secret code. A password is a secret that keeps an account in the right hands: like a house key, don't share it, don't type it into a message, and don't use the same one everywhere. A passkey lets you approve a sign-in the same way you unlock your phone, with a face, a fingerprint, or a device PIN, so you usually don't type a password. A second check is an extra step after the password, so someone who learns the password still needs that second step.",
+      "try_it": "As a family, about 15 to 20 minutes: a parent opens the security settings on one grown-up account while children watch the idea and never see, type, or hear the actual password. Then write one family line, such as \"We do not share passwords in messages, and we pause if someone asks for a code.\" No child account is needed."
     }
   ],
   "more_reels": [

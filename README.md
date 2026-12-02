@@ -27,6 +27,14 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 2, 2026: Digital Safety lesson 2, "Passwords, passkeys, and 2-step checks," added to the public lessons page and the portal Lesson Library**
+
+- The reel (67 seconds, 9:16) is on the public lesson-videos page (`videos/lessons.json` entry `digital-safety-passwords`, page rebuilt with `scripts/build_lesson_videos_page.py`). The reel and poster are in `videos/digital-safety-passwords/`. The production script is not published.
+- The lesson file `lessons/digital-safety/lesson-passwords-and-passkeys.md` is now in the repository, with its status header changed from DRAFT ONLY to live. The portal Lesson Library lists it as `digital-safety-passwords-and-passkeys` (Digital Safety, lesson 2).
+- Library page code: this lesson has one reflection question and a worked example instead of app guides, so `_safety_sections` in `lesson_library.py` now reads those headings. The first Digital Safety lesson renders as before.
+- Menu names and tap-by-tap steps for passkeys and second checks are not given, because they differ by app and device.
+- Based on the Dec 1 Digital Safety page entry and charter changes, merged on this branch.
+
 **Dec 1, 2026: Digital Safety reel added to the public lessons page, and its lesson header corrected**
 
 - The "Pause before you click" Digital Safety reel (Lesson 1, 65 seconds, 9:16) is on the public lesson-videos page (`aubie_ai_video.html`, built from `videos/lessons.json` with `scripts/build_lesson_videos_page.py`). The reel and its poster are in `videos/digital-safety-pause/`. It was posted to the Institute's Facebook Page and Instagram account on Dec 1, 2026; the WhatsApp paste text is ready.
