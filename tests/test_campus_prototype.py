@@ -41,9 +41,9 @@ def _flat(cats):
 # ---- today's nav, measured (so the plan's numbers stay honest) ----
 def test_current_nav_counts_match_the_plan():
     # Plan counted 32 family buttons (30 pages) + 39 behind. The grown-up gate moved Family Messaging and
-    # Family Groups from the family view into Behind the scenes: 30 buttons (28 pages) + 41 behind, same 69 pages.
-    assert len(FAMILY) == 7 and len(_flat(FAMILY)) == 30 and len(FAMILY_ENTRIES) == 28
-    assert len(_flat(BEHIND)) == 41 and len(FAMILY_ENTRIES | BEHIND_ENTRIES) == 69
+    # Family Groups from the family view into Behind the scenes: 30 buttons (28 pages) + 41 behind, same 69 pages. Lemonade Stand (Dec 1, 2026) adds one: 31 buttons (29 pages), 70 total.
+    assert len(FAMILY) == 7 and len(_flat(FAMILY)) == 31 and len(FAMILY_ENTRIES) == 29
+    assert len(_flat(BEHIND)) == 41 and len(FAMILY_ENTRIES | BEHIND_ENTRIES) == 70
 
 
 # ---- grouped nav covers every existing tab ----

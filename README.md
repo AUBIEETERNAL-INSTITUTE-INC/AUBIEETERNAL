@@ -5,7 +5,7 @@
 
 **Free education for every family, every orphanage, every community on earth.**
 
-[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-398-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-400-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Tracks](https://img.shields.io/badge/Curriculum%20Map%20tracks-14-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Learning Paths](https://img.shields.io/badge/Learning%20Paths-6-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Reliability](https://img.shields.io/badge/Reliability-HermesBench%20Verified-00cfff?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
@@ -39,6 +39,20 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 - This README now lists all seven learning paths from `degrees.py` (it listed four). The table is taken from that file.
 - Counts corrected: the Family HUD catalog has **398** lesson entries and the Curriculum Map has **14** tracks and **63** lessons, both read from the code on `main` (commit `17973d6cb`). The earlier 265 lessons, 51+ tracks and 4 learning paths did not match the code. If the What is Money Lessons 3 and 6 catalog change lands, those two Curriculum Map and HUD counts go up by 2 (to 400 and 65), and a new test, `tests/test_readme_counts.py`, will fail until this README is updated.
 - Bitcoin wording corrected: the README no longer says completions are Bitcoin-anchored or sealed on Bitcoin. Today the code hashes each record with SHA-256 and writes a local `ANCHOR:` hash. Broadcasting a real Bitcoin transaction is still a TODO in `rune_memory.py`.
+
+**Dec 1, 2026: Lemonade Stand is now in the portal's Games menu**
+
+- The offline Lemonade Stand budgeting game now opens inside the portal: **Games → 🍋 Lemonade Stand** (also under Play in the grouped menu), next to Family Games. It shows the same `games/lemonade-stand/` page in a frame, nothing new is saved or sent, no accounts. New `lemonade_ui.py` (inlines `game-logic.js` into the page) plus `tests/test_lemonade_ui.py`. The Spanish text still needs a human reviewer. Standalone use is unchanged: open `games/lemonade-stand/index.html`.
+
+**Dec 1, 2026: Lemonade Stand budgeting game (offline)**
+
+- New `games/lemonade-stand/`: a kid and family friendly practice game. Set a price, buy lemons, sugar and cups from a $20 start, play weather and event cards across a 7 to 14 day run, and see each day's revenue, costs, profit, balance and a one-line money lesson, then an end score and takeaway. One HTML file plus a pure-logic JS file, works offline, no accounts, no tracking, no data collected, English and Spanish toggle (Spanish text needs a reviewer). Run the logic tests with `node games/lemonade-stand/game-logic.test.js`.
+- Not done yet: the game is not on the lessons page (`aubie_ai_video.html`) and not in the portal Lesson Library. Both entries are still to do before it is posted to Facebook, Instagram or WhatsApp.
+
+**Dec 1, 2026: What is Money Lessons 3 and 6 in the Family Co-Learning pack catalog**
+
+- The portal Lesson Library already listed What is Money Lessons 1–6. This change adds Lessons 3 and 6 to the Family Co-Learning pack catalog (`lesson_packs.py`), so they also show up on the Curriculum Map, in the family lesson tree, and in Family Co-Learning, like Lessons 1, 2, 4 and 5.
+- Lesson 3 uses the existing History of money pack and its 9:16 video. Lesson 6 uses the existing Practical family money pack and its 9:16 video. No new lesson text was written. Lesson 5 was already in this catalog.
 
 **Nov 30, 2026: Lesson Library rows for What is Money Lessons 3, 5 and 6**
 
@@ -135,10 +149,10 @@ Two paths (Sovereign AI Researcher and Epistemic Civilization Builder) sit side 
 
 ## 📚 Curriculum counts and tracks
 
-**Counts, checked 1 Dec 2026 against the code on `main` (commit `17973d6cb`):**
+**Counts, checked 1 Dec 2026 against the code on `main` (commit `37dc34777`):**
 
-- **398** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
-- **14** tracks and **63** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
+- **400** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
+- **14** tracks and **65** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
 - The Family HUD catalog does not store a track name for each lesson, so this README does not give a track count for it.
 - The tables below are a hand-kept selection of tracks, not the full catalog.
 
@@ -265,7 +279,7 @@ When SI systems train on the Epistemic Commons, they become more honest.
 
 1. **Any child anywhere gets world-class education for free** — $200 laptop, offline, projector, 30 children
 2. **Sovereign Credential holders deploy free learning programs for communities** — the chain is exponential
-3. **The Epistemic Commons improves SI for everyone** — a catalog of 398 lesson entries, CC0
+3. **The Epistemic Commons improves SI for everyone** — a catalog of 400 lesson entries, CC0
 4. **The knowledge cannot be erased** — CC0, offline-capable, no single point of failure (hash-sealed records today; Bitcoin anchoring is not live)
 5. **Quality is verified, not assumed** — HermesBench + Epistemic Drift Detector running nightly
 
@@ -274,7 +288,7 @@ When SI systems train on the Epistemic Commons, they become more honest.
 ## 📂 Key Files
 
 ```
-family_hud.py                   ← 398 lesson entries · prerequisites · learning-path tracking
+family_hud.py                   ← 400 lesson entries · prerequisites · learning-path tracking
 app.py                          ← 11,200+ lines · 35+ tabs · AppState integrated
 models/state.py                 ← Pydantic AppState — typed, validated, persistent
 utils/file_io.py                ← all /mnt/data/ I/O centralized
@@ -302,7 +316,7 @@ Contact: [aubieeternal_institute@pm.me](mailto:aubieeternal_institute@pm.me) · 
 
 **War Eagle Eternal 🦅❤️**
 
-*398 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
+*400 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
 
 The learning program without tuition, paperwork, or gatekeepers.  
 The one that requires you to actually understand things.  

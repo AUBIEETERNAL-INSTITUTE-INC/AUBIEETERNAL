@@ -1014,6 +1014,7 @@ with st.sidebar:
             "🃏 Flash Cards",
             "🌊 Cash Flow Quest",
             "🎲 Family Games",
+            "🍋 Lemonade Stand",
             "🦅 Sovereign Life",
             "💰 Sovereign Cashflow",
             "🔧 Sovereign Builder",
@@ -7698,6 +7699,13 @@ if "Family Games" in active:
         family_games_ui.render(active)
     except Exception:
         st.error("Family Games are not available right now. Please try again later.")
+
+if "Lemonade Stand" in active:
+    try:
+        import lemonade_ui
+        lemonade_ui.render()
+    except Exception:
+        st.error("The Lemonade Stand game is not available right now. Please try another game.")
 
 if active == "Campus Map" and _pnav.grouped_nav_enabled():  # campus prototype (walkable map page)
     import campus_ui

@@ -46,6 +46,7 @@ GROUPS: dict[str, list[str]] = {
     "🎮 Play": [
         "🌊 Cash Flow Quest",
         "🎲 Family Games",
+        "🍋 Lemonade Stand",
         "🎮 Daily Quests",
         "🦅 Sovereign Life",
         "💰 Sovereign Cashflow",

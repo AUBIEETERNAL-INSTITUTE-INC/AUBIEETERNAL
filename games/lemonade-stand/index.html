@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemonade Stand — Budgeting Game</title>
+  <meta name="description" content="Offline lemonade stand budgeting game. No accounts, no tracking.">
+  <style>
+    :root {
+      --ink: #1c2b28;
+      --paper: #f7f3e8;
+      --panel: #fffdf7;
+      --lemon: #f0c94a;
+      --leaf: #2f6b4f;
+      --warn: #8a4b1f;
+      --line: #d9d0bc;
+      --tap: 44px;
+      --text: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: var(--text); }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      font-size: var(--text);
+      background:
+        radial-gradient(ellipse at top right, #ffe9a8 0%, transparent 45%),
+        linear-gradient(180deg, #eef6f1 0%, var(--paper) 40%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 1.65rem; margin: 0 0 0.35rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
+    p.sub { margin: 0; color: #40554e; font-size: var(--text); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: end; }
+    label { display: grid; gap: 0.25rem; font-size: var(--text); font-weight: 600; }
+    input[type="number"],
+    select,
+    button {
+      min-height: var(--tap);
+      font-size: var(--text);
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 0.5rem 0.75rem;
+    }
+    input[type="number"] { width: 7.5rem; }
+    button {
+      font-weight: 600;
+      border: 2px solid var(--ink);
+      background: #f4d35e;
+      cursor: pointer;
+      padding: 0.65rem 1rem;
+    }
+    button.secondary { background: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    #langToggle[aria-pressed="true"] { background: #d7efe6; }
+    .statgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+      gap: 0.65rem;
+      margin: 0.5rem 0 0;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.65rem;
+      background: #fff;
+    }
+    .stat b {
+      display: block;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #5a6f68;
+    }
+    .stat span { font-size: 1.15rem; font-weight: 700; }
+    .lesson {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.85rem;
+      background: #e8f4ef;
+      border-left: 4px solid var(--leaf);
+      font-size: var(--text);
+    }
+    .card-line { margin: 0.25rem 0; font-size: var(--text); }
+    .muted { color: #5a6f68; font-size: var(--text); }
+    .history { width: 100%; border-collapse: collapse; font-size: var(--text); }
+    .history th, .history td {
+      border-bottom: 1px solid var(--line);
+      padding: 0.45rem 0.4rem;
+      text-align: left;
+    }
+    .hidden { display: none !important; }
+    .error { color: var(--warn); font-size: var(--text); margin-top: 0.5rem; }
+    footer { margin-top: 1.5rem; font-size: var(--text); color: #5a6f68; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div>
+        <h1 id="title">Lemonade Stand</h1>
+        <p class="sub" id="tagline">Budgeting game · offline · pretend money only · no accounts · no tracking</p>
+      </div>
+      <button type="button" id="langToggle" aria-pressed="false" aria-label="Switch language to Spanish">ES</button>
+    </div>
+
+    <section id="setup" class="panel">
+      <h2 id="setupHeading">Open the stand</h2>
+      <p class="muted" id="setupBlurb">Start with $20. Buy lemons, sugar, and cups. Set a price. Weather and street events change demand. Run 7–14 days.</p>
+      <div class="row" style="margin-top:1rem">
+        <label id="labelDays">Days
+          <select id="days">
+            <option value="7" selected>7</option>
+            <option value="10">10</option>
+            <option value="14">14</option>
+          </select>
+        </label>
+        <label id="labelSeed">Seed (optional)
+          <input type="number" id="seed" min="1" step="1" placeholder="random">
+        </label>
+        <button type="button" id="startBtn">Start</button>
+      </div>
+    </section>
+
+    <section id="play" class="hidden">
+      <div class="panel">
+        <h2 id="dayTitle">Day 1</h2>
+        <p class="card-line" id="weatherLine"></p>
+        <p class="card-line" id="eventLine"></p>
+        <div class="statgrid" id="stats"></div>
+      </div>
+
+      <div class="panel">
+        <h2 id="buyHeading">Buy supplies</h2>
+        <p class="muted" id="buyPrices">Lemon $0.50 · Sugar $0.25 · Cup $0.10 · One of each = one cup sold</p>
+        <div class="row">
+          <label id="labelLemons">Lemons <input type="number" id="buyLemons" min="0" step="1" value="0"></label>
+          <label id="labelSugar">Sugar <input type="number" id="buySugar" min="0" step="1" value="0"></label>
+          <label id="labelCups">Cups <input type="number" id="buyCups" min="0" step="1" value="0"></label>
+          <button type="button" id="buyBtn">Buy</button>
+        </div>
+        <p class="muted" id="buyHint"></p>
+        <p class="error hidden" id="buyError" role="alert"></p>
+      </div>
+
+      <div class="panel">
+        <h2 id="priceHeading">Set price &amp; open</h2>
+        <div class="row">
+          <label id="labelPrice">Price per cup ($)
+            <input type="number" id="price" min="0.25" max="5" step="0.25" value="1.00">
+          </label>
+          <button type="button" id="openBtn">Open for the day</button>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="dayResult" aria-live="polite" aria-atomic="true">
+        <h2 id="booksHeading">Today’s books</h2>
+        <div class="statgrid" id="dayStats"></div>
+        <p class="lesson" id="dayLesson"></p>
+        <button type="button" class="secondary" id="nextBtn">Next day</button>
+      </div>
+
+      <div class="panel">
+        <h2 id="ledgerHeading">Ledger</h2>
+        <table class="history">
+          <thead>
+            <tr>
+              <th id="thDay">Day</th>
+              <th id="thSold">Sold</th>
+              <th id="thRev">Rev</th>
+              <th id="thCogs">COGS</th>
+              <th id="thProfit">Profit</th>
+              <th id="thCash">Cash</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="end" class="panel hidden" aria-live="polite">
+      <h2 id="endHeading">Stand closed</h2>
+      <div class="statgrid" id="endStats"></div>
+      <p class="lesson" id="endTakeaway"></p>
+      <button type="button" id="againBtn">Play again</button>
+    </section>
+
+    <div id="ariaLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <footer id="footerNote">Local file only. Open index.html in a browser. Logic lives in game-logic.js.</footer>
+  </main>
+
+  <script src="game-logic.js"></script>
+  <script>
+    (function () {
+      var game = null;
+      var awaitingNext = false;
+      var lang = "en";
+      var lastDayResult = null;
+      var lastSummary = null;
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      var I18N = {
+        en: {
+          title: "Lemonade Stand",
+          tagline: "Budgeting game · offline · pretend money only · no accounts · no tracking",
+          langBtn: "ES",
+          langAria: "Switch language to Spanish",
+          setupHeading: "Open the stand",
+          setupBlurb: "Start with $20. Buy lemons, sugar, and cups. Set a price. Weather and street events change demand. Run 7–14 days.",
+          labelDays: "Days",
+          labelSeed: "Seed (optional)",
+          start: "Start",
+          dayOf: "Day {n} of {d}",
+          done: "Done",
+          weather: "Weather: ",
+          event: "Event: ",
+          cash: "Cash",
+          lemons: "Lemons",
+          sugar: "Sugar",
+          cups: "Cups",
+          makeable: "Makeable",
+          buyHeading: "Buy supplies",
+          buyPrices: "Lemon $0.50 · Sugar $0.25 · Cup $0.10 · One of each = one cup sold",
+          buy: "Buy",
+          buyHint: "This order costs {cost} (auto-capped if you cannot afford it).",
+          buyCapped: "Order capped so cash stays ≥ $0. Bought L{l} S{s} C{c}.",
+          priceHeading: "Set price & open",
+          labelPrice: "Price per cup ($)",
+          open: "Open for the day",
+          booksHeading: "Today’s books",
+          wanted: "Wanted",
+          sold: "Sold",
+          revenue: "Revenue",
+          cogs: "COGS",
+          profit: "Profit",
+          balance: "Balance",
+          next: "Next day",
+          seeScore: "See final score",
+          ledgerHeading: "Ledger",
+          thDay: "Day",
+          thSold: "Sold",
+          thRev: "Rev",
+          thCogs: "COGS",
+          thProfit: "Profit",
+          thCash: "Cash",
+          endHeading: "Stand closed",
+          score: "Score",
+          net: "Net",
+          cupsSold: "Cups sold",
+          again: "Play again",
+          footer: "Local file only. Open index.html in a browser. Logic lives in game-logic.js.",
+          liveDay: "Day {day}: sold {sold}, revenue {rev}, profit {profit}, balance {bal}. {lesson}"
+        },
+        es: {
+          title: "Puesto de limonada",
+          tagline: "Juego de presupuesto · sin conexión · dinero de mentira · sin cuentas · sin rastreo",
+          langBtn: "EN",
+          langAria: "Cambiar idioma a inglés",
+          setupHeading: "Abre el puesto",
+          setupBlurb: "Empiezas con $20. Compra limones, azúcar y vasos. Fija un precio. El clima y eventos cambian la demanda. Juega 7–14 días.",
+          labelDays: "Días",
+          labelSeed: "Semilla (opcional)",
+          start: "Empezar",
+          dayOf: "Día {n} de {d}",
+          done: "Listo",
+          weather: "Clima: ",
+          event: "Evento: ",
+          cash: "Efectivo",
+          lemons: "Limones",
+          sugar: "Azúcar",
+          cups: "Vasos",
+          makeable: "Preparables",
+          buyHeading: "Compra insumos",
+          buyPrices: "Limón $0.50 · Azúcar $0.25 · Vaso $0.10 · Uno de cada = un vaso vendido",
+          buy: "Comprar",
+          buyHint: "Este pedido cuesta {cost} (se limita si no alcanza).",
+          buyCapped: "Pedido limitado para que el efectivo no baje de $0. Compraste L{l} A{s} V{c}.",
+          priceHeading: "Precio y abrir",
+          labelPrice: "Precio por vaso ($)",
+          open: "Abrir el día",
+          booksHeading: "Libros de hoy",
+          wanted: "Querían",
+          sold: "Vendidos",
+          revenue: "Ingresos",
+          cogs: "Costo",
+          profit: "Ganancia",
+          balance: "Saldo",
+          next: "Siguiente día",
+          seeScore: "Ver puntaje final",
+          ledgerHeading: "Libro mayor",
+          thDay: "Día",
+          thSold: "Vend.",
+          thRev: "Ing.",
+          thCogs: "Costo",
+          thProfit: "Gan.",
+          thCash: "Efect.",
+          endHeading: "Puesto cerrado",
+          score: "Puntaje",
+          net: "Neto",
+          cupsSold: "Vasos vendidos",
+          again: "Jugar de nuevo",
+          footer: "Solo archivo local. Abre index.html en el navegador. La lógica está en game-logic.js.",
+          liveDay: "Día {day}: vendidos {sold}, ingresos {rev}, ganancia {profit}, saldo {bal}. {lesson}"
+        }
+      };
+
+      function t(key) {
+        return I18N[lang][key] || I18N.en[key] || key;
+      }
+
+      function money(cents) {
+        return LemonadeStand.formatMoney(cents);
+      }
+
+      function applyStaticI18n() {
+        document.documentElement.lang = lang;
+        $("title").textContent = t("title");
+        $("tagline").textContent = t("tagline");
+        $("langToggle").textContent = t("langBtn");
+        $("langToggle").setAttribute("aria-label", t("langAria"));
+        $("langToggle").setAttribute("aria-pressed", lang === "es" ? "true" : "false");
+        $("setupHeading").textContent = t("setupHeading");
+        $("setupBlurb").textContent = t("setupBlurb");
+        $("labelDays").childNodes[0].textContent = t("labelDays") + " ";
+        $("labelSeed").childNodes[0].textContent = t("labelSeed") + " ";
+        $("startBtn").textContent = t("start");
+        $("buyHeading").textContent = t("buyHeading");
+        $("buyPrices").textContent = t("buyPrices");
+        $("labelLemons").childNodes[0].textContent = t("lemons") + " ";
+        $("labelSugar").childNodes[0].textContent = t("sugar") + " ";
+        $("labelCups").childNodes[0].textContent = t("cups") + " ";
+        $("buyBtn").textContent = t("buy");
+        $("priceHeading").textContent = t("priceHeading");
+        $("labelPrice").childNodes[0].textContent = t("labelPrice") + " ";
+        $("openBtn").textContent = t("open");
+        $("booksHeading").textContent = t("booksHeading");
+        $("ledgerHeading").textContent = t("ledgerHeading");
+        $("thDay").textContent = t("thDay");
+        $("thSold").textContent = t("thSold");
+        $("thRev").textContent = t("thRev");
+        $("thCogs").textContent = t("thCogs");
+        $("thProfit").textContent = t("thProfit");
+        $("thCash").textContent = t("thCash");
+        $("endHeading").textContent = t("endHeading");
+        $("againBtn").textContent = t("again");
+        $("footerNote").textContent = t("footer");
+        if (game) {
+          game.setLang(lang);
+          renderStats();
+          renderLedger();
+          if (lastDayResult && !$("dayResult").classList.contains("hidden")) {
+            var hist = game.getState().history;
+            lastDayResult = hist[hist.length - 1] || lastDayResult;
+            paintDayResult(lastDayResult);
+          }
+          if (lastSummary && !$("end").classList.contains("hidden")) {
+            showEnd(game.summarize());
+          }
+        } else {
+          updateBuyHint();
+        }
+      }
+
+      function announce(text) {
+        var live = $("ariaLive");
+        live.textContent = "";
+        // Force a DOM change so screen readers re-announce.
+        setTimeout(function () { live.textContent = text; }, 20);
+      }
+
+      function renderStats() {
+        var s = game.getState();
+        $("dayTitle").textContent = s.finished
+          ? t("done")
+          : t("dayOf").replace("{n}", s.dayNumber).replace("{d}", s.days);
+        if (s.today) {
+          $("weatherLine").textContent = t("weather") + s.today.weatherLabel;
+          $("eventLine").textContent = t("event") + s.today.eventLabel;
+        }
+        $("stats").innerHTML =
+          stat(t("cash"), money(s.cashCents)) +
+          stat(t("lemons"), s.inventory.lemons) +
+          stat(t("sugar"), s.inventory.sugar) +
+          stat(t("cups"), s.inventory.cups) +
+          stat(t("makeable"), s.makeable);
+        updateBuyHint();
+      }
+
+      function stat(label, value) {
+        return '<div class="stat"><b>' + label + "</b><span>" + value + "</span></div>";
+      }
+
+      function updateBuyHint() {
+        var plan = LemonadeStand.purchaseCost({
+          lemons: $("buyLemons").value,
+          sugar: $("buySugar").value,
+          cups: $("buyCups").value,
+        });
+        $("buyHint").textContent = t("buyHint").replace("{cost}", money(plan.cost));
+      }
+
+      function renderLedger() {
+        if (!game) {
+          $("ledgerBody").innerHTML = "";
+          return;
+        }
+        var s = game.getState();
+        $("ledgerBody").innerHTML = s.history.map(function (h) {
+          return "<tr><td>" + h.day + "</td><td>" + h.sold + "</td><td>" + money(h.revenueCents) +
+            "</td><td>" + money(h.costsCents) + "</td><td>" + money(h.profitCents) +
+            "</td><td>" + money(h.balanceCents) + "</td></tr>";
+        }).join("");
+      }
+
+      function paintDayResult(d) {
+        lastDayResult = d;
+        $("dayStats").innerHTML =
+          stat(t("wanted"), d.customersWanted) +
+          stat(t("sold"), d.sold) +
+          stat(t("revenue"), money(d.revenueCents)) +
+          stat(t("cogs"), money(d.costsCents)) +
+          stat(t("profit"), money(d.profitCents)) +
+          stat(t("balance"), money(d.balanceCents));
+        $("dayLesson").textContent = d.lesson;
+        $("dayResult").classList.remove("hidden");
+        announce(
+          t("liveDay")
+            .replace("{day}", d.day)
+            .replace("{sold}", d.sold)
+            .replace("{rev}", money(d.revenueCents))
+            .replace("{profit}", money(d.profitCents))
+            .replace("{bal}", money(d.balanceCents))
+            .replace("{lesson}", d.lesson)
+        );
+      }
+
+      function showEnd(summary) {
+        lastSummary = summary;
+        $("play").classList.add("hidden");
+        $("end").classList.remove("hidden");
+        $("endStats").innerHTML =
+          stat(t("score"), summary.score) +
+          stat(t("cash"), money(summary.endingCashCents)) +
+          stat(t("net"), money(summary.netProfitCents)) +
+          stat(t("cupsSold"), summary.totalSold);
+        $("endTakeaway").textContent = summary.takeaway;
+        announce(t("score") + " " + summary.score + ". " + summary.takeaway);
+      }
+
+      $("langToggle").addEventListener("click", function () {
+        lang = lang === "en" ? "es" : "en";
+        applyStaticI18n();
+      });
+
+      $("startBtn").addEventListener("click", function () {
+        var seedVal = $("seed").value;
+        var seed = seedVal === "" ? (Date.now() % 1000000) : Number(seedVal);
+        game = LemonadeStand.createGame({
+          seed: seed,
+          days: Number($("days").value),
+          lang: lang,
+        });
+        awaitingNext = false;
+        lastDayResult = null;
+        lastSummary = null;
+        $("setup").classList.add("hidden");
+        $("end").classList.add("hidden");
+        $("play").classList.remove("hidden");
+        $("dayResult").classList.add("hidden");
+        $("openBtn").disabled = false;
+        $("buyBtn").disabled = false;
+        $("nextBtn").textContent = t("next");
+        renderStats();
+        renderLedger();
+      });
+
+      ["buyLemons", "buySugar", "buyCups"].forEach(function (id) {
+        $(id).addEventListener("input", updateBuyHint);
+      });
+
+      $("buyBtn").addEventListener("click", function () {
+        if (!game || awaitingNext) return;
+        $("buyError").classList.add("hidden");
+        var result = game.buy({
+          lemons: $("buyLemons").value,
+          sugar: $("buySugar").value,
+          cups: $("buyCups").value,
+        });
+        $("buyLemons").value = 0;
+        $("buySugar").value = 0;
+        $("buyCups").value = 0;
+        renderStats();
+        if (result.capped) {
+          $("buyError").textContent = t("buyCapped")
+            .replace("{l}", result.purchase.lemons)
+            .replace("{s}", result.purchase.sugar)
+            .replace("{c}", result.purchase.cups);
+          $("buyError").classList.remove("hidden");
+        }
+      });
+
+      $("openBtn").addEventListener("click", function () {
+        if (!game || awaitingNext) return;
+        var result = game.runDay($("price").value);
+        if (!result.ok) return;
+        paintDayResult(result.day);
+        renderLedger();
+        awaitingNext = true;
+        $("openBtn").disabled = true;
+        $("buyBtn").disabled = true;
+        $("nextBtn").textContent = result.finished ? t("seeScore") : t("next");
+        $("nextBtn").onclick = function () {
+          if (result.finished) {
+            showEnd(result.summary);
+            return;
+          }
+          awaitingNext = false;
+          $("dayResult").classList.add("hidden");
+          $("openBtn").disabled = false;
+          $("buyBtn").disabled = false;
+          renderStats();
+        };
+      });
+
+      $("againBtn").addEventListener("click", function () {
+        $("end").classList.add("hidden");
+        $("setup").classList.remove("hidden");
+        game = null;
+        lastDayResult = null;
+        lastSummary = null;
+      });
+
+      applyStaticI18n();
+      updateBuyHint();
+    })();
+  </script>
+</body>
+</html>
