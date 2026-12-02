@@ -22,3 +22,5 @@ Offline single-folder game. Open `index.html` in a browser. No server, no accoun
 ```bash
 node games/lemonade-stand/game-logic.test.js
 ```
+
+In the portal: Games → 🍋 Lemonade Stand (`lemonade_ui.py` inlines `game-logic.js` into this page; tests in `tests/test_lemonade_ui.py`).

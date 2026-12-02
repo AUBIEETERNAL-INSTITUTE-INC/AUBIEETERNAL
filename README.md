@@ -27,6 +27,10 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Dec 1, 2026: Lemonade Stand is now in the portal's Games menu**
+
+- The offline Lemonade Stand budgeting game now opens inside the portal: **Games → 🍋 Lemonade Stand** (also under Play in the grouped menu), next to Family Games. It shows the same `games/lemonade-stand/` page in a frame, nothing new is saved or sent, no accounts. New `lemonade_ui.py` (inlines `game-logic.js` into the page) plus `tests/test_lemonade_ui.py`. The Spanish text still needs a human reviewer. Standalone use is unchanged: open `games/lemonade-stand/index.html`.
+
 **Dec 1, 2026: Lemonade Stand budgeting game (offline)**
 
 - New `games/lemonade-stand/`: a kid and family friendly practice game. Set a price, buy lemons, sugar and cups from a $20 start, play weather and event cards across a 7 to 14 day run, and see each day's revenue, costs, profit, balance and a one-line money lesson, then an end score and takeaway. One HTML file plus a pure-logic JS file, works offline, no accounts, no tracking, no data collected, English and Spanish toggle (Spanish text needs a reviewer). Run the logic tests with `node games/lemonade-stand/game-logic.test.js`.
