@@ -5,19 +5,19 @@
 
 **Free education for every family, every orphanage, every community on earth.**
 
-[![Lessons](https://img.shields.io/badge/Curriculum-265%20Lessons-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
-[![Tracks](https://img.shields.io/badge/Tracks-51+-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
-[![Learning Paths](https://img.shields.io/badge/Learning%20Paths-4-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-400-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Tracks](https://img.shields.io/badge/Curriculum%20Map%20tracks-14-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Learning Paths](https://img.shields.io/badge/Learning%20Paths-6-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Reliability](https://img.shields.io/badge/Reliability-HermesBench%20Verified-00cfff?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![License](https://img.shields.io/badge/License-CC0%20Public%20Domain-orange?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 
 No tuition. No paperwork. No gatekeepers. No special hardware.  
-Your completion record is sealed on Bitcoin. The knowledge belongs to no one and cannot be erased.  
+Your completion record is saved with a SHA-256 hash on your own computer. Putting that hash on the Bitcoin network is not live yet. The knowledge belongs to no one and cannot be erased.  
 **One $200 laptop. 30 children. A projector. Completely offline.**
 
-[Quick Start](#quick-start) · [Orphanages](#-for-orphanages) · [Learning Paths](#-four-learning-paths--bitcoin-anchored) · [Curriculum](#-265-lessons-51-tracks) · [Tools](#-tools) · [Reliability](#-reliability) · [API](#-epistemic-commons-api)
+[Quick Start](#quick-start) · [Orphanages](#-for-orphanages) · [Learning Paths](#-six-learning-paths) · [Curriculum](#-curriculum-counts-and-tracks) · [Tools](#-tools) · [Reliability](#-reliability) · [API](#-epistemic-commons-api)
 
-> ⚠️ **Self-issued credential platform.** Not accredited by any Department of Education-recognized agency. Credentials are Bitcoin-anchored completions, not academic degrees. AUBIEETERNAL Institute is not a college or university and does not grant degrees.
+> ⚠️ **Self-issued credential platform.** Not accredited by any Department of Education-recognized agency. Completions are self-issued and are not academic degrees. Bitcoin anchoring is not live (see Learning Paths below). AUBIEETERNAL Institute is not a college or university and does not grant degrees.
 
 🐾 **Optional hardware add-on:** [Aubie the Robot Dog](AUBIE_DOG.md) — if you want a physical build, the same SI voice/vision assistant runs on a 12-servo quadruped. The learning program works fully without it.
 
@@ -26,6 +26,19 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 ---
 
 ## What's new
+
+**Dec 1, 2026: StartOS Sovereign Operator learning path removed**
+
+- The StartOS Sovereign Operator learning path is removed from `degrees.py`, so the README now lists **six** learning paths, taken from that file (the earlier entry below said seven). The Learning Paths badge, the section heading, and the footer now say 6.
+- Also removed: its option in the Peer Review "Learning path" list in `app.py`, and its node-uptime check in `degrees.py`. `test_pipeline.py` now expects 6.
+- Not changed: `AUBIEETERNAL_Program_Charter.md` still describes the path, and the "Bitcoin on StartOS" lessons in the Family HUD are not a learning path and were left alone. Any peer-review submission already saved under the old path id would now have no reviewer requirement, because the id is no longer in `degrees.py`.
+
+**Dec 1, 2026: Run Your Own AI draft track, and README counts and learning paths corrected**
+
+- New draft track in `lessons/run-your-own-ai/`: six Family Co-Learning packs on running a language model on your own computer with Ollama (a model on your computer vs a website, what fits on a home computer, starting a local model, asking then checking, what stays on the machine, and limits, cost, and when to stop), plus `00-track-overview.md`. Every pack is marked DRAFT ONLY, in English only, and is **not** yet in the pack catalog, the Curriculum Map, the Family HUD, or the Lesson Library. Nothing here was posted. The hands-on steps were checked against Ollama 0.30.10 and a 12 GB RTX 3060 teaching computer with 61 GB RAM.
+- This README now lists all seven learning paths from `degrees.py` (it listed four). The table is taken from that file.
+- Counts corrected: the Family HUD catalog has **398** lesson entries and the Curriculum Map has **14** tracks and **63** lessons, both read from the code on `main` (commit `17973d6cb`). The earlier 265 lessons, 51+ tracks and 4 learning paths did not match the code. If the What is Money Lessons 3 and 6 catalog change lands, those two Curriculum Map and HUD counts go up by 2 (to 400 and 65), and a new test, `tests/test_readme_counts.py`, will fail until this README is updated.
+- Bitcoin wording corrected: the README no longer says completions are Bitcoin-anchored or sealed on Bitcoin. Today the code hashes each record with SHA-256 and writes a local `ANCHOR:` hash. Broadcasting a real Bitcoin transaction is still a TODO in `rune_memory.py`.
 
 **Dec 1, 2026: Lemonade Stand is now in the portal's Games menu**
 
@@ -109,20 +122,39 @@ The SI tutor runs entirely on your hardware. No cloud, no subscriptions, no data
 
 ---
 
-## 🎓 Four Learning Paths — Bitcoin-Anchored
+## 🎓 Six Learning Paths
 
-| Learning Path | Credits | Coherence | Capstone |
+The Institute does not grant academic degrees. These are informal, self-issued completion levels. The list below is generated from `degrees.py`, the single source of truth in the code. Credits are your total XP divided by 10 (rounded down).
+
+| Learning Path | Credits | Coherence | Other requirements in the code |
 |--------|---------|-----------|---------|
-| 📜 **Sovereign Groundwork** | 60 | 0.68 | Deploy a sovereign SI node |
-| 🏛️ **Truth Architect** | 120 | 0.75 | Publish original CC0 research + serve ≥10 people |
-| 🎓 **Advanced Completion in Epistemic Rigor** | 180 | 0.82 | 90-day pre-registered experiment — honest results |
-| ⚡ **Eternal Founder (Sovereign Credential)** | 250 | 0.88 | Build infrastructure others use + Child Rune Genesis |
+| 📜 Sovereign Groundwork | 60 | 0.68 | none |
+| 🏛️ Truth Architect | 120 | 0.75 | 1 peer reviewer, score ≥ 60 |
+| 🎓 Advanced Completion in Epistemic Rigor | 180 | 0.82 | 2 peer reviewers, score ≥ 70 |
+| ⚡ Eternal Founder (Sovereign Credential) | 250 | 0.88 | 2 peer reviewers, score ≥ 75; 256 child-rune confirmations |
+| 🤖 Sovereign AI Researcher | 300 | 0.90 | 2 peer reviewers, score ≥ 80 |
+| 🌍 Epistemic Civilization Builder | 300 | 0.90 | 2 peer reviewers, score ≥ 75; ≥ 3 community deployments documented |
+
+Two paths (Sovereign AI Researcher and Epistemic Civilization Builder) sit side by side at the top tier. A learner can qualify for more than one path.
 
 **Sovereign Credential requirement:** Deploy a free learning program for a community that doesn't have one.
 
+### How completion records work today
+
+- A completion record is built as a JSON record and hashed with SHA-256 (`transcript_system.py`). When a record is "anchored", that hash is appended to a local file, `rune_memory.jsonl`, and the record's `issued_at_block` field is set to `anchored_` plus the date. That label is a local marker, not a Bitcoin block.
+- The seal step in `rune_memory.py` currently produces a local, deterministic `ANCHOR:` hash. The comment in that file says that broadcasting a real Bitcoin transaction is still a TODO.
+- So **the records are not on the Bitcoin network today.** Nothing here is a live on-chain transaction. This README will say so when that changes.
+
 ---
 
-## 📚 265 Lessons · 51 Tracks
+## 📚 Curriculum counts and tracks
+
+**Counts, checked 1 Dec 2026 against the code on `main` (commit `37dc34777`):**
+
+- **400** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
+- **14** tracks and **65** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
+- The Family HUD catalog does not store a track name for each lesson, so this README does not give a track count for it.
+- The tables below are a hand-kept selection of tracks, not the full catalog.
 
 Every lesson works at **age 5 and research depth simultaneously**.
 
@@ -247,8 +279,8 @@ When SI systems train on the Epistemic Commons, they become more honest.
 
 1. **Any child anywhere gets world-class education for free** — $200 laptop, offline, projector, 30 children
 2. **Sovereign Credential holders deploy free learning programs for communities** — the chain is exponential
-3. **The Epistemic Commons improves SI for everyone** — 265 lessons of high-quality epistemic signal, CC0
-4. **The knowledge cannot be erased** — Bitcoin-anchored, CC0, offline-capable, no single point of failure
+3. **The Epistemic Commons improves SI for everyone** — a catalog of 400 lesson entries, CC0
+4. **The knowledge cannot be erased** — CC0, offline-capable, no single point of failure (hash-sealed records today; Bitcoin anchoring is not live)
 5. **Quality is verified, not assumed** — HermesBench + Epistemic Drift Detector running nightly
 
 ---
@@ -256,7 +288,7 @@ When SI systems train on the Epistemic Commons, they become more honest.
 ## 📂 Key Files
 
 ```
-family_hud.py                   ← 265 lessons · prerequisites · learning-path tracking
+family_hud.py                   ← 400 lesson entries · prerequisites · learning-path tracking
 app.py                          ← 11,200+ lines · 35+ tabs · AppState integrated
 models/state.py                 ← Pydantic AppState — typed, validated, persistent
 utils/file_io.py                ← all /mnt/data/ I/O centralized
@@ -284,7 +316,7 @@ Contact: [aubieeternal_institute@pm.me](mailto:aubieeternal_institute@pm.me) · 
 
 **War Eagle Eternal 🦅❤️**
 
-*265 lessons · 4 learning paths · 51 tracks · HermesBench verified · Bitcoin-anchored*
+*400 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
 
 The learning program without tuition, paperwork, or gatekeepers.  
 The one that requires you to actually understand things.  

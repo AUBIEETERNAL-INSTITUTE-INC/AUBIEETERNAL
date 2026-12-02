@@ -53,14 +53,6 @@ DEGREES: List[Dict] = [
         "peer_review": {"min_reviewers": 1, "min_score": 60}, "active_req": None,
     },
     {
-        "id": "startos_operator", "name": "🖥️ StartOS Sovereign Operator", "emoji": "🖥️",
-        "credits": 200, "coherence": 0.82, "badge": "Infrastructure", "tier": 3,
-        "description": "Runs sovereign infrastructure and deploys it for community.",
-        "special_rune": None,
-        "peer_review": {"min_reviewers": 1, "min_score": 60},
-        "active_req": "Node running >= 90 days",
-    },
-    {
         "id": "master_epistemic_rigor", "name": "🎓 Advanced Completion in Epistemic Rigor", "emoji": "🎓",
         "credits": 180, "coherence": 0.82, "badge": "Advanced Completion", "tier": 4,
         "description": "Conducts rigorous pre-registered research.",
@@ -139,8 +131,6 @@ def degrees_earned(
         if d.get("special_rune") and child_rune_confirmations < d["special_rune"]:
             continue
         if d["id"] == "epistemic_civilization_builder" and deployments and deployments < 3:
-            continue
-        if d["id"] == "startos_operator" and node_days and node_days < 90:
             continue
         earned.append(d)
     return earned
