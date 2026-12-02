@@ -17,7 +17,8 @@
       "poster": "videos/lesson-01-what-is-money/thumb-1.png",
       "orientation": "landscape",
       "summary": "Why lemonade won't buy stickers, and how money's three jobs fix that: paying for things, comparing prices, and saving for later.",
-      "try_it": "Set up a pretend-token Swap Market at home. No real money needed."
+      "try_it": "Set up a pretend-token Swap Market at home. No real money needed.",
+      "family_night": "family-night/what-is-money-01.html"
     },
     {
       "id": "lesson-02",
@@ -27,7 +28,8 @@
       "poster": "videos/lesson-02-cash-flow/thumb-1.png",
       "orientation": "landscape",
       "summary": "The lemonade stand earned 10 pretend tokens, then 12 went out and the jar was empty. Cash flow is money in minus money out over a week or a month — when more comes in than goes out, the jar grows.",
-      "try_it": "Keep a one-week token chart at home, sorting pretend tokens into earning, gifts, spending, saving, and giving. No real money needed."
+      "try_it": "Keep a one-week token chart at home, sorting pretend tokens into earning, gifts, spending, saving, and giving. No real money needed.",
+      "family_night": "family-night/what-is-money-02.html"
     },
     {
       "id": "lesson-03",
@@ -37,7 +39,8 @@
       "poster": "videos/lesson-03-history-of-money/poster.png",
       "orientation": "portrait",
       "summary": "Shells. Stone wheels. Gold coins. Paper receipts. People have paid each other with all of them. Money has taken many shapes, but the jobs it does stay the same.",
-      "try_it": "Try a Money Through Time market at home with pretend tokens only. No real money needed."
+      "try_it": "Try a Money Through Time market at home with pretend tokens only. No real money needed.",
+      "family_night": "family-night/what-is-money-03.html"
     },
     {
       "id": "lesson-04",
@@ -47,7 +50,8 @@
       "poster": "videos/lesson-04-sound-vs-unsound-money/cover-1080x1920.png",
       "orientation": "portrait",
       "summary": "Maya's lemonade costs 1 pretend note. Then the note keeper makes 10 more notes, and the same lemonade costs 2. Sound money keeps doing its jobs — paying, comparing, and saving for later — when people can trust how much of it there is. No investment advice.",
-      "try_it": "Try the Sound or Unsound game at home. Pretend tokens only. No real money needed."
+      "try_it": "Try the Sound or Unsound game at home. Pretend tokens only. No real money needed.",
+      "family_night": "family-night/what-is-money-04.html"
     },
     {
       "id": "lesson-05",
@@ -57,7 +61,8 @@
       "poster": "videos/lesson-05-why-bitcoin-is-interesting/poster.png",
       "orientation": "portrait",
       "summary": "Try the Shared Notebook Game. Everyone keeps a matching copy of a notebook, announces each trade, and marks it with a key card. Then see what happens if someone adds extra tokens, spends one token twice, or turns a key card face down.",
-      "try_it": "Play the Shared Notebook Game at home, about 15 to 20 minutes, with pretend tokens only. No real money needed."
+      "try_it": "Play the Shared Notebook Game at home, about 15 to 20 minutes, with pretend tokens only. No real money needed.",
+      "family_night": "family-night/what-is-money-05.html"
     },
     {
       "id": "lesson-06",
@@ -67,7 +72,8 @@
       "poster": "videos/lesson-06-practical-family-money/poster.png",
       "orientation": "portrait",
       "summary": "Maya gets 10 pretend tokens a week. A snack costs 2. A kite costs 24. She plans first: 5 tokens to Spend, 4 to Later, and 1 to Share. Four tokens a week, for six weeks, is 24 — and she still has tokens to spend. Price is not the same as value. Ask: do I need it, or want it? And what do I give up?",
-      "try_it": "Try the Three Jars Week at home, about 20 to 25 minutes, with pretend tokens only. No real money needed."
+      "try_it": "Try the Three Jars Week at home, about 20 to 25 minutes, with pretend tokens only. No real money needed.",
+      "family_night": "family-night/what-is-money-06.html"
     },
     {
       "id": "digital-safety-pause",
@@ -77,7 +83,8 @@
       "poster": "videos/digital-safety-pause/poster.png",
       "orientation": "portrait",
       "summary": "A message says \"Click now, or your account will be closed.\" Messages like this want you to rush. Use the Pause: stop and don't tap the link, don't send a password, a code, or money, and check another way, such as calling the person yourself or asking a family member face to face. A private account or a locked chat is a strong lock, but the Pause works on every app.",
-      "try_it": "Tonight, about 5 minutes: read one scam warning together and answer out loud, \"If this message arrived tomorrow, what would we do first?\" Then write three short family rules. No new accounts and nothing to buy."
+      "try_it": "Tonight, about 5 minutes: read one scam warning together and answer out loud, \"If this message arrived tomorrow, what would we do first?\" Then write three short family rules. No new accounts and nothing to buy.",
+      "family_night": "family-night/digital-safety-meta-apps.html"
     },
     {
       "id": "digital-safety-passwords",
@@ -87,7 +94,8 @@
       "poster": "videos/digital-safety-passwords/poster.png",
       "orientation": "portrait",
       "summary": "A toy box has a lock that opens with a secret code. A password is a secret that keeps an account in the right hands: like a house key, don't share it, don't type it into a message, and don't use the same one everywhere. A passkey lets you approve a sign-in the same way you unlock your phone, with a face, a fingerprint, or a device PIN, so you usually don't type a password. A second check is an extra step after the password, so someone who learns the password still needs that second step.",
-      "try_it": "As a family, about 15 to 20 minutes: a parent opens the security settings on one grown-up account while children watch the idea and never see, type, or hear the actual password. Then write one family line, such as \"We do not share passwords in messages, and we pause if someone asks for a code.\" No child account is needed."
+      "try_it": "As a family, about 15 to 20 minutes: a parent opens the security settings on one grown-up account while children watch the idea and never see, type, or hear the actual password. Then write one family line, such as \"We do not share passwords in messages, and we pause if someone asks for a code.\" No child account is needed.",
+      "family_night": "family-night/digital-safety-passwords-and-passkeys.html"
     }
   ],
   "more_reels": [

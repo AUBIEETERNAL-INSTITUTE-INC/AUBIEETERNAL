@@ -1,0 +1,98 @@
+{
+  "what-is-money-01": {
+    "title": "What money is",
+    "big_idea": "Money is a tool people use so a trade does not get stuck. You can pay with it, compare prices, and save some for later.",
+    "questions": [
+      {"who": "child", "text": "What trade got stuck before anyone had money to help?"},
+      {"who": "adult", "text": "Which job of money showed up this week: paying, comparing, or saving?"},
+      {"who": "child", "text": "What is money, in one or two sentences?"}
+    ],
+    "activity": "About 10 minutes. Cut paper coins. Pick two household items. First trade item for item. Then trade using the paper coins. Give the items back. Use no real money. Nothing is bought.",
+    "safety_tip": "A favorite toy can matter and still not be money.",
+    "shortened": true
+  },
+  "what-is-money-02": {
+    "title": "Money in and money out",
+    "big_idea": "Cash flow is what comes in minus what goes out over a week. When more comes in, the jar grows.",
+    "questions": [
+      {"who": "child", "text": "Did the jar grow this week, or did more go out than came in?"},
+      {"who": "adult", "text": "Is a movie of the whole week more useful than one snapshot of the jar?"},
+      {"who": "child", "text": "What is cash flow?"}
+    ],
+    "activity": "About 10 minutes. Draw a chart with In, Spend, Save, and Give. Use paper coins for one pretend day. Write what came in and what went out. Give the coins back.",
+    "safety_tip": "Saving is not the same as losing the coins.",
+    "shortened": true
+  },
+  "what-is-money-03": {
+    "title": "How money has changed",
+    "big_idea": "People have paid with shells, stones, coins, and paper notes. The shape changes. The jobs stay.",
+    "questions": [
+      {"who": "child", "text": "If you could pick anything to be money, what would you pick, and would it spoil?"},
+      {"who": "adult", "text": "Why do you accept the money you are paid in?"},
+      {"who": "child", "text": "What is one problem coins solved compared with trading food?"}
+    ],
+    "activity": "About 10 minutes. Pick a toy, a crayon, and a drawing. Try one direct swap. Then use paper coins for a second swap. Give everything back. Use no real money.",
+    "safety_tip": "Money was not always paper or coins.",
+    "shortened": true
+  },
+  "what-is-money-04": {
+    "title": "Money people can trust",
+    "big_idea": "Sound money keeps doing its jobs when people can trust how much of it there is. If someone quietly makes more notes, the same lemonade can cost more pretend notes.",
+    "questions": [
+      {"who": "child", "text": "A button, a scrap of paper, or a cup of water: which lasts, can be split, is hard to copy, and has a supply you can trust?"},
+      {"who": "adult", "text": "Why do you trust that this week's pay will still cover about the same lemonade next month?"},
+      {"who": "child", "text": "What is the difference between money people can trust and money they cannot?"}
+    ],
+    "activity": "About 10 minutes. Start with 10 paper notes. Pretend lemonade costs 1 note. Add 10 more notes and set the price to 2. Ask what 5 saved notes can get. Put the notes away. This is a game, not advice.",
+    "safety_tip": "Paper versus metal is not a good enough test.",
+    "shortened": true
+  },
+  "what-is-money-05": {
+    "title": "The shared notebook game",
+    "big_idea": "Instead of one person keeping the only notebook, everyone can keep a matching copy and check new lines together.",
+    "questions": [
+      {"who": "child", "text": "Who has to agree before anyone adds extra paper coins?"},
+      {"who": "adult", "text": "When is it useful that a written line cannot be undone, and when is that a risk?"},
+      {"who": "child", "text": "Why do matching notebooks catch someone spending the same paper coin twice?"}
+    ],
+    "activity": "About 10 minutes. Each person gets a sheet and a doodle only they can copy. The rule is: we start with 21 paper coins, and no one adds more unless everyone agrees. Write one pretend trade on every sheet. Then one person tries to add 10 extra coins, and the others decide.",
+    "safety_tip": "A shared notebook is not a magic undo. A lost key card may mean those paper coins cannot move.",
+    "shortened": true
+  },
+  "what-is-money-06": {
+    "title": "Spend, save, and share",
+    "big_idea": "A plan can split pretend coins into spend, later, and share. Price is not the same as how much you value something.",
+    "questions": [
+      {"who": "child", "text": "Tell about a time you waited because you were sure you would get it later."},
+      {"who": "adult", "text": "Which money habit do you want children to see this week?"},
+      {"who": "child", "text": "What do you give up when you choose one thing?"}
+    ],
+    "activity": "About 10 minutes. Count out 10 paper coins. Label three jars Spend, Later, and Share. Put 5, 4, and 1 in them. A pretend kite costs 8 from the Later jar. Ask how many weeks of 4 that takes. Give the coins back.",
+    "safety_tip": "Choosing a small treat now can be about more than self-control.",
+    "shortened": true
+  },
+  "digital-safety-meta-apps": {
+    "title": "Pause before you tap",
+    "big_idea": "Some messages want you to rush. Stop. Do not tap. Check with a person you trust.",
+    "questions": [
+      {"who": "child", "text": "A note says tap now or something bad will happen. What is your first step, and who do you show it to?"},
+      {"who": "adult", "text": "Which family rule will you keep this week?"},
+      {"who": "child", "text": "Why is a locked door not enough if you open it for a stranger?"}
+    ],
+    "activity": "About 10 minutes. On paper, write a warning: Tap now or your box will be locked. Do not use a phone. Talk about what you would do first. Then write three family rules: do not tap a rushed note, do not share a secret, and ask a grown-up. No accounts. Nothing to get.",
+    "safety_tip": "A lock does not stop a trick from a person you chose to talk to.",
+    "shortened": true
+  },
+  "digital-safety-passwords-and-passkeys": {
+    "title": "A secret and a second check",
+    "big_idea": "A password is a secret, like a house key. A second check is an extra yes from a person you trust.",
+    "questions": [
+      {"who": "child", "text": "If the same secret word opened three boxes, what could go wrong?"},
+      {"who": "adult", "text": "Where will you keep a second check that is not on the same scrap of paper as the secret?"},
+      {"who": "child", "text": "Why should you pause when someone asks you for a code?"}
+    ],
+    "activity": "About 10 minutes. Use a toy box or a closed book. Agree on a secret word, and do not write it where others can see it. Talk about how the same word on three boxes would open all three. Then add a rule that a grown-up also has to say yes. No phone. No account. Do not use a real secret from a real service.",
+    "safety_tip": "Do not share a secret in a message, and pause if someone asks you for a code.",
+    "shortened": true
+  }
+}

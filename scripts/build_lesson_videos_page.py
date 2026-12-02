@@ -33,6 +33,13 @@ def card(item: dict) -> str:
     orientation = item.get("orientation") or "landscape"
     poster = item.get("poster") or ""
     poster_attr = f'\n           poster="{escape(poster, quote=True)}"' if poster else ""
+    sheet = item.get("family_night") or ""
+    sheet_html = ""
+    if sheet:
+        sheet_html = (
+            f'    <p class="sheet"><a href="{escape(str(sheet), quote=True)}">'
+            "Print the Family Money Night sheet</a></p>\n"
+        )
     return f"""  <section class="lesson {escape(orientation)}" id="{escape(item['id'], quote=True)}">
     <span class="tag">{escape(item['tag'])}</span>
     <h2>{escape(item['title'])}</h2>
@@ -42,7 +49,7 @@ def card(item: dict) -> str:
     </video>
     <p>{escape(item['summary'])}</p>
     <div class="try"><strong>Try it as a family:</strong> {escape(item['try_it'])}</div>
-  </section>
+{sheet_html}  </section>
 """
 
 
@@ -87,6 +94,8 @@ def build(data: dict) -> str:
   .lesson p {{ color:var(--muted); }}
   .try {{ border-left:3px solid var(--gold); padding:6px 12px; margin-top:12px; }}
   .try strong {{ color:var(--ink); }}
+  .sheet {{ margin-top:12px; }}
+  .sheet a {{ color:var(--gold); }}
   footer {{ text-align:center; color:var(--muted); font-size:.85rem; padding:20px 16px 40px; }}
   footer a {{ color:inherit; }}
 </style>

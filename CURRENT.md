@@ -1,5 +1,9 @@
 # CURRENT.md
 
+## 2026-12-02 — Family Money Night sheets
+
+Printable one-page sheets for the six What is Money lessons and the two Digital Safety lessons. Generator: scripts/build_family_money_night.py. Output: family-night/. Not pushed.
+
 ## Repos and keys on the rig (2026-09-21)
 
 - `~/AUBIEETERNAL` — Institute repo (public): `AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL`.

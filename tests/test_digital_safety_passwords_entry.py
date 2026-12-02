@@ -14,7 +14,7 @@ MP4_SHA256 = "a49bd2a983b20ab02b2fa3ebaaab381a055e497e479c108cf3acc9e52075aca1"
 def test_public_page_entry_files_and_html():
     data = json.loads((ROOT / "videos" / "lessons.json").read_text(encoding="utf-8"))
     entry = next(e for e in data["lessons"] if e["id"] == "digital-safety-passwords")
-    assert set(entry) == {"id", "tag", "title", "video", "poster", "orientation", "summary", "try_it"}   # no _status draft note
+    assert set(entry) == {"id", "tag", "title", "video", "poster", "orientation", "summary", "try_it", "family_night"}   # no _status draft note
     mp4, poster = ROOT / entry["video"], ROOT / entry["poster"]
     assert hashlib.sha256(mp4.read_bytes()).hexdigest() == MP4_SHA256 and poster.is_file()
     assert entry["video"] in (ROOT / "aubie_ai_video.html").read_text(encoding="utf-8")
