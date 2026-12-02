@@ -27,6 +27,15 @@ Your completion record is sealed on Bitcoin. The knowledge belongs to no one and
 
 ## What's new
 
+**Dec 1, 2026: Lemonade Stand is now in the portal's Games menu**
+
+- The offline Lemonade Stand budgeting game now opens inside the portal: **Games → 🍋 Lemonade Stand** (also under Play in the grouped menu), next to Family Games. It shows the same `games/lemonade-stand/` page in a frame, nothing new is saved or sent, no accounts. New `lemonade_ui.py` (inlines `game-logic.js` into the page) plus `tests/test_lemonade_ui.py`. The Spanish text still needs a human reviewer. Standalone use is unchanged: open `games/lemonade-stand/index.html`.
+
+**Dec 1, 2026: Lemonade Stand budgeting game (offline)**
+
+- New `games/lemonade-stand/`: a kid and family friendly practice game. Set a price, buy lemons, sugar and cups from a $20 start, play weather and event cards across a 7 to 14 day run, and see each day's revenue, costs, profit, balance and a one-line money lesson, then an end score and takeaway. One HTML file plus a pure-logic JS file, works offline, no accounts, no tracking, no data collected, English and Spanish toggle (Spanish text needs a reviewer). Run the logic tests with `node games/lemonade-stand/game-logic.test.js`.
+- Not done yet: the game is not on the lessons page (`aubie_ai_video.html`) and not in the portal Lesson Library. Both entries are still to do before it is posted to Facebook, Instagram or WhatsApp.
+
 **Dec 1, 2026: What is Money Lessons 3 and 6 in the Family Co-Learning pack catalog**
 
 - The portal Lesson Library already listed What is Money Lessons 1–6. This change adds Lessons 3 and 6 to the Family Co-Learning pack catalog (`lesson_packs.py`), so they also show up on the Curriculum Map, in the family lesson tree, and in Family Co-Learning, like Lessons 1, 2, 4 and 5.
