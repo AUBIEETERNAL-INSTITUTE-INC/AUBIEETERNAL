@@ -33,6 +33,7 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 - The lesson file `lessons/digital-safety/lesson-passwords-and-passkeys.md` is now in the repository, with its status header changed from DRAFT ONLY to live. The portal Lesson Library lists it as `digital-safety-passwords-and-passkeys` (Digital Safety, lesson 2).
 - Library page code: this lesson has one reflection question and a worked example instead of app guides, so `_safety_sections` in `lesson_library.py` now reads those headings. The first Digital Safety lesson renders as before.
 - Menu names and tap-by-tap steps for passkeys and second checks are not given, because they differ by app and device.
+- The production scripts for both Digital Safety reels are kept private: `videos/digital-safety-pause/script.md` is removed from the repository (a copy is kept outside it) and both script paths are in `.gitignore`.
 - Based on the Dec 1 Digital Safety page entry and charter changes, merged on this branch.
 
 **Dec 1, 2026: Digital Safety reel added to the public lessons page, and its lesson header corrected**

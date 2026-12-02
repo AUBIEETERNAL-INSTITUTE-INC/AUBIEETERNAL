@@ -25,3 +25,10 @@ def test_portal_library_lists_the_digital_safety_lesson():
 def test_lesson_header_is_no_longer_draft_only():
     head = (ROOT / "lessons" / "digital-safety" / "lesson-meta-apps-safety-and-privacy.md").read_text(encoding="utf-8")[:600]
     assert "DRAFT ONLY" not in head and "not yet placed" not in head
+
+
+def test_digital_safety_production_scripts_are_not_published():
+    for folder in ("digital-safety-pause", "digital-safety-passwords"):
+        assert not (ROOT / "videos" / folder / "script.md").exists()
+    ignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "/videos/digital-safety-pause/script.md" in ignore and "/videos/digital-safety-passwords/script.md" in ignore

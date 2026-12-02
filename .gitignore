@@ -135,3 +135,7 @@ tutor_guard.log
 
 # Local hard-links of lesson videos for Streamlit static serving (do not commit mp4 copies)
 /static/videos/
+
+# Digital Safety reel production scripts stay private (copies live in ~/aubieeternal_hub/private-scripts/)
+/videos/digital-safety-pause/script.md
+/videos/digital-safety-passwords/script.md
