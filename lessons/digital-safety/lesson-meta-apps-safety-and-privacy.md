@@ -1,6 +1,6 @@
 # Family Co-Learning — Using Facebook, Instagram, WhatsApp, and Messenger safely
 
-**Status:** DRAFT ONLY. Gate 2. Matthew or Gabriela posts. Do not auto-post or commit without Matthew's yes. This pack is not yet placed in the live curriculum tree.  
+**Status:** Live in the curriculum tree. Approved and posted as a reel on Facebook and Instagram on Dec 1, 2026; the WhatsApp paste text is ready. Posting stays a manual step by the owner or a family helper; nothing here posts automatically.  
 **Who it's for:** Families learning together: younger learners with a parent or other adult guide, teens, and adults.  
 **Money / commercial note:** No real money. AUBIEETERNAL Institute only. Do not include other business or project links.  
 **Opened and checked:** Official Help Center pages listed in Section 6 were opened on 27 Nov 2026 (America/New_York). Menu names and steps below are taken from those pages. Menus can look a little different by device, app version, or country, so if a screen does not match, follow the in-app labels and the official Help Center page for your device.

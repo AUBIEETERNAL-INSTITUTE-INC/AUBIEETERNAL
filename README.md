@@ -27,6 +27,12 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 1, 2026: Digital Safety reel added to the public lessons page, and its lesson header corrected**
+
+- The "Pause before you click" Digital Safety reel (Lesson 1, 65 seconds, 9:16) is on the public lesson-videos page (`aubie_ai_video.html`, built from `videos/lessons.json` with `scripts/build_lesson_videos_page.py`). The reel and its poster are in `videos/digital-safety-pause/`. It was posted to the Institute's Facebook Page and Instagram account on Dec 1, 2026; the WhatsApp paste text is ready.
+- The portal Lesson Library already had this lesson as `digital-safety-meta-apps` (Digital Safety series, lesson 1), so no new Library row was needed. A test now checks that the Library lists it and that the page entry exists.
+- The lesson file's status header no longer says "DRAFT ONLY ... not yet placed in the live curriculum tree"; it now says the lesson is live. Not changed: no other lesson headers.
+
 **Dec 1, 2026: StartOS Sovereign Operator learning path removed**
 
 - The StartOS Sovereign Operator learning path is removed from `degrees.py`, so the README now lists **six** learning paths, taken from that file (the earlier entry below said seven). The Learning Paths badge, the section heading, and the footer now say 6.
