@@ -235,7 +235,7 @@ def test_lessons_page_shows_the_link_only_when_the_field_is_set():
 
 def test_library_still_loads_and_paths_match_the_builder():
     lessons = ll.library()
-    assert len(lessons) == 9
+    assert len(lessons) == len(ll.catalog()) + len(ll.math_catalog()) + len(ll.coding_catalog()) + len(ll.safety_catalog())
     ids = [lesson_id for lesson_id, _next in bfm.SPECS]
     assert ids == list(ll.FAMILY_NIGHT)
     for lesson_id, rel in ll.FAMILY_NIGHT.items():

@@ -40,6 +40,23 @@ _PHASE1 = (
 )
 
 
+# Math Hall lessons (posted Dec 4, 2026). Same pack format as "What is Money"; each has a video in videos/.
+# (id, number, markdown, video, title, younger-learners label). The titles match videos/lessons.json.
+MATH_SERIES = "Math Hall"
+_MATH = (
+    ("math-hall-1", 1, "lessons/math-hall/lesson-01-groups-of-ten.md",
+     "videos/math-hall-1-groups-of-ten/math-hall-1-groups-of-ten-final-1080x1920.mp4",
+     "Groups of Ten", "Younger learners (about ages 5 to 8)"),
+    ("math-hall-2", 2, "lessons/math-hall/lesson-02-number-line.md",
+     "videos/math-hall-2-number-line/math-hall-2-number-line-final-1080x1920.mp4",
+     "Adding and Taking Away on a Number Line", "Younger learners (about ages 5 to 8)"),
+    ("math-hall-3", 3, "lessons/math-hall/lesson-03-fair-shares.md",
+     "videos/math-hall-3-fair-shares/math-hall-3-fair-shares-final-1080x1920.mp4",
+     "Fair Shares", "Younger learners (about ages 6 to 9)"),
+)
+MATH_OLDER = "Older stretch notes"
+
+
 # Coding lessons (phase 2). Same pack format; no video yet, so the page shows the reading and the practice.
 CODING_SERIES = "Intro to Python"
 _CODING = (
@@ -179,6 +196,20 @@ def catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def math_catalog(root: Path | None = None) -> list[Lesson]:
+    """The Math Hall lessons: markdown pack plus the posted reel. Raises LessonLibraryError if either is missing."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, video, title, younger in _MATH:
+        md_path, video_path = base / md, base / video
+        for needed in (md_path, video_path):
+            if not needed.is_file():
+                raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, MATH_SERIES, number, title, md_path, video_path, None, younger, MATH_OLDER))
+    return lessons
+
+
 def coding_catalog(root: Path | None = None) -> list[Lesson]:
     """The coding lessons (phase 2): markdown pack only, no video."""
     base = Path(root) if root else ROOT
@@ -207,8 +238,8 @@ def safety_catalog(root: Path | None = None) -> list[Lesson]:
 
 
 def library(root: Path | None = None) -> list[Lesson]:
-    """Everything the Lesson Library page lists: the phase-1 lessons, the coding lessons, then Digital Safety."""
-    return catalog(root) + coding_catalog(root) + safety_catalog(root)
+    """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, then Digital Safety."""
+    return catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root)
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:

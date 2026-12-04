@@ -94,3 +94,30 @@ def test_tutor_context_adds_goals_mistakes_and_questions_but_reading_does_not():
 @pytest.mark.skipif(not LESSON2_SOURCE.exists(), reason="the m_hub source of Lesson 2 is not on this machine")
 def test_lesson_two_was_copied_unchanged():
     assert ll.get("what-is-money-02").md_path.read_bytes() == LESSON2_SOURCE.read_bytes()
+
+
+MATH_IDS = ["math-hall-1", "math-hall-2", "math-hall-3"]
+
+
+def test_math_hall_catalog_lists_three_posted_lessons_with_real_videos():
+    lessons = ll.math_catalog()
+    assert [x.id for x in lessons] == MATH_IDS and [x.number for x in lessons] == [1, 2, 3]
+    assert {x.series for x in lessons} == {"Math Hall"}
+    ids = [x.id for x in ll.library()]
+    assert ids[ids.index("math-hall-1"):][:3] == MATH_IDS and ids.index("math-hall-1") == len(ll.catalog())   # right after What is Money
+    for x in lessons:
+        assert x.md_path.is_file() and x.video_path.is_file() and x.video_path.stat().st_size > 1_000_000
+        assert ll.ROOT in x.md_path.parents and ll.ROOT in x.video_path.parents
+        assert x.younger and x.older and "**" not in x.label
+    assert [x.label for x in lessons] == ["Lesson 1: Groups of Ten", "Lesson 2: Adding and Taking Away on a Number Line", "Lesson 3: Fair Shares"]
+
+
+@pytest.mark.parametrize("lesson_id", MATH_IDS)
+def test_math_hall_learner_text_has_no_internal_material(lesson_id):
+    s = ll.sections(ll.get(lesson_id))
+    assert s.kid.startswith("## For younger learners") and s.adult.startswith("## For the grown-up guide")
+    assert s.reflection and s.activity and "## Check for understanding" in s.tutor_context
+    shown = s.reading + "\n" + s.tutor_context
+    for internal in (*_NAMES, "DRAFT ONLY", "Do not post", "Suggested XP", "[VERIFY", "Answer key", "## Practice problems", "Mark Complete"):
+        assert internal not in shown, internal
+    assert not re.search(r"(?i)\b(school|class|teacher|student|grade|degree)\b", shown)

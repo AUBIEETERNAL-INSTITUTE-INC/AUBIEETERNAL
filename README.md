@@ -27,6 +27,13 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 4, 2026: Math Hall lessons 1 to 3 on the lesson videos page and in the Lesson Library**
+
+- The three Math Hall reels, posted to Facebook and Instagram on Dec 4, are now on the public lesson videos page (`aubie_ai_video.html`, built from `videos/lessons.json`): Groups of Ten, Adding and Taking Away on a Number Line, and Fair Shares. Each has its video, poster and a short caption under `videos/math-hall-*`.
+- The portal Lesson Library has a new Math Hall group with the same three lessons: the video, the reading for families, and the Ask the tutor box. All money in these lessons is pretend.
+- The three lesson files no longer carry the draft-only header or the age-range review notes. The age range is now written as "a rough suggestion, not a rule".
+- Tests: the library tests now count the Math Hall lessons, and the Math Hall format test expects the approved wording.
+
 **Dec 2, 2026: Family Money Night sheets for the six money lessons and the two Digital Safety lessons**
 
 - Each of those lessons now has a one-page sheet to print: the big idea, three talking questions, a 10-minute activity with paper and household items, and one safety tip.

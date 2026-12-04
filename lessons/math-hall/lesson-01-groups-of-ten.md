@@ -1,8 +1,7 @@
 # Math Hall Lesson 1: Groups of ten
 
 **Sequence:** Math Hall (Lesson 1 of 3, first draft set)  
-**Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The kid layer is written for younger learners (about ages 5–8, a suggestion only [VERIFY]). Stretch notes are for older kids. Works best with a parent or other adult guide.  
+**Who it's for:** Families learning together. The kid layer is written for younger learners (about ages 5 to 8, a rough suggestion, not a rule). Stretch notes are for older kids. Works best with a parent or other adult guide.  
 **Suggested XP:** 20  
 **Money in this lesson:** Pretend tokens only. No real money.
 
@@ -89,10 +88,8 @@ When your family has done the activity and talked about the reflection question,
 
 ### Steelman for and against this lesson's framing
 
-Counting by tens is fast and matches how we write numbers. A fair counterpoint: some cultures and tools have counted in other groupings, such as dozens, so ten is a very useful choice, not the only possible one.
+Counting by tens is fast and matches how we write numbers. A fair counterpoint: ten is a very useful choice, not the only possible one.
 
-## Sources and [VERIFY] list
+## Sources
 
 - All arithmetic in this pack is worked out step by step inside the pack; it uses no outside facts.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.
-- [VERIFY] "Some cultures and tools have counted in other groupings, such as dozens" needs a source before any public post.

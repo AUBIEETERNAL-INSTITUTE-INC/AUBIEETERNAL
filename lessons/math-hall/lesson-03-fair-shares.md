@@ -1,8 +1,7 @@
 # Math Hall Lesson 3: Fair shares
 
 **Sequence:** Math Hall (Lesson 3 of 3, first draft set)  
-**Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The kid layer is written for younger learners (about ages 6–9, a suggestion only [VERIFY]). Stretch notes are for older kids. Works best with a parent or other adult guide.  
+**Who it's for:** Families learning together. The kid layer is written for younger learners (about ages 6 to 9, a rough suggestion, not a rule). Stretch notes are for older kids. Works best with a parent or other adult guide.  
 **Suggested XP:** 20  
 **Money in this lesson:** Pretend tokens only. No real money.
 
@@ -89,7 +88,6 @@ When your family has done the activity and talked about the reflection question,
 
 Equal shares are a clear, checkable idea of fairness and the starting point for division and fractions. A fair counterpoint: in real families, "fair" can also mean giving according to need, so the math meaning (equal) and the everyday meaning can differ. Both are worth talking about.
 
-## Sources and [VERIFY] list
+## Sources
 
 - All arithmetic in this pack is worked out step by step inside the pack; it uses no outside facts.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.

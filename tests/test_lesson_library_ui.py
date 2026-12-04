@@ -3,6 +3,7 @@
 import pytest
 from streamlit.testing.v1 import AppTest
 
+import lesson_library as ll
 import lesson_tutor as lt
 
 
@@ -35,13 +36,13 @@ def test_list_shows_the_library_lessons_grouped_with_filters_and_the_education_n
     at = _run()
     text = _text(at)
     assert "Lesson Library" in text and "What is Money" in text and "education, not financial advice" in text
-    assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * 9   # 6 money lessons + 1 coding lesson + 2 Digital Safety lessons
+    assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * len(ll.library())   # every listed lesson, including the 3 Math Hall lessons
     radios = {r.label: list(r.options) for r in at.radio}
     assert radios["Show lessons for"] == ["All", "Younger learners", "Older stretch notes"]
     assert radios["Tracks"][0] == "All" and "What is Money" in radios["Tracks"]
     for label in ("Lesson 1:", "Lesson 2:", "Lesson 3:", "Lesson 4:", "Lesson 5:", "Lesson 6:"):
         assert label in text
-    assert "aubieeternal-institute.org" in text
+    assert "Math Hall" in text and "Lesson 3: Fair Shares" in text and "aubieeternal-institute.org" in text
 
 
 def test_a_lesson_page_has_the_video_the_reading_and_the_tutor_box_with_its_notes():
@@ -76,4 +77,4 @@ def test_the_back_button_returns_to_the_list():
     at = _run()
     at.button(key="ll_open_what-is-money-04").click().run()
     at.button(key="ll_back").click().run()
-    assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * 9   # 6 money lessons + 1 coding lesson + 2 Digital Safety lessons
+    assert [b.label for b in at.button] == ["Family progress"] + ["Open lesson"] * len(ll.library())   # every listed lesson, including the 3 Math Hall lessons

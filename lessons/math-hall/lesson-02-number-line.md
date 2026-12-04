@@ -1,8 +1,7 @@
 # Math Hall Lesson 2: Adding and taking away on a number line
 
 **Sequence:** Math Hall (Lesson 2 of 3, first draft set)  
-**Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The kid layer is written for younger learners (about ages 5–8, a suggestion only [VERIFY]). Stretch notes are for older kids. Works best with a parent or other adult guide.  
+**Who it's for:** Families learning together. The kid layer is written for younger learners (about ages 5 to 8, a rough suggestion, not a rule). Stretch notes are for older kids. Works best with a parent or other adult guide.  
 **Suggested XP:** 20  
 **Money in this lesson:** Pretend tokens only. No real money.
 
@@ -88,7 +87,6 @@ When your family has done the activity and talked about the reflection question,
 
 A number line makes adding and taking away visible and links them to measuring. A fair counterpoint: some learners find counting objects in their hands easier at first, so families can use both, and move to the line when ready.
 
-## Sources and [VERIFY] list
+## Sources
 
 - All arithmetic in this pack is worked out step by step inside the pack; it uses no outside facts.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.

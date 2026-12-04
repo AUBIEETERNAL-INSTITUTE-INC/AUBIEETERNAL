@@ -135,7 +135,7 @@ def _render_reading(lesson: ll.Lesson) -> None:
 
 
 def _series_note(lesson: ll.Lesson) -> str:
-    if lesson.series == ll.SERIES:
+    if lesson.series in (ll.SERIES, ll.MATH_SERIES):
         return NOTE_EDUCATION
     if lesson.series == ll.SAFETY_SERIES:
         return NOTE_SAFETY

@@ -31,11 +31,14 @@ def test_lessons_reach_the_curriculum_map_and_family_co_learning():
 def test_packs_follow_the_house_format():
     for p in PACKS:
         t = p.read_text(encoding="utf-8")
-        for need in ("**Status:** DRAFT ONLY", "**Who it's for:** Families learning together", "**Suggested XP:**",
+        # Approved on Dec 4, 2026: the DRAFT ONLY header and the age-range [VERIFY] notes were removed.
+        for need in ("**Who it's for:** Families learning together", "**Suggested XP:**",
                      "Pretend tokens only. No real money.", "## Family Co-Learning Flow", "### 3. Reflection question",
                      "### 4. Practical family activity", "### Answer key", "### Check for understanding (3 questions)",
-                     "## Sources and [VERIFY] list", "[VERIFY]"):
+                     "## Sources"):
             assert need in t, (p.name, need)
+        for gone in ("DRAFT ONLY", "[VERIFY]", "Needs human approval"):
+            assert gone not in t, (p.name, gone)
 
 
 def test_wording_and_501c3_rules():
