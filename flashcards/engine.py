@@ -213,7 +213,7 @@ def generate_basic_math(n: int = 20, seed: int | None = None) -> list[dict]:
             a = rng.randint(0, 10)
             b = rng.randint(0, a)
             ans = a - b
-            front = f"{a} ? {b}"
+            front = f"{a} - {b}"
         cards.append({
             "id": f"bmath-{i}-{a}{op}{b}",
             "front": front,
@@ -227,7 +227,7 @@ def generate_arithmetic(n: int = 20, seed: int | None = None) -> list[dict]:
     rng = random.Random(seed if seed is not None else time.time_ns())
     cards = []
     for i in range(n):
-        op = rng.choice(["+", "-", "?", "?"])
+        op = rng.choice(["+", "-", "\u00d7", "\u00f7"])
         if op == "+":
             a = rng.randint(0, 100)
             b = rng.randint(0, 100 - a)
@@ -237,8 +237,8 @@ def generate_arithmetic(n: int = 20, seed: int | None = None) -> list[dict]:
             a = rng.randint(0, 100)
             b = rng.randint(0, a)
             ans = a - b
-            front = f"{a} ? {b}"
-        elif op == "?":
+            front = f"{a} - {b}"
+        elif op == "\u00d7":
             a = rng.randint(0, 12)
             b = rng.randint(0, 12)
             # keep product within 100
@@ -246,12 +246,12 @@ def generate_arithmetic(n: int = 20, seed: int | None = None) -> list[dict]:
                 a = rng.randint(0, 12)
                 b = rng.randint(0, 12)
             ans = a * b
-            front = f"{a} ? {b}"
-        else:  # ?
+            front = f"{a} \u00d7 {b}"
+        else:  # divide
             b = rng.randint(1, 12)
             ans = rng.randint(0, min(12, 100 // b))
             a = b * ans
-            front = f"{a} ? {b}"
+            front = f"{a} \u00f7 {b}"
         cards.append({
             "id": f"arith-{i}-{front.replace(' ', '')}",
             "front": front,
