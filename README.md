@@ -34,6 +34,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 - The three lesson files no longer carry the draft-only header or the age-range review notes. The age range is now written as "a rough suggestion, not a rule".
 - Tests: the library tests now count the Math Hall lessons, and the Math Hall format test expects the approved wording.
 
+**Dec 3, 2026: The two flashcard draft scripts now run from a plain checkout**
+
+- `scripts/draft_flashcard_decks.py` and `scripts/draft_money_smarts.py` looked for the GPU heat guard in a folder outside this repo, so they stopped with "No module named 'thermal'" on any machine without it. They now use the copy already in `swarm/thermal.py`.
+- New test: `tests/test_draft_scripts_import.py` imports both scripts with an empty home folder. No change to what the scripts ask the model or write.
+
 **Dec 2, 2026: Family Money Night sheets for the six money lessons and the two Digital Safety lessons**
 
 - Each of those lessons now has a one-page sheet to print: the big idea, three talking questions, a 10-minute activity with paper and household items, and one safety tip.

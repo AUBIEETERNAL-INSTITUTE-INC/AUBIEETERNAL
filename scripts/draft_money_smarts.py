@@ -4,7 +4,7 @@ from __future__ import annotations
 import json, sys, time
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "vanhorn-repo" / "aubie-bot"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "swarm"))
 from thermal import wait_for_cool, status_line, TooHot
 from openai import OpenAI
 
