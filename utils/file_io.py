@@ -162,7 +162,7 @@ def write_truth_log(event_type: str, detail: str,
 def save_session_snapshot(session_dict: dict, family_id: str = "default") -> str:
     """Save a session snapshot, return the file path."""
     snap_dir = DATA_DIR / "session_snapshots"
-    snap_dir.mkdir(exist_ok=True)
+    snap_dir.mkdir(parents=True, exist_ok=True)
     ts    = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     fname = snap_dir / f"{family_id}_{ts}.json"
     write_json(fname, {**session_dict, "snapshot_at": ts})

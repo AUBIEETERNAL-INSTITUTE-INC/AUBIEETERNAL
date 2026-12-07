@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 7, 2026: Saving a session snapshot no longer fails on a first run**
+
+- `save_session_snapshot()` in `utils/file_io.py` (and the identical legacy `file_io.py`) tried to make its `session_snapshots` folder without making the data folder above it, so it raised "No such file or directory" when that folder did not exist yet. It now makes the folders it needs, the same as the other helpers in that file.
+- Tests: a new test saves a snapshot into a data folder that does not exist yet, against both copies.
+
 **Dec 4, 2026: Math Hall lessons 1 to 3 on the lesson videos page and in the Lesson Library**
 
 - The three Math Hall reels, posted to Facebook and Instagram on Dec 4, are now on the public lesson videos page (`aubie_ai_video.html`, built from `videos/lessons.json`): Groups of Ten, Adding and Taking Away on a Number Line, and Fair Shares. Each has its video, poster and a short caption under `videos/math-hall-*`.
