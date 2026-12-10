@@ -30,12 +30,12 @@ from enum import Enum
 
 # Pydantic v2 preferred; fall back gracefully
 try:
-    from pydantic import BaseModel, Field, computed_field, field_validator
+    from pydantic import BaseModel, Field, PrivateAttr, computed_field, field_validator
     from pydantic import model_validator
     _PYDANTIC_V2 = True
 except ImportError:
     try:
-        from pydantic import BaseModel, Field, validator
+        from pydantic import BaseModel, Field, PrivateAttr, validator
         _PYDANTIC_V2 = False
     except ImportError:
         raise ImportError("pip install pydantic>=1.10 --break-system-packages")
@@ -247,7 +247,7 @@ class AppState(BaseModel):
     app_version:      str  = "69.0"
 
     # Runtime cache (not persisted)
-    _runtime_cache:   Dict[str, Any] = Field(default_factory=dict, exclude=True)
+    _runtime_cache:   Dict[str, Any] = PrivateAttr(default_factory=dict)
 
     # ── Computed properties ────────────────────────────────────────────────────
 

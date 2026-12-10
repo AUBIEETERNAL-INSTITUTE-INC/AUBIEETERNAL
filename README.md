@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 10, 2026: The typed app-state module loads again**
+
+- `models/state.py` (the Pydantic `AppState` model) failed at import with "Fields must not use names with leading underscores" on current pydantic, so anything that imports it (the state hook near the top of `app.py`, the Social Calibration page) could not load it. Its in-memory `_runtime_cache` is now a pydantic private attribute, which still keeps it out of the saved file.
+- Tests: a new test imports the module, checks the cache is not saved, and does a save and load round trip.
+
 **Dec 4, 2026: Math Hall lessons 1 to 3 on the lesson videos page and in the Lesson Library**
 
 - The three Math Hall reels, posted to Facebook and Instagram on Dec 4, are now on the public lesson videos page (`aubie_ai_video.html`, built from `videos/lessons.json`): Groups of Ten, Adding and Taking Away on a Number Line, and Fair Shares. Each has its video, poster and a short caption under `videos/math-hall-*`.
