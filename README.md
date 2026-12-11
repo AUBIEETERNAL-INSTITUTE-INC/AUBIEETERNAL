@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 11, 2026: peer review lists now show a capstone's real status**
+
+- A capstone that had enough reviews and was accepted (or sent back for revision) still showed "awaiting review" in the family's own list, and kept showing up in the open list for other reviewers. The review status was saved to the submission file, but both lists read the append-only log, which never changes. Both lists now read the current status and average score from the submission file.
+- Test: new `tests/test_peer_review_status.py` checks both lists before and after enough reviews come in.
+
 **Dec 4, 2026: Math Hall lessons 1 to 3 on the lesson videos page and in the Lesson Library**
 
 - The three Math Hall reels, posted to Facebook and Instagram on Dec 4, are now on the public lesson videos page (`aubie_ai_video.html`, built from `videos/lessons.json`): Groups of Ten, Adding and Taking Away on a Number Line, and Fair Shares. Each has its video, poster and a short caption under `videos/math-hall-*`.
