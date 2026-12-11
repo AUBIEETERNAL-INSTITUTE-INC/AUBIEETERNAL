@@ -5,7 +5,7 @@
 
 **Free education for every family, every orphanage, every community on earth.**
 
-[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-400-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-407-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Tracks](https://img.shields.io/badge/Curriculum%20Map%20tracks-14-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Learning Paths](https://img.shields.io/badge/Learning%20Paths-6-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Reliability](https://img.shields.io/badge/Reliability-HermesBench%20Verified-00cfff?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
@@ -26,6 +26,14 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 ---
 
 ## What's new
+
+**Dec 11, 2026: Six promoted daily lessons added to the portal Lesson Library, and Analytical thinking at home on the lesson videos page**
+
+- The portal Lesson Library now lists two more Digital Safety lessons, Spotting scams and fake messages and What to share and what to keep, and a new Open-Source Learning group with four lessons: Choosing a learning tool together, Analytical thinking at home, Everyday tech literacy, and Systems thinking in everyday life. Each shows the reading for families, the worked example, the grown-up guide, the reflection question, the family activity and the check questions (questions only), plus the Ask the tutor box. In the Lesson Library these lessons have no video yet.
+- As of Dec 11, 2026, Analytical thinking at home is also on the public lesson videos page (`aubie_ai_video.html`) with its short vertical reel. The reel and its poster are under `videos/open-learning-analytical-thinking/`, and the page is rebuilt from `videos/lessons.json`. The other five of these lessons have no video on that page yet.
+- The Family Co-Learning pack catalog now reads the promoted daily lessons from `lessons/catalog_extra.json`, the same way the copy on the rig already does. The lesson files and that catalog file are added under `lessons/`.
+- The README lesson counts are updated to match the code: 407 lesson entries in the Family HUD catalog, and 72 lessons on the Curriculum Map.
+- Tests: one library count check now includes the new Open-Source Learning group. All tests in `tests/` pass.
 
 **Dec 4, 2026: Math Hall lessons 1 to 3 on the lesson videos page and in the Lesson Library**
 
@@ -190,8 +198,8 @@ Two paths (Sovereign AI Researcher and Epistemic Civilization Builder) sit side 
 
 **Counts, checked 1 Dec 2026 against the code on `main` (commit `37dc34777`):**
 
-- **400** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
-- **14** tracks and **65** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
+- **407** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
+- **14** tracks and **72** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
 - The Family HUD catalog does not store a track name for each lesson, so this README does not give a track count for it.
 - The tables below are a hand-kept selection of tracks, not the full catalog.
 
@@ -355,7 +363,7 @@ Contact: [aubieeternal_institute@pm.me](mailto:aubieeternal_institute@pm.me) · 
 
 **War Eagle Eternal 🦅❤️**
 
-*400 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
+*407 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
 
 The learning program without tuition, paperwork, or gatekeepers.  
 The one that requires you to actually understand things.  

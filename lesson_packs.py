@@ -10,6 +10,8 @@ outside the repository.
 
 from __future__ import annotations
 
+import json
+
 import os
 import re
 from pathlib import Path
@@ -246,6 +248,56 @@ CATALOG = [
     },
 ]
 
+
+def _load_catalog_extra(catalog: list) -> list:
+    """Merge promoted daily lessons from lessons/catalog_extra.json.
+
+    Extra entries use the same shape as CATALOG track dicts (track_id plus a
+    lessons list). Lessons whose key already exists are skipped. A missing or
+    invalid file leaves the hand-authored catalog unchanged. This file stays
+    inside the repository; the module still does not read paths outside it.
+    """
+    path = LESSONS_DIR / "catalog_extra.json"
+    try:
+        if not path.is_file():
+            return catalog
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return catalog
+    if not isinstance(data, list):
+        return catalog
+    out = [dict(t, lessons=list(t.get("lessons") or [])) for t in catalog]
+    by_id = {t.get("track_id"): t for t in out}
+    for extra in data:
+        if not isinstance(extra, dict):
+            continue
+        tid = extra.get("track_id")
+        if not tid:
+            continue
+        new_lessons = [
+            les for les in (extra.get("lessons") or [])
+            if isinstance(les, dict) and les.get("key")
+        ]
+        if not new_lessons:
+            continue
+        if tid in by_id:
+            have = {les.get("key") for les in by_id[tid]["lessons"]}
+            for les in new_lessons:
+                if les["key"] not in have:
+                    by_id[tid]["lessons"].append(les)
+                    have.add(les["key"])
+        else:
+            out.append({
+                "track_id": tid,
+                "track": extra.get("track", tid),
+                "color": extra.get("color", "#00c9ff"),
+                "lessons": new_lessons,
+            })
+            by_id[tid] = out[-1]
+    return out
+
+
+CATALOG = _load_catalog_extra(CATALOG)
 
 def _extract_section(text: str, heading: str | None) -> str:
     if not heading:

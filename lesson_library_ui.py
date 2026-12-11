@@ -29,6 +29,7 @@ _STATE_OPEN = "ll_open"
 _STATE_BAND = "ll_band"
 _STATE_LIMITER = "ll_limiter"
 _STATE_PROGRESS = "ll_progress"
+NOTE_OPEN = "This is education. Try the family activity together at home."
 NOTE_CODING = "This is education. Coding practice runs in your own browser."
 NOTE_SAFETY = ("This is education, not legal or technical support. App menus change, so check the app's own Help Center "
                "if a screen looks different. Never type a password, PIN, or code into a chat.")
@@ -139,6 +140,8 @@ def _series_note(lesson: ll.Lesson) -> str:
         return NOTE_EDUCATION
     if lesson.series == ll.SAFETY_SERIES:
         return NOTE_SAFETY
+    if lesson.series == ll.OPEN_SERIES:
+        return NOTE_OPEN
     return NOTE_CODING
 
 

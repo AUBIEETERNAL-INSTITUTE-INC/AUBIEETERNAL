@@ -1,0 +1,77 @@
+[
+  {
+    "track_id": "digital-safety",
+    "track": "Digital Safety",
+    "lessons": [
+      {
+        "key": "digital-safety-passwords-and-passkeys",
+        "title": "Digital Safety: Passwords, passkeys, and 2-step checks",
+        "age": "All ages",
+        "xp": 30,
+        "markdown": "digital-safety/lesson-passwords-and-passkeys.md",
+        "allow_existing_pack": false,
+        "videos": []
+      },
+      {
+        "key": "digital-safety-spotting-scams",
+        "title": "Digital Safety: Spotting scams and fake messages",
+        "age": "All ages",
+        "xp": 30,
+        "markdown": "digital-safety/lesson-spotting-scams-and-fake-messages.md",
+        "allow_existing_pack": false,
+        "videos": []
+      },
+      {
+        "key": "digital-safety-what-to-share",
+        "title": "Digital Safety: What to share and what to keep",
+        "age": "All ages",
+        "xp": 30,
+        "markdown": "digital-safety/lesson-what-to-share-and-what-to-keep.md",
+        "allow_existing_pack": false,
+        "videos": []
+      }
+    ]
+  },
+  {
+    "track_id": "open-source-learning",
+    "track": "Open-Source Learning",
+    "lessons": [
+      {
+        "key": "open-learning-choosing-a-tool",
+        "title": "Open-Source Learning: Choosing a learning tool together",
+        "age": "All ages",
+        "xp": 30,
+        "markdown": "open-source-learning/lesson-choosing-a-learning-tool.md",
+        "allow_existing_pack": false,
+        "videos": []
+      },
+      {
+        "key": "open-learning-analytical-thinking",
+        "title": "Open-Source Learning: Analytical thinking at home",
+        "age": "All ages",
+        "xp": 30,
+        "markdown": "open-source-learning/lesson-analytical-thinking.md",
+        "allow_existing_pack": false,
+        "videos": []
+      },
+      {
+        "key": "open-learning-technological-literacy",
+        "title": "Open-Source Learning: Everyday tech literacy",
+        "age": "All ages",
+        "xp": 30,
+        "markdown": "open-source-learning/lesson-technological-literacy.md",
+        "allow_existing_pack": false,
+        "videos": []
+      },
+      {
+        "key": "open-learning-systems-thinking",
+        "title": "Open-Source Learning: Systems thinking in everyday life",
+        "age": "All ages",
+        "xp": 30,
+        "markdown": "open-source-learning/lesson-systems-thinking.md",
+        "allow_existing_pack": false,
+        "videos": []
+      }
+    ]
+  }
+]

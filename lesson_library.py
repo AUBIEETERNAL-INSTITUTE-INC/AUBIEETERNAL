@@ -71,6 +71,26 @@ _SAFETY = (
      "Using Facebook, Instagram, WhatsApp, and Messenger safely"),
     ("digital-safety-passwords-and-passkeys", 2, "lessons/digital-safety/lesson-passwords-and-passkeys.md",
      "Passwords, passkeys, and 2-step checks"),
+    ("digital-safety-spotting-scams", 3, "lessons/digital-safety/lesson-spotting-scams-and-fake-messages.md",
+     "Spotting scams and fake messages"),
+    ("digital-safety-what-to-share", 4, "lessons/digital-safety/lesson-what-to-share-and-what-to-keep.md",
+     "What to share and what to keep"),
+)
+
+
+# Open-Source Learning daily lessons (promoted Dec 1 to Dec 10, 2026). Same layout as the Digital Safety
+# follow-on lessons (1 overview, 2 worked example, 3 adult coach, 4 activity, 5 reflection, 6 check questions);
+# markdown pack only, no video.
+OPEN_SERIES = "Open-Source Learning"
+_OPEN = (
+    ("open-learning-choosing-a-tool", 1, "lessons/open-source-learning/lesson-choosing-a-learning-tool.md",
+     "Choosing a learning tool together"),
+    ("open-learning-analytical-thinking", 2, "lessons/open-source-learning/lesson-analytical-thinking.md",
+     "Analytical thinking at home"),
+    ("open-learning-technological-literacy", 3, "lessons/open-source-learning/lesson-technological-literacy.md",
+     "Everyday tech literacy"),
+    ("open-learning-systems-thinking", 4, "lessons/open-source-learning/lesson-systems-thinking.md",
+     "Systems thinking in everyday life"),
 )
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
@@ -237,9 +257,23 @@ def safety_catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def open_catalog(root: Path | None = None) -> list[Lesson]:
+    """The Open-Source Learning lessons: markdown pack only, no video. Their header names audiences, not ages."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, title in _OPEN:
+        md_path = base / md
+        if not md_path.is_file():
+            raise LessonLibraryError(f"{lid}: missing {md_path.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, OPEN_SERIES, number, title, md_path, None, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
+
 def library(root: Path | None = None) -> list[Lesson]:
-    """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, then Digital Safety."""
-    return catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root)
+    """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, Digital Safety,
+    then Open-Source Learning."""
+    return catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
@@ -346,7 +380,7 @@ def _safety_sections(lesson: Lesson, text: str) -> Sections:
 
 def sections(lesson: Lesson) -> Sections:
     text = _read(lesson.md_path)
-    if lesson.series == SAFETY_SERIES:
+    if lesson.series in (SAFETY_SERIES, OPEN_SERIES):
         return _safety_sections(lesson, text)
     flow = _between(text, "\n## Family Co-Learning Flow", "\n## Appendix")
     if not flow.strip():
