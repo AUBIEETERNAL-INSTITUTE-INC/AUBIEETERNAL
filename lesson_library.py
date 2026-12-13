@@ -92,6 +92,15 @@ _OPEN = (
     ("open-learning-systems-thinking", 4, "lessons/open-source-learning/lesson-systems-thinking.md",
      "Systems thinking in everyday life"),
 )
+# How We Learn daily lessons (approved Dec 13, 2026). Same layout as the Open-Source Learning lessons
+# (1 overview, 2 worked example, 3 adult coach, 4 activity, 5 reflection, 6 check questions); markdown pack only, no video.
+HOW_SERIES = "How We Learn"
+_HOW = (
+    ("how-we-learn-reading-feedback", 1, "lessons/how-we-learn/lesson-reading-through-feedback.md",
+     "Reading Through Feedback"),
+    ("how-we-learn-prompt-build-test", 2, "lessons/how-we-learn/lesson-prompt-engineering-build-and-test.md",
+     "AI Prompt Engineering: Build and Test"),
+)
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
@@ -270,10 +279,24 @@ def open_catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def how_catalog(root: Path | None = None) -> list[Lesson]:
+    """The How We Learn lessons: markdown pack only, no video. Their header names audiences, not ages."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, title in _HOW:
+        md_path = base / md
+        if not md_path.is_file():
+            raise LessonLibraryError(f"{lid}: missing {md_path.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, HOW_SERIES, number, title, md_path, None, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
+
 def library(root: Path | None = None) -> list[Lesson]:
     """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, Digital Safety,
-    then Open-Source Learning."""
-    return catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
+    then Open-Source Learning, then How We Learn."""
+    return (catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
+            + how_catalog(root))
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
@@ -380,7 +403,7 @@ def _safety_sections(lesson: Lesson, text: str) -> Sections:
 
 def sections(lesson: Lesson) -> Sections:
     text = _read(lesson.md_path)
-    if lesson.series in (SAFETY_SERIES, OPEN_SERIES):
+    if lesson.series in (SAFETY_SERIES, OPEN_SERIES, HOW_SERIES):
         return _safety_sections(lesson, text)
     flow = _between(text, "\n## Family Co-Learning Flow", "\n## Appendix")
     if not flow.strip():
