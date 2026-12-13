@@ -49,6 +49,14 @@ class Signals:
             self.notes.append(note)
 
 
+def _fold_lookalikes(text: str) -> str:
+    for letter, subs in _LOOKALIKE_SUBS.items():
+        for s in subs:
+            if s != letter:
+                text = text.replace(s, letter)
+    return text
+
+
 def _looks_like_brand_typo(host_label: str, brand: str) -> bool:
     """Very cheap fuzzy check: same length +/-1, mostly-matching chars,
     or a known char-substitution pattern (paypa1, arnaz0n, g00gle)."""
@@ -56,13 +64,9 @@ def _looks_like_brand_typo(host_label: str, brand: str) -> bool:
         return False  # exact match isn't a typo
     if abs(len(host_label) - len(brand)) > 1:
         return False
-    # Normalize common substitutions back to letters and compare
-    normalized = host_label
-    for letter, subs in _LOOKALIKE_SUBS.items():
-        for s in subs:
-            if s != letter:
-                normalized = normalized.replace(s, letter)
-    if normalized == brand:
+    # Normalize common substitutions back to letters and compare. The brand
+    # goes through the same folding, or "g00gle" -> "googie" never meets "google".
+    if _fold_lookalikes(host_label) == _fold_lookalikes(brand):
         return True
     # Simple edit-distance-1 check for same-length strings
     if len(host_label) == len(brand):

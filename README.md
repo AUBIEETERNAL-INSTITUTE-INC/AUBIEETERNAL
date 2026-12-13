@@ -34,6 +34,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 - The three lesson files no longer carry the draft-only header or the age-range review notes. The age range is now written as "a rough suggestion, not a rule".
 - Tests: the library tests now count the Math Hall lessons, and the Math Hall format test expects the approved wording.
 
+**Dec 4, 2026: QR Airlock now catches "g00gle"-style swapped-letter lookalike domains**
+
+- `tools/qr_airlock/heuristics.py` turned a lookalike domain's swapped characters back into letters but not the brand's own, so brands with an "l" (google, wellsfargo) slipped past when two or more characters were swapped. `g00gle.com` raised no warning at all. Both sides are now treated the same way.
+- New test: `tests/test_qr_airlock_heuristics.py`. Nothing else about the verdicts changed.
+
 **Dec 2, 2026: Family Money Night sheets for the six money lessons and the two Digital Safety lessons**
 
 - Each of those lessons now has a one-page sheet to print: the big idea, three talking questions, a 10-minute activity with paper and household items, and one safety tip.
