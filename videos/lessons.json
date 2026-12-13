@@ -158,6 +158,26 @@
       "orientation": "portrait",
       "summary": "You take a great photo at a birthday party. Before you share it, ask: who might see this? Once a photo leaves your phone, you can't always tell where it will land, like a balloon let go in the sky. Some things are better kept in the family: a home address, a phone number, passwords, and where you are right now. Ask before sharing someone else's photo, leave off location tags, and choose friends instead of public. Not sure? Tell a trusted adult.",
       "try_it": "Make a family agreement about what you will and won't share online. Write the rules down together and put them where everyone can see them: ask permission before sharing photos of others, no personal details like an address, phone number or passwords, location tags off, and tell a trusted adult if someone you don't know asks for private information. About 15 to 20 minutes, at home. Nothing to buy."
+    },
+    {
+      "id": "how-we-learn-reading-feedback",
+      "tag": "How We Learn · Reading",
+      "title": "Reading Through Feedback",
+      "video": "videos/how-we-learn-reading-feedback/how-we-learn-reading-feedback-final-1080x1920.mp4",
+      "poster": "videos/how-we-learn-reading-feedback/poster.png",
+      "orientation": "portrait",
+      "summary": "When you read out loud, a helper can tell you right away how it sounded. That is called feedback. In a made-up example, Sam, 11, reads a short passage to a parent. When Sam stumbles on a word, the parent says it clearly and Sam says it back. Hearing a correction right away lets you fix a mistake while it is fresh. But too much help can get in the way of thinking for yourself, so try a tricky word first, then ask for a small hint.",
+      "try_it": "Pick a short passage, like a paragraph from a favorite book, and read it out loud to someone who listens and gives feedback. Choose one thing to work on, then read it again and notice what changed. About 10 to 15 minutes, at home, nothing to buy."
+    },
+    {
+      "id": "how-we-learn-prompt-build-test",
+      "tag": "How We Learn · AI tools",
+      "title": "AI Prompt Engineering: Build and Test",
+      "video": "videos/how-we-learn-prompt-build-test/how-we-learn-prompt-build-test-final-1080x1920.mp4",
+      "poster": "videos/how-we-learn-prompt-build-test/poster.png",
+      "orientation": "portrait",
+      "summary": "A prompt is the message you type to an AI tool. This lesson is for teens about 14 and up, with a parent or grown-up beside them; many AI tools require a parent's consent under 18. In a made-up example, Leo, 14, adds who his story is for, how long it should be and one detail about the city, and the ideas fit better. But even a clear prompt can get a wrong answer, so test one change at a time, never put personal details in a prompt, and check any facts the AI states against a trusted source.",
+      "try_it": "With a grown-up, pick a tool and read its age rules together. Try this prompt first: \"Write a short story for teens about a kid who finds a lost wallet and must decide whether to keep it or return it.\" Change one thing at a time and notice what changes. Never put names, address, photos, or where you go each day in a prompt, and check any facts the AI states against a book, an encyclopedia, or a trusted adult. About 20 to 30 minutes, at home, nothing to buy."
     }
   ],
   "more_reels": [

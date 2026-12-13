@@ -27,6 +27,10 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 13, 2026: Two How We Learn reels added to the public lesson videos page**
+
+- As of Dec 13, 2026, the How We Learn lessons Reading Through Feedback and AI Prompt Engineering: Build and Test are on the public lesson videos page (`aubie_ai_video.html`), each with a short vertical reel. The reels and posters are under `videos/how-we-learn-reading-feedback/` and `videos/how-we-learn-prompt-build-test/`, and the page is rebuilt from `videos/lessons.json`. Both lessons are made-up examples with a family activity, and the AI lesson says a grown-up picks the tool and no personal details go in a prompt.
+
 **Dec 13, 2026: What to share and what to keep added to the public lesson videos page**
 
 - As of Dec 13, 2026, the Digital Safety lesson What to share and what to keep is on the public lesson videos page (`aubie_ai_video.html`) with its short vertical reel. The reel and its poster are under `videos/digital-safety-what-to-share/`, and the page is rebuilt from `videos/lessons.json`. The lesson was already listed in the portal Lesson Library, and its reading is unchanged.
