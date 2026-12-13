@@ -43,6 +43,10 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 - `tools/qr_airlock/heuristics.py` turned a lookalike domain's swapped characters back into letters but not the brand's own, so brands with an "l" (google, wellsfargo) slipped past when two or more characters were swapped. `g00gle.com` raised no warning at all. Both sides are now treated the same way.
 - New test: `tests/test_qr_airlock_heuristics.py`. Nothing else about the verdicts changed.
+**Dec 3, 2026: The two flashcard draft scripts now run from a plain checkout**
+
+- `scripts/draft_flashcard_decks.py` and `scripts/draft_money_smarts.py` looked for the GPU heat guard in a folder outside this repo, so they stopped with "No module named 'thermal'" on any machine without it. They now use the copy already in `swarm/thermal.py`.
+- New test: `tests/test_draft_scripts_import.py` imports both scripts with an empty home folder. No change to what the scripts ask the model or write.
 
 **Dec 2, 2026: Family Money Night sheets for the six money lessons and the two Digital Safety lessons**
 
