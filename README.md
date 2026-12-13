@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 7, 2026: Saving a session snapshot no longer fails on a first run**
+
+- `save_session_snapshot()` in `utils/file_io.py` (and the identical legacy `file_io.py`) tried to make its `session_snapshots` folder without making the data folder above it, so it raised "No such file or directory" when that folder did not exist yet. It now makes the folders it needs, the same as the other helpers in that file.
+- Tests: a new test saves a snapshot into a data folder that does not exist yet, against both copies.
+
 **Dec 5, 2026: Flash cards Arithmetic deck now shows real signs and makes divide cards**
 
 - The generated Arithmetic and Basic Math flash cards were showing a "?" where the minus, times and divide signs belong, so a card read "72 ? 8". The times and divide cards also shared one sign, so divide cards were never made. Cards now show `-`, `×` and `÷`, and about a quarter of Arithmetic cards are divide.
@@ -43,6 +48,7 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 - `tools/qr_airlock/heuristics.py` turned a lookalike domain's swapped characters back into letters but not the brand's own, so brands with an "l" (google, wellsfargo) slipped past when two or more characters were swapped. `g00gle.com` raised no warning at all. Both sides are now treated the same way.
 - New test: `tests/test_qr_airlock_heuristics.py`. Nothing else about the verdicts changed.
+
 **Dec 3, 2026: The two flashcard draft scripts now run from a plain checkout**
 
 - `scripts/draft_flashcard_decks.py` and `scripts/draft_money_smarts.py` looked for the GPU heat guard in a folder outside this repo, so they stopped with "No module named 'thermal'" on any machine without it. They now use the copy already in `swarm/thermal.py`.
