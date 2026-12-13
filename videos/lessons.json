@@ -138,6 +138,26 @@
       "summary": "A toy box has a lock that opens with a secret code. A password is a secret that keeps an account in the right hands: like a house key, don't share it, don't type it into a message, and don't use the same one everywhere. A passkey lets you approve a sign-in the same way you unlock your phone, with a face, a fingerprint, or a device PIN, so you usually don't type a password. A second check is an extra step after the password, so someone who learns the password still needs that second step.",
       "try_it": "As a family, about 15 to 20 minutes: a parent opens the security settings on one grown-up account while children watch the idea and never see, type, or hear the actual password. Then write one family line, such as \"We do not share passwords in messages, and we pause if someone asks for a code.\" No child account is needed.",
       "family_night": "family-night/digital-safety-passwords-and-passkeys.html"
+    },
+    {
+      "id": "open-learning-analytical-thinking",
+      "tag": "Open-Source Learning",
+      "title": "Analytical thinking at home",
+      "video": "videos/open-learning-analytical-thinking/open-learning-analytical-thinking-final-1080x1920.mp4",
+      "poster": "videos/open-learning-analytical-thinking/poster.png",
+      "orientation": "portrait",
+      "summary": "The toy car's wheels won't spin. First, notice what is not working: the wheels are not moving smoothly. Next, guess why: maybe something is stuck, or a wheel is loose. Then try one small step with a grown-up, such as gently clearing hair or fluff from the wheel. A grown-up handles tools, screws, batteries and small parts.",
+      "try_it": "Choose a small thing that went wrong recently, like a toy that stopped working or a plan that slipped, and skip anything that is still a sore subject. Talk it through together: What happened? Why do you think it might have happened? What can we try to fix it? About 15 to 20 minutes, at home."
+    },
+    {
+      "id": "digital-safety-what-to-share",
+      "tag": "Digital Safety · Lesson 4",
+      "title": "What to share and what to keep",
+      "video": "videos/digital-safety-what-to-share/digital-safety-what-to-share-final-1080x1920.mp4",
+      "poster": "videos/digital-safety-what-to-share/poster.png",
+      "orientation": "portrait",
+      "summary": "You take a great photo at a birthday party. Before you share it, ask: who might see this? Once a photo leaves your phone, you can't always tell where it will land, like a balloon let go in the sky. Some things are better kept in the family: a home address, a phone number, passwords, and where you are right now. Ask before sharing someone else's photo, leave off location tags, and choose friends instead of public. Not sure? Tell a trusted adult.",
+      "try_it": "Make a family agreement about what you will and won't share online. Write the rules down together and put them where everyone can see them: ask permission before sharing photos of others, no personal details like an address, phone number or passwords, location tags off, and tell a trusted adult if someone you don't know asks for private information. About 15 to 20 minutes, at home. Nothing to buy."
     }
   ],
   "more_reels": [
