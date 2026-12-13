@@ -383,7 +383,7 @@ Use these after the activity. Answers are below, for the parent.
 
 > **Learn tab / 💰 Financial Antifragility (proposed track) / section: What is Money – Foundations / Lesson 2 / link text: Cash flow: money in, money out**
 
-If that track is not wanted, a reasonable alternative is to place this just after Lesson 1 on 💰 Money & Mindset, near any existing budgeting material, without replacing “Needs vs Wants.” Live tree names were last checked for Lesson 1 on 10 Nov 2026 and were not re-opened for this draft. [VERIFY: confirm live placement against `curriculum.py` before anything is added.]
+If that track is not wanted, a reasonable alternative is to place this just after Lesson 1 on 💰 Money & Mindset, near any existing budgeting material, without replacing “Needs vs Wants.” Checked against the curriculum tree on 13 Dec 2026: the 💰 Money & Mindset track exists and starts with “Needs vs Wants,” and it already has its own entry titled “Cash Flow” as its fifth item. There is no “Financial Antifragility” track; the tree does have a separate ⚡ Antifragility track. The lesson packs catalog lists this lesson under its own 💵 What is Money pack, as Lesson 2: Cash Flow.
 
 Suggested age label, if added later: **All ages**, with a parent, 30 XP, to match Lesson 1.
 

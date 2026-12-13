@@ -98,6 +98,16 @@ def test_lesson_two_was_copied_unchanged():
     marker = b"[VER" + b"IFY]"
     source = LESSON2_SOURCE.read_bytes().replace(b"## Sources and " + marker + b" list", b"## Sources")
     source = source.replace(b"**" + marker + b"**", b"**Review notes**")
+    # Dec 13, 2026 follow-up: the repo copy replaced the unchecked placement note (which carried a
+    # longer review marker) with what the curriculum tree holds. Apply the same replacement to the source.
+    old_note = ("Live tree names were last checked for Lesson 1 on 10 Nov 2026 and were not re-opened for this draft. "
+                + "[VER" + "IFY: confirm live placement against `curriculum.py` before anything is added.]").encode("utf-8")
+    new_note = ("Checked against the curriculum tree on 13 Dec 2026: the 💰 Money & Mindset track exists and starts with “Needs vs Wants,” "
+                "and it already has its own entry titled “Cash Flow” as its fifth item. There is no “Financial Antifragility” track; "
+                "the tree does have a separate ⚡ Antifragility track. The lesson packs catalog lists this lesson under its own 💵 What is Money pack, "
+                "as Lesson 2: Cash Flow.").encode("utf-8")
+    assert source.count(old_note) == 1
+    source = source.replace(old_note, new_note)
     assert ll.get("what-is-money-02").md_path.read_bytes() == source
 
 

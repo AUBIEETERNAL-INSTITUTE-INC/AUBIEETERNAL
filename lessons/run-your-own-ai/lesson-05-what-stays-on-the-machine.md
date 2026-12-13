@@ -19,7 +19,7 @@ Here is a simple test: **would you write it on a postcard?** A postcard can be r
 Three kinds of things to sort:
 
 - **OK to ask:** made-up or general questions. "What rhymes with cat?" "Why is the sky blue?"
-- **Ask a parent first:** things that are about your family or your life, even if they seem harmless. A pet's name or the name of your street can be things people use as password hints.
+- **Ask a parent first:** things that are about your family or your life, even if they seem harmless. For passwords, a good habit is this: a grown-up can make a long passphrase from several unrelated words, or use a password manager, which is one option CISA suggests for creating and storing long, unique passwords.
 - **Never type:** passwords, secret recovery words (like a seed phrase), codes sent to your phone, bank or card numbers, a home address, full names of children, health details, or other people's private facts.
 
 When you practice with a model, use **made-up names**. A password or a secret phrase is never a practice prompt, not even as a "bad example."
