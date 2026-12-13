@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 11, 2026: peer review lists now show a capstone's real status**
+
+- A capstone that had enough reviews and was accepted (or sent back for revision) still showed "awaiting review" in the family's own list, and kept showing up in the open list for other reviewers. The review status was saved to the submission file, but both lists read the append-only log, which never changes. Both lists now read the current status and average score from the submission file.
+- Test: new `tests/test_peer_review_status.py` checks both lists before and after enough reviews come in.
+
 **Dec 10, 2026: The typed app-state module loads again**
 
 - `models/state.py` (the Pydantic `AppState` model) failed at import with "Fields must not use names with leading underscores" on current pydantic, so anything that imports it (the state hook near the top of `app.py`, the Social Calibration page) could not load it. Its in-memory `_runtime_cache` is now a pydantic private attribute, which still keeps it out of the saved file.

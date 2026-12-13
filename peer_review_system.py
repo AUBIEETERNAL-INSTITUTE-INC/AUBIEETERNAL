@@ -80,6 +80,15 @@ DECISIONS = ["accept", "minor_revision", "major_revision", "reject"]
 from degrees import DEGREE_REVIEW_REQUIREMENTS  # canonical
 
 
+def _current(s: Dict) -> Dict:
+    """Overlay status/avg_score from the submission file; the append-only log never sees status updates."""
+    try:
+        full = json.loads((REVIEWS_DIR / f"submission_{s.get('submission_id')}.json").read_text())
+    except (OSError, ValueError):
+        return s
+    return {**s, **{k: full[k] for k in ("status", "avg_score") if k in full}}
+
+
 class PeerReviewSystem:
 
     def submit_capstone(
@@ -129,7 +138,7 @@ class PeerReviewSystem:
         submissions = []
         for line in SUBMISSIONS_LOG.read_text().strip().split("\n"):
             try:
-                s = json.loads(line)
+                s = _current(json.loads(line))
                 if (s.get("status") == "awaiting_review" and
                         s.get("family_id") != exclude_family):
                     submissions.append(s)
@@ -266,7 +275,7 @@ class PeerReviewSystem:
         submissions = []
         for line in SUBMISSIONS_LOG.read_text().strip().split("\n"):
             try:
-                s = json.loads(line)
+                s = _current(json.loads(line))
                 if s.get("family_id") == family_id:
                     submissions.append(s)
             except Exception:
