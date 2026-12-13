@@ -7,7 +7,7 @@ What a learner or the tutor may see is a deliberate subset of the pack:
   shown / tutor context : the kid layer, the adult layer, the reflection question, the family activity,
                           the learning goals, the common mistakes, and the check questions (questions only)
   never shown, never given to the tutor : the status header, XP lines, practice-problem answer keys,
-                          social-post drafts, studio hand-off notes, sources and [VERIFY] lists, weekly routine
+                          social-post drafts, studio hand-off notes, sources and review-note lists, weekly routine
 """
 
 from __future__ import annotations

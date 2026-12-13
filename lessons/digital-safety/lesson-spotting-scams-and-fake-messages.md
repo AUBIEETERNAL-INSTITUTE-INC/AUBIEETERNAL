@@ -69,5 +69,5 @@ Opened on **3 Dec 2026** (America/New_York).
 
 - CISA, "Recognize and Report Phishing" (opened 3 Dec 2026). Phishing messages come by email, text, social media message or phone call and are often made to look like a trusted person or organization; signs include urgent or emotional wording, requests for personal or financial information, untrusted shortened links, and incorrect addresses or links; perfect spelling is not proof a message is real; if a message could be real, do not click a link or call a number in it, and look up the contact details another way; report, then delete.
   https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
-- FTC consumer advice was tried on 3 Dec 2026 but its page blocked the automated request, so nothing from it is used here. [VERIFY] before adding any FTC figure or wording.
-- Steps to report or block a message differ by app and device; follow the app's own help page. [VERIFY]
+- FTC consumer advice was tried on 3 Dec 2026 but its page blocked the automated request, so nothing from it is used here, and this lesson gives no FTC figure or wording.
+- Steps to report or block a message differ by app and device; follow the app's own help page.

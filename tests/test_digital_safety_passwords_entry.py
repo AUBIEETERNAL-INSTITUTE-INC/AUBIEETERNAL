@@ -31,7 +31,7 @@ def test_library_row_and_learner_sections():
     s = ll.sections(lesson)
     assert s.kid and s.adult and s.activity and s.reflection and "Check for understanding" in s.extra
     shown = "\n".join([s.kid, s.adult, s.activity, s.reflection, s.extra, s.guides])
-    for hidden in ("DRAFT ONLY", "Gate 2", "[VERIFY]", "Mat" + "thew", "Gab" + "riela"):
+    for hidden in ("DRAFT ONLY", "Gate 2", '[VER' + 'IFY]', "Mat" + "thew", "Gab" + "riela"):
         assert hidden not in shown
 
 

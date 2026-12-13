@@ -2,7 +2,7 @@
 
 **Sequence:** Run Your Own AI (Lesson 2 of 6)  
 **Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8–12, a suggestion only [VERIFY]). Stretch notes are for older teens. Works best with a parent or other adult guide. No installing in this lesson.  
+**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8 to 12, a suggestion from the Institute). Stretch notes are for older teens. Works best with a parent or other adult guide. No installing in this lesson.  
 **Suggested XP:** 30  
 **Hands-on level:** Paper cards and a calculator. Reading numbers off a computer's information screen is a grown-up job.
 
@@ -113,12 +113,12 @@ When your family has done the activity and talked about the reflection question,
 
 For: a simple size rule gives a family a way to say "that will not fit" before spending hours on a download. Against: the rule is rough. Real memory use depends on the model's format, the conversation length, and other programs, so the only reliable answer is to check on the real machine. Both are fair, and families can discuss them.
 
-## Sources and [VERIFY] list
+## Sources
 
 - Model file size, parameter count, and quantization label for `qwen2.5:7b` (4.7 GB, 7.62B, Q4_K_M) and `qwen2.5:14b` (9.0 GB, 14.8B, Q4_K_M): Ollama model pages for qwen2.5, read 1 Dec 2026. The same file sizes were read from `ollama list` on the teaching computer on 1 Dec 2026.
 - The teaching computer's hardware (RTX 3060 with 12,288 MiB video memory; 61 GB RAM): read from `nvidia-smi` and `free` on 1 Dec 2026.
 - The `qwen2.5:7b` run (4.7 GB, 100% GPU, 4096 context) was read from `ollama ps` on 1 Dec 2026.
 - Ollama's default conversation window of 4096 tokens and what the `ollama ps` Processor column shows: Ollama documentation, FAQ page, read 1 Dec 2026.
 - Bits per parameter (about 4.9) and the 600 GB figure are derived by arithmetic from the numbers above and are labeled as estimates.
-- [VERIFY] Whether `qwen2.5:14b` runs fully on a 12 GB card alongside other programs was not tested for this pack.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.
+- Whether `qwen2.5:14b` runs fully on a 12 GB card alongside other programs was not tested for this pack, and this lesson makes no claim that it does.
+- The age range is a suggestion from the Institute, not a figure from an outside source.

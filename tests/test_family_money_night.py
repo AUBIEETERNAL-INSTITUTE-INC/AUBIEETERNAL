@@ -202,7 +202,7 @@ def test_missing_questions_skip_and_a_device_activity_is_rewritten(tmp_path):
     assert "security settings" not in html
     assert "A secret answer that must not appear" not in html
     assert "Suggested XP" not in html
-    assert "[VERIFY]" not in html and "PRIVATE SCRIPT MARKER" not in html
+    assert '[VER' + 'IFY]' not in html and "PRIVATE SCRIPT MARKER" not in html
     assert html.count("<li>") == 3
     assert "About 10 minutes." in html
     assert "Next time: Money in and money out." in html

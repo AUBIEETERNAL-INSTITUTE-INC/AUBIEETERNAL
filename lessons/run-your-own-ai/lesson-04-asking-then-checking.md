@@ -2,7 +2,7 @@
 
 **Sequence:** Run Your Own AI (Lesson 4 of 6)  
 **Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8–12, a suggestion only [VERIFY]). Stretch notes are for older teens. Works best with a parent or other adult guide. Pairs with the AI as Thinking Partner track for older learners.  
+**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8 to 12, a suggestion from the Institute). Stretch notes are for older teens. Works best with a parent or other adult guide. Pairs with the AI as Thinking Partner track for older learners.  
 **Suggested XP:** 30  
 **Hands-on level:** Uses the local model from Lesson 3 if your family has it, or a printed list of answers a grown-up prepared from the worked example. Checking uses a calculator, an atlas or book, or a finished Institute lesson.
 
@@ -95,11 +95,11 @@ When your family has done the activity and talked about the reflection question,
 
 For: a habit of checking helps with every source, not just models, and it keeps a family in charge of its own thinking. Against: checking takes time, and for some questions there is nothing easy to check against, so the habit cannot always be used. Also, a model that is right most of the time can make families stop checking. Both are fair, and families can discuss them.
 
-## Sources and [VERIFY] list
+## Sources
 
 - The three questions and answers in the worked example come from one run of `qwen2.5:7b` through `ollama run` on the teaching computer on 1 Dec 2026. The raw output was kept by the Institute. The answers vary between runs.
 - 47 + 38 = 85 is worked out in the pack.
-- The capital of Alabama is Montgomery. [VERIFY] Confirm against an atlas or an official state source before this pack goes out.
-- The book "The Lemon Tide of Zarnop" and its author were invented for this lesson. No such book is known to exist. [VERIFY] A human reader should do one quick search to be sure no real book shares the title before this pack goes out.
+- The capital of Alabama is Montgomery (Encyclopedia of Alabama, "Quick Facts": Capital, Montgomery since 1847; checked 13 Dec 2026).
+- The book "The Lemon Tide of Zarnop" and its author were invented for this lesson. An Open Library search for "Zarnop" on 13 Dec 2026 found no books.
 - The statement that a local model "is not more truthful than a website model just because it is local" is a cautious statement and not a measured comparison.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.
+- The age range is a suggestion from the Institute, not a figure from an outside source.

@@ -2,7 +2,7 @@
 
 **Sequence:** Run Your Own AI (Lesson 1 of 6)  
 **Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8–12, a suggestion only [VERIFY]). Stretch notes are for older teens. Works best with a parent or other adult guide. No computer commands in this lesson.  
+**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8 to 12, a suggestion from the Institute). Stretch notes are for older teens. Works best with a parent or other adult guide. No computer commands in this lesson.  
 **Suggested XP:** 30  
 **Hands-on level:** Paper and pencil only. Made-up questions only: no real names, addresses, or passwords.
 
@@ -94,10 +94,10 @@ When your family has done the activity and talked about the reflection question,
 
 For: running a model yourself makes the invisible visible. You can see the file, the program, and where the text goes, and that is a good first step to understanding AI. Against: for many families a website chatbot is easier, needs no setup, and may give better answers, and a home computer can be a poor place for a model if no one keeps it updated or locked. Both points are fair, and families can discuss them.
 
-## Sources and [VERIFY] list
+## Sources
 
 - Where Ollama runs and what "local" means here: Ollama documentation, FAQ page ("Does Ollama send my prompts and answers back to ollama.com?"), read 1 Dec 2026. It says Ollama runs locally and that Ollama does not see prompts or data when you run locally.
 - Ollama cloud models need an account and run on Ollama's servers: Ollama documentation, Cloud page, read 1 Dec 2026.
-- The "guess the next piece of text" description is a simplified plain-language summary, not a technical definition. [VERIFY] by a human reader who knows how language models work.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.
+- The "guess the next piece of text" description is a simplified plain-language summary, not a technical definition.
+- The age range is a suggestion from the Institute, not a figure from an outside source.
 - No speed, quality, or privacy comparison between brands is made or implied in this pack.

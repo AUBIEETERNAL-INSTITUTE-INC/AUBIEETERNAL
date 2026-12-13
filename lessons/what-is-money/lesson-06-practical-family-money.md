@@ -496,7 +496,7 @@ Any Vanhorn SI commercial version must be made separately. It must not reuse AUB
 
 ---
 
-## Sources and [VERIFY] list
+## Sources
 
 Claims in this pack were checked against pages and files actually opened on 30 Nov 2026 (America/New_York). Lesson 1–5 packs were read for format and coherence.
 
@@ -537,7 +537,7 @@ Claims in this pack were checked against pages and files actually opened on 30 N
 - The full CFPB *Building blocks* report (not the brief), and FDIC educator-guide PDFs, were not opened. FDIC lesson topics come from the FDIC landing page's lesson table.
 - The St. Louis Fed page's coffee-habit example was not used, because this draft could not reproduce its exact figure.
 
-**[VERIFY]**
+**Review notes**
 
 1. Live Institute placement is a proposal only. "Financial Antifragility" and "What is Money – Foundations" do not exist in the live tree (read-only check, 30 Nov 2026). Matthew decides.
 2. The 1960s date for Mischel's original experiments and the Shoda, Mischel, and Peake (1990) follow-up come from the APS summary and the Watts et al. abstract, not from the original papers.

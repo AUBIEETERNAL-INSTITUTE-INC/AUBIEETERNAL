@@ -47,4 +47,4 @@ The lessons use the 7B-size model because it was observed to load fully on this 
 - Not wired into `lesson_packs.py`, the Curriculum Map, Family HUD, or the Lesson Library.
 - No interactive practice JSON, videos, or social drafts.
 - No Spanish.
-- The `[VERIFY]` items at the end of each lesson pack still need a human reader (age ranges, one atlas check, one search that the invented book title is not real, and the unrun "turn the internet off" check in Lesson 3).
+- The open review items at the end of each lesson pack were settled on 13 Dec 2026: age ranges are labeled as the Institute's suggestion, the Alabama capital is cited to Encyclopedia of Alabama, an Open Library search found no book named Zarnop, and the unrun "turn the internet off" check in Lesson 3 is labeled as an optional extra.

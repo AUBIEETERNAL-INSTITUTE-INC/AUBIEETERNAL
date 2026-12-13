@@ -48,4 +48,4 @@ How did thinking through the problem step-by-step help us understand what went w
 
 This is a family practice lesson. It makes no outside facts, numbers or study claims, so there is nothing to cite. It follows on from the Open-Source Learning lesson "Choosing a learning tool together" (lesson-choosing-a-learning-tool.md).
 
-- Analytical thinking is on the Institute's list of human skills to practice. Any wording from an outside jobs or skills report is not used here and stays [VERIFY] until it is checked and cited.
+- Analytical thinking is on the Institute's list of human skills to practice. No wording from an outside jobs or skills report is used here.

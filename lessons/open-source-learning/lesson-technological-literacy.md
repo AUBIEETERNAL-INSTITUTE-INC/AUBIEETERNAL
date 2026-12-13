@@ -11,7 +11,7 @@
 A digital tool has parts and a path, not just a button. You put something in, like a tap, a number, or a question. The tool works on it and may remember it. Then something comes out, like a number, a picture, or a sound. The answer you see has a path, and it does not always all happen on the phone in your hand.
 
 ### Adult Parent Layer
-Everyday tech literacy means understanding how a digital tool works, not only clicking it. Some tools work only on your device. Others send a request to a computer far away and bring an answer back. "The computer said so" is not the end of a check: look at whether the result makes sense. If a tool asks for a password or private details you did not expect, or shows something that feels wrong or confusing, stop and tell a trusted adult. Do not change a product-specific setting in this lesson unless you have checked that product's own help page. [VERIFY]
+Everyday tech literacy means understanding how a digital tool works, not only clicking it. Some tools work only on your device. Others send a request to a computer far away and bring an answer back. "The computer said so" is not the end of a check: look at whether the result makes sense. If a tool asks for a password or private details you did not expect, or shows something that feels wrong or confusing, stop and tell a trusted adult. Do not change a product-specific setting in this lesson unless you have checked that product's own help page.
 
 ## Family Co-Learning Flow
 
@@ -40,7 +40,7 @@ Take one tool the family already uses, such as a calculator app or a weather app
 - **Remember:** What does the tool keep, and does that part seem to happen on the device or need the internet?
 - **Out:** What do you see or hear?
 
-If the tool asks for a password or private details, or the result does not make sense, pause and tell a trusted adult. Do not change hidden settings you have not checked. [VERIFY] any product-specific setting against that product's own help page.
+If the tool asks for a password or private details, or the result does not make sense, pause and tell a trusted adult. Do not change hidden settings you have not checked. Check any product-specific setting against that product's own help page.
 
 ### 5. Reflection Question
 Why might a simple picture of the path (in, remember, out) help when a tool is slow, blank, or shows an answer that does not look right?
@@ -64,4 +64,4 @@ Opened on **7 Dec 2026** (America/New_York).
   https://www.bbc.co.uk/bitesize/articles/z7wckty
 - Code.org, "What is a Computer?" (opened 7 Dec 2026). A computer is described as a machine that helps with thinking work by processing information, using a model that inputs, stores, processes, and outputs information.
   https://curriculum.code.org/csd-19/unit1/4
-- Everyday tech literacy is on the Institute's list of human skills to practice. Any wording from an outside jobs or skills report is not used here and stays [VERIFY] until it is checked and cited.
+- Everyday tech literacy is on the Institute's list of human skills to practice. No wording from an outside jobs or skills report is used here.

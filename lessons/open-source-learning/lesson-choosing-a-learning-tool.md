@@ -39,14 +39,14 @@ Tool B scores highest, so the family tries Tool B first. These are made-up tools
 
 The Open Source Initiative says open source "doesn't just mean access to the source code." Its Open Source Definition lists criteria for the license, including free redistribution, source code included, and permission to make and share modified versions. A tool that only lets you look at its code, without those permissions, does not meet that definition.
 
-Open source can help a family stay in charge of its own learning, because the code can be looked at by others and the tool is harder for one company to switch off or change. That is a possible benefit, not a promise. Open source does not by itself mean a tool is private, safe, or easy to use, so the three questions above still apply. Check what information the tool asks for, where it keeps it, and how a family can leave and take its own work along. Tool-specific settings differ and change, so mark any step [VERIFY] and read the tool's own page before using it.
+Open source can help a family stay in charge of its own learning, because the code can be looked at by others and the tool is harder for one company to switch off or change. That is a possible benefit, not a promise. Open source does not by itself mean a tool is private, safe, or easy to use, so the three questions above still apply. Check what information the tool asks for, where it keeps it, and how a family can leave and take its own work along. Tool-specific settings differ and change, so read the tool's own page before using any step.
 
 ### 4. Practical family activity (15-20 minutes, at home)
 
 This is a parent-led activity. No new account is needed.
 
 1. Together, pick one learning tool your family already uses or is curious about.
-2. The parent reads the tool's own page or settings and the family answers the three questions with yes or no. Mark any answer you cannot find as [VERIFY].
+2. The parent reads the tool's own page or settings and the family answers the three questions with yes or no. Write "not found" next to any answer you cannot find, and look again on the tool's own page.
 3. Write down the score out of 3, one thing your family would try with the tool, and one piece of information your family will not share (for example, a full name, a home address, or a photo).
 
 Children should not type personal details into a tool during this activity.
@@ -74,4 +74,4 @@ When the family has scored one tool with the three questions, written down one t
 ## Sources
 
 - Open Source Initiative, "The Open Source Definition" (opened 1 Dec 2026, America/New_York). Open source is more than access to source code; the license criteria include free redistribution, source code included, and permission for modified and derived works. https://opensource.org/osd
-- The "possible benefit" wording in section 3 is the Institute's own plain-language reading, not a claim from that page. Any specific tool's privacy or setup details are [VERIFY] with that tool's own page.
+- The "possible benefit" wording in section 3 is the Institute's own plain-language reading, not a claim from that page. Check any specific tool's privacy or setup details on that tool's own page.

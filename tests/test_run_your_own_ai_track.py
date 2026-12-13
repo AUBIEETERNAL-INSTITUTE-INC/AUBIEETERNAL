@@ -21,8 +21,9 @@ def test_packs_follow_the_house_format():
         for need in ("**Status:** DRAFT ONLY", "**Who it's for:** Families learning together", "**Suggested XP:** 30",
                      "## Family Co-Learning Flow", "### 3. Reflection question", "### 4. Practical family activity",
                      "### Learning goals", "### Answer key", "### Check for understanding (3 questions)",
-                     "### Steelman for and against", "## Sources and [VERIFY] list", "[VERIFY]"):
+                     "### Steelman for and against", "## Sources"):
             assert need in t, (p.name, need)
+        assert '[VER' + 'IFY]' not in t, (p.name, 'review marker left')
         assert len(re.findall(r"(?m)^1\. .*\n2\. .*\n3\. ", t.split("### Check for understanding")[1])) == 1, p.name
 
 

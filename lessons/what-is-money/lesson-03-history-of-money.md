@@ -430,7 +430,7 @@ Any Vanhorn SI commercial version must be made separately. It must not reuse AUB
 
 ---
 
-## Sources and [VERIFY] list
+## Sources
 
 Claims in this pack were checked against pages actually opened on 16 Nov 2026 (America/New_York).
 
@@ -456,7 +456,7 @@ Claims in this pack were checked against pages actually opened on 16 Nov 2026 (A
 - Caroline Humphrey's 1985 paper itself was not opened; the quote is taken from *The Atlantic*'s reporting.
 - A British Museum cowrie-shell page (archived) was tried but returned no readable text; cowry shells are cited only from the St. Louis Fed lesson.
 
-**[VERIFY]**
+**Review notes**
 
 - Live Institute placement is a proposal only. Financial Antifragility does not exist yet; this draft does not change existing tracks.
 - "About 2,650 years ago" in the kid layer is our rounding of the source's "about 650 BCE." Some sources date the first Lydian coins differently; keep the word "about."

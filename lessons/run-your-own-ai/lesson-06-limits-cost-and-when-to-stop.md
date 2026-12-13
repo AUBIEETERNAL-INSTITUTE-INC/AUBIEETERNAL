@@ -2,7 +2,7 @@
 
 **Sequence:** Run Your Own AI (Lesson 6 of 6)  
 **Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8–12, a suggestion only [VERIFY]). Stretch notes are for older teens. Works best with a parent or other adult guide. Closes the track.  
+**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8 to 12, a suggestion from the Institute). Stretch notes are for older teens. Works best with a parent or other adult guide. Closes the track.  
 **Suggested XP:** 30  
 **Hands-on level:** Paper, a calculator, and one electricity bill. Optional: replay one checked question from Lesson 4.  
 **Badge (optional, only if the track is approved and wired):** a track-complete badge named plainly, for example "Run Your Own AI — Track Complete."
@@ -107,11 +107,11 @@ When your family has done the activity and talked about the reflection question,
 
 For: being honest about cost and limits helps a family use a model well and keeps it from being oversold, and knowing when to stop is a real skill. Against: a lesson full of limits can make a model seem useless, when many families find a small model handy for word games and practice, and the electricity for casual use may be very small. Both are fair, and families can discuss them.
 
-## Sources and [VERIFY] list
+## Sources
 
 - The card's power limit of 170 W and the 8.84 W reading at a quiet moment: read from `nvidia-smi` on the teaching computer on 1 Dec 2026. The 8.84 W figure is one moment, not an average.
 - The price of $0.15 per kWh is a made-up round number for practice, not a quote for any place. The arithmetic is worked out in the pack (0.17 × 0.15 = 0.0255).
 - Ollama's default conversation window of 4096 tokens: Ollama documentation, FAQ page, read 1 Dec 2026.
-- A model "knows what it learned before it was made" and "can miss the start" of a very long input are plain-language summaries. [VERIFY] by a human reader who knows how language models work.
-- [VERIFY] That a 12 GB graphics card is enough for the 7B-size model used here was observed with `qwen2.5:7b` (4.7 GB, 100% GPU) on 1 Dec 2026. No other size was tested for this pack.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.
+- A model "knows what it learned before it was made" and "can miss the start" of a very long input are plain-language summaries, not technical definitions.
+- That a 12 GB graphics card is enough for the 7B-size model used here was observed with `qwen2.5:7b` (4.7 GB, 100% GPU) on 1 Dec 2026. No other size was tested for this pack.
+- The age range is a suggestion from the Institute, not a figure from an outside source.

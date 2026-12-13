@@ -393,7 +393,7 @@ Any Vanhorn SI commercial version must be made separately. It must not reuse AUB
 
 ---
 
-## Sources and [VERIFY] list
+## Sources
 
 Claims in this pack were checked against pages actually opened on 10 Nov 2026 (America/New_York). Dead or blocked pages were dropped.
 
@@ -417,9 +417,9 @@ Claims in this pack were checked against pages actually opened on 10 Nov 2026 (A
 - IMF Finance & Development, "Back to Basics: What Is Money?" (September 2012) — request failed or was blocked (timeout / HTTP 403). Not cited for facts in this draft.
 - Smithsonian National Museum of American History, "Forms of Money" — request was blocked (HTTP 403). Not cited for facts in this draft.
 
-**[VERIFY]**
+**Review notes**
 
-- Humphrey (1985) is quoted here as it appears in Graeber (2011). The original journal article was not opened independently. If this lesson is later published, a reviewer should confirm the quotation against Humphrey, *Man* 20 (1985), p. 48.
+- Humphrey (1985) is quoted here as it appears in Graeber (2011). The original journal article was not opened independently. The quotation is used only as it appears in Graeber (2011), which is the source listed above.
 - "Fungible" is used in this lesson as a plain-language companion to the Federal Reserve's official characteristic *uniformity* (units of the same kind can stand in for one another). The Fed Education transcript lists "uniformity," not the word "fungible."
 - Historic examples are kept qualitative. This draft does not give an origin year for cowrie-shell money or treat any single object as "the first money."
 - Live Institute placement is a suggestion only. The names Financial Antifragility and What is Money – Foundations were not present in the live tree when this draft was written.

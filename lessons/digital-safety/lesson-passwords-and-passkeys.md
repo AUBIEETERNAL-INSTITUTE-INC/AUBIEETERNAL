@@ -10,7 +10,7 @@
 This pack has two layers in one lesson:
 
 - **Kid layer:** a password is a secret, like a house key you do not leave on the front step. A passkey lets you open an account the same way you unlock a device. A second check is an extra "is it really you?" step.
-- **Adult / parent layer:** official public guidance on long, unique passwords, password managers as one option, turning on a second check (also called MFA, two-factor, or two-step), and what a passkey is. Menu names can differ by device and app, so any tap-by-tap path is marked [VERIFY] or left to the official page.
+- **Adult / parent layer:** official public guidance on long, unique passwords, password managers as one option, turning on a second check (also called MFA, two-factor, or two-step), and what a passkey is. Menu names can differ by device and app, so any tap-by-tap path is left to the official page.
 
 ---
 
@@ -20,7 +20,7 @@ This pack has two layers in one lesson:
 
 A **password** is a secret that helps keep an account in the right hands. Treat it like a house key. Do not share it with friends. Do not type it into a message, a photo, or a form that you did not open yourself. Do not use the same secret everywhere.
 
-A **passkey** is a different kind of secret. You approve the sign-in the same way you already unlock your phone or computer, such as with a face, a fingerprint, or a device PIN. You usually do not type a password. The idea is that the secret stays on your device, and a pretend "copy the password" message cannot easily take it. [VERIFY] the exact steps in the app you use, because each one looks a little different.
+A **passkey** is a different kind of secret. You approve the sign-in the same way you already unlock your phone or computer, such as with a face, a fingerprint, or a device PIN. You usually do not type a password. The idea is that the secret stays on your device, and a pretend "copy the password" message cannot easily take it. Check the exact steps in the app you use, because each one looks a little different.
 
 A **second check** (you may also hear "two-step" or "two-factor") is an extra step after the password. Even if someone learns the password, they still need that second step, such as a code from an app or a confirmation on your phone.
 
@@ -47,7 +47,7 @@ Household adults may share one family account on purpose. That is different from
 This is a parent-led checkup on **one shared adult account the parent already uses**. No child account is required.
 
 1. Together, name the three ideas: password, passkey, and second check.
-2. The parent opens that account's security settings. CISA's general path is: account settings, then security or "password and security," then look for MFA, two-factor, or two-step. Exact labels are [VERIFY] for your device.
+2. The parent opens that account's security settings. CISA's general path is: account settings, then security or "password and security," then look for MFA, two-factor, or two-step. Exact labels can differ on your device, so follow your device's official help page.
 3. The child may watch the *idea* of turning on a second check, or of seeing that a passkey option exists. The child should not see, type, photograph, or hear the actual password or recovery codes. The parent can finish any secret steps after the talk.
 4. Write one family agreement line, such as: "We do not share passwords in messages, and we pause if someone asks for a code."
 
@@ -73,7 +73,7 @@ When the family has named the three ideas, finished the parent-led checkup (with
 
 ## Sources
 
-Official pages below were opened on **30 Nov 2026** (America/New_York). Menu names and extra product steps were not copied as if they were checked on a phone in this review; treat those as [VERIFY] and follow the official page for your device.
+Official pages below were opened on **30 Nov 2026** (America/New_York). Menu names and extra product steps were not copied as if they were checked on a phone in this review; follow the official page for your device.
 
 - CISA, "Use Strong Passwords" (opened 30 Nov 2026). Long, random, unique passwords; "at least 16 characters"; avoid easy secrets such as 12345, birthdays, and pet names; a password manager as one way to create and store them; also turn on MFA for important accounts.
   https://www.cisa.gov/secure-our-world/use-strong-passwords

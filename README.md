@@ -27,6 +27,12 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 13, 2026: Review markers cleared from lesson files**
+
+- As of Dec 13, 2026, the open review markers are cleared from 17 lesson files: the 5 lessons added in the weekly package (Spotting scams and fake messages, and four Open-Source Learning lessons) and 12 older lesson files (Run Your Own AI, What is Money, and Passwords and passkeys). Each marked line was either confirmed and cited (the capital of Alabama, from Encyclopedia of Alabama; pet names as weak password hints, from CISA; the invented book title, checked against Open Library), rewritten as a plain statement, or pointed to the tool's or app's own help page. The "Sources and review list" headings are now "Sources".
+- Tests: the Run Your Own AI pack test now expects the "Sources" heading and checks that no review marker is left. All tests in `tests/` give the same result as before this change.
+
+
 **Dec 13, 2026: Two How We Learn reels added to the public lesson videos page**
 
 - As of Dec 13, 2026, the How We Learn lessons Reading Through Feedback and AI Prompt Engineering: Build and Test are on the public lesson videos page (`aubie_ai_video.html`), each with a short vertical reel. The reels and posters are under `videos/how-we-learn-reading-feedback/` and `videos/how-we-learn-prompt-build-test/`, and the page is rebuilt from `videos/lessons.json`. Both lessons are made-up examples with a family activity, and the AI lesson says a grown-up picks the tool and no personal details go in a prompt.

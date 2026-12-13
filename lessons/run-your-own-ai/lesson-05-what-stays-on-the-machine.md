@@ -2,7 +2,7 @@
 
 **Sequence:** Run Your Own AI (Lesson 5 of 6)  
 **Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8–12, a suggestion only [VERIFY]). Stretch notes are for older teens. Works best with a parent or other adult guide. Builds on the Digital Safety track and does not repeat its password lessons.  
+**Who it's for:** Families learning together. The kid layer is written in simple language for younger learners (about ages 8 to 12, a suggestion from the Institute). Stretch notes are for older teens. Works best with a parent or other adult guide. Builds on the Digital Safety track and does not repeat its password lessons.  
 **Suggested XP:** 30  
 **Hands-on level:** Paper and pencil. Nothing is typed into a computer in this lesson.
 
@@ -101,11 +101,11 @@ Sort each made-up prompt into **OK to ask**, **Ask a parent first**, or **Never 
 
 For: a short rule that everyone remembers protects a family better than a long policy no one reads, and a local model makes it easier to keep private things out of other companies' hands. Against: rules can be too strict to follow, and the biggest risks may be somewhere else (a weak password, a shared account). The model is only one small piece. Both are fair, and families can discuss them.
 
-## Sources and [VERIFY] list
+## Sources
 
 - Ollama does not see prompts or data when you run locally; cloud models are a separate case: Ollama documentation, FAQ page ("Does Ollama send my prompts and answers back to ollama.com?"), read 1 Dec 2026.
 - Ollama listens on the same computer only by default (127.0.0.1, port 11434), and `OLLAMA_HOST` changes it: Ollama documentation, FAQ page, read 1 Dec 2026.
-- [VERIFY] That chat programs commonly save a history until it is cleared is a general statement, not a check of any one program. A human reader should confirm for the program the family uses.
-- [VERIFY] That pet names and street names are sometimes used as password hints is a general statement. A human reader may want to confirm it with the Digital Safety track.
+- That chat programs may save a history until it is cleared is a general statement, not a check of any one program. Check the settings of the program the family uses.
+- CISA's "Use Strong Passwords" page says common identifying information, like birthdays and pet names, is not safe for protecting important accounts (checked 13 Dec 2026).
 - All names and prompts in this pack are made up.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.
+- The age range is a suggestion from the Institute, not a figure from an outside source.

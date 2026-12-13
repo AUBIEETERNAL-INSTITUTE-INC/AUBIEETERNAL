@@ -2,7 +2,7 @@
 
 **Sequence:** Run Your Own AI (Lesson 3 of 6)  
 **Status:** DRAFT ONLY. Needs human approval. Do not post, publish, or send.  
-**Who it's for:** Families learning together. The commands are for a teen or a parent to type. Younger learners can watch, name the three pieces, and ask what each step is for (about ages 8–12 for the watching part, a suggestion only [VERIFY]). A grown-up must be present for the whole lesson.  
+**Who it's for:** Families learning together. The commands are for a teen or a parent to type. Younger learners can watch, name the three pieces, and ask what each step is for (about ages 8 to 12 for the watching part, a suggestion from the Institute). A grown-up must be present for the whole lesson.  
 **Suggested XP:** 30  
 **Hands-on level:** A few typed commands on a computer your family already controls. If that is not possible, a grown-up can run them as a demonstration, or the family can skip the typing and do only the pieces-and-picture part.
 
@@ -49,7 +49,7 @@ On the teaching computer on 1 Dec 2026, `ollama ps` showed `qwen2.5:7b` at 4.7 G
 - **Downloading a model is a decision.** The 7B model used here is a 4.7 GB file. A 9.0 GB file is also listed in the same family. Plan for your internet data limit and your free disk space.
 - **Use local models only.** Ollama also offers "cloud" models that run on Ollama's servers and need an Ollama account. This track does not use them and does not sign in. Pick a model you can see in `ollama list` after downloading it yourself.
 - **Leave the network setting alone.** Ollama listens only on the same computer by default (address 127.0.0.1, port 11434). Ollama's documentation says a setting called `OLLAMA_HOST` can change this. Changing it can let other devices reach Ollama, so a family should not change it without a clear reason.
-- **How to check it is local.** The simplest check is the one above: `ollama ps` shows the model loaded on your machine. A second check, only if a grown-up chooses to: with the grown-up's help, turn off the computer's internet connection (for example, turn Wi-Fi off), ask one made-up question, and see that an answer still comes. Then turn the connection back on. This step has **not** been tested for this pack on the teaching computer, because changing its network was out of scope. [VERIFY]
+- **How to check it is local.** The simplest check is the one above: `ollama ps` shows the model loaded on your machine. A second check, only if a grown-up chooses to: with the grown-up's help, turn off the computer's internet connection (for example, turn Wi-Fi off), ask one made-up question, and see that an answer still comes. Then turn the connection back on. This step has **not** been tested for this pack on the teaching computer, because changing its network was out of scope, so treat it as an optional extra and use `ollama ps` as the main check.
 - **Do not run `ollama rm`.** That command deletes a model file. It is not part of this lesson.
 
 ### 3. Reflection question
@@ -104,12 +104,12 @@ When your family has done the activity and talked about the reflection question,
 
 For: typing a few commands and seeing the loaded model on your own machine makes "local" real instead of a slogan, and it builds skill and confidence. Against: terminal commands are a lot for many families, a download is a real cost, and a polished website needs none of it. Both are fair, and families can discuss them.
 
-## Sources and [VERIFY] list
+## Sources
 
 - Commands `list`, `run`, `ps`, `stop`, `rm`, `pull`, `signin` exist in Ollama version 0.30.10, read from `ollama --help` on the teaching computer on 1 Dec 2026.
 - A short run of `ollama run qwen2.5:7b` with made-up questions and `ollama ps` showing 4.7 GB, 100% GPU, 4096 context: run on the teaching computer on 1 Dec 2026.
 - Ollama listens on 127.0.0.1 port 11434 by default; `OLLAMA_HOST` changes the address; models stay loaded for 5 minutes by default; `ollama stop` unloads; what the `ollama ps` Processor column means: Ollama documentation, FAQ page, read 1 Dec 2026.
 - Ollama cloud models need an account and run on Ollama's servers: Ollama documentation, Cloud page, read 1 Dec 2026.
-- [VERIFY] The "turn the internet off and ask again" check was not run on the teaching computer for this pack.
-- [VERIFY] Install steps for each operating system were not tested and are not included.
-- [VERIFY] The age range is a suggestion only and has not been checked against an outside source.
+- The "turn the internet off and ask again" check was not run on the teaching computer for this pack. It is an optional extra, and `ollama ps` is the main check.
+- Install steps for each operating system were not tested and are not included. Families should use the runner's official download page.
+- The age range is a suggestion from the Institute, not a figure from an outside source.

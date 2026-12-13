@@ -481,7 +481,7 @@ Any Vanhorn SI commercial version must be made separately. It must not reuse AUB
 
 ---
 
-## Sources and [VERIFY] list
+## Sources
 
 Claims in this pack were checked against pages and files actually opened on 10 Nov 2026 (America/New_York).
 
@@ -509,7 +509,7 @@ Claims in this pack were checked against pages and files actually opened on 10 N
 - FDIC Money Smart educator-guide PDFs linked from catalog download URLs were not opened independently for this draft. Lesson titles and listed objectives are taken from the FDIC landing page above, not from those file downloads.
 - The full CFPB Your Money, Your Goals book PDF was not opened. Irregular-income details that appear only there are not cited.
 
-**[VERIFY]**
+**Review notes**
 
 - Live Institute placement is a suggestion only. The names Financial Antifragility and What is Money – Foundations were proposed in the Lesson 1 draft; this draft did not re-open `curriculum.py`.
 - “Antifragility” is used here as Institute framing (a household pattern that can handle a bump and be better prepared for the next one). It is not a term defined on the Fed, CFPB, or FDIC pages opened for this draft.

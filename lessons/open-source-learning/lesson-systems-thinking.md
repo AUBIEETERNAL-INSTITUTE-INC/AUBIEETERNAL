@@ -63,4 +63,4 @@ Opened on **10 Dec 2026** (America/New_York).
 - The Donella Meadows Project, "Dancing With Systems" (opened 10 Dec 2026). Says that "the real system is interconnected," and that systems thinking gives practical reasons to pay attention to those connections.
   https://donellameadows.org/archives/dancing-with-systems/
 - The pretend lemonade market (one note keeper adds extra pretend notes, the lemonade price goes up, and the Later jar buys less) comes from this Institute's own What is Money lessons 4 and 5. It is a pretend-token story, not a claim about real prices.
-- Systems thinking is on the Institute's list of human skills to practice. Any wording from an outside jobs or skills report is not used here and stays [VERIFY] until it is checked and cited.
+- Systems thinking is on the Institute's list of human skills to practice. No wording from an outside jobs or skills report is used here.
