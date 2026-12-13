@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 13, 2026: How We Learn group added to the portal Lesson Library**
+
+- The portal Lesson Library now lists a new How We Learn group with two lessons: Reading Through Feedback (ages 8 and up) and AI Prompt Engineering: Build and Test (ages 14 and up, with a grown-up). Each shows the reading for families, the worked example, the grown-up guide, the family activity, the reflection question and the check questions. The lesson files are under `lessons/how-we-learn/`.
+- Tests: the library count check now includes the new group, and one new test checks that both lessons load and show every section. All tests in `tests/` pass.
+
 **Dec 13, 2026: What to share and what to keep added to the public lesson videos page**
 
 - As of Dec 13, 2026, the Digital Safety lesson What to share and what to keep is on the public lesson videos page (`aubie_ai_video.html`) with its short vertical reel. The reel and its poster are under `videos/digital-safety-what-to-share/`, and the page is rebuilt from `videos/lessons.json`. The lesson was already listed in the portal Lesson Library, and its reading is unchanged.

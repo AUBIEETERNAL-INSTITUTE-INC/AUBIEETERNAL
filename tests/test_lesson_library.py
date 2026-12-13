@@ -121,3 +121,14 @@ def test_math_hall_learner_text_has_no_internal_material(lesson_id):
     for internal in (*_NAMES, "DRAFT ONLY", "Do not post", "Suggested XP", "[VERIFY", "Answer key", "## Practice problems", "Mark Complete"):
         assert internal not in shown, internal
     assert not re.search(r"(?i)\b(school|class|teacher|student|grade|degree)\b", shown)
+
+
+def test_how_we_learn_lessons_load_and_show_every_section():
+    lessons = ll.how_catalog()
+    assert [x.id for x in lessons] == ["how-we-learn-reading-feedback", "how-we-learn-prompt-build-test"]
+    assert all(x in ll.library() for x in lessons)
+    for lesson in lessons:
+        sec = ll.sections(lesson)
+        assert sec.kid and sec.adult and sec.reflection and sec.activity and sec.extra
+        assert "Check for understanding" in sec.extra
+        assert "Master" not in lesson.title
