@@ -27,6 +27,10 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 13, 2026: What to share and what to keep added to the public lesson videos page**
+
+- As of Dec 13, 2026, the Digital Safety lesson What to share and what to keep is on the public lesson videos page (`aubie_ai_video.html`) with its short vertical reel. The reel and its poster are under `videos/digital-safety-what-to-share/`, and the page is rebuilt from `videos/lessons.json`. The lesson was already listed in the portal Lesson Library, and its reading is unchanged.
+
 **Dec 11, 2026: Six promoted daily lessons added to the portal Lesson Library, and Analytical thinking at home on the lesson videos page**
 
 - The portal Lesson Library now lists two more Digital Safety lessons, Spotting scams and fake messages and What to share and what to keep, and a new Open-Source Learning group with four lessons: Choosing a learning tool together, Analytical thinking at home, Everyday tech literacy, and Systems thinking in everyday life. Each shows the reading for families, the worked example, the grown-up guide, the reflection question, the family activity and the check questions (questions only), plus the Ask the tutor box. In the Lesson Library these lessons have no video yet.
