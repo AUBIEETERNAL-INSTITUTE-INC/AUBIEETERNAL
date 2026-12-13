@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 5, 2026: Flash cards Arithmetic deck now shows real signs and makes divide cards**
+
+- The generated Arithmetic and Basic Math flash cards were showing a "?" where the minus, times and divide signs belong, so a card read "72 ? 8". The times and divide cards also shared one sign, so divide cards were never made. Cards now show `-`, `×` and `÷`, and about a quarter of Arithmetic cards are divide.
+- Tests: new `tests/test_flashcards_arithmetic.py` checks that every generated card reads as a real sum and that its answer is right.
+
 **Dec 4, 2026: Math Hall lessons 1 to 3 on the lesson videos page and in the Lesson Library**
 
 - The three Math Hall reels, posted to Facebook and Instagram on Dec 4, are now on the public lesson videos page (`aubie_ai_video.html`, built from `videos/lessons.json`): Groups of Ten, Adding and Taking Away on a Number Line, and Fair Shares. Each has its video, poster and a short caption under `videos/math-hall-*`.
