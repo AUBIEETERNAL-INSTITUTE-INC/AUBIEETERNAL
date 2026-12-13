@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 10, 2026: The typed app-state module loads again**
+
+- `models/state.py` (the Pydantic `AppState` model) failed at import with "Fields must not use names with leading underscores" on current pydantic, so anything that imports it (the state hook near the top of `app.py`, the Social Calibration page) could not load it. Its in-memory `_runtime_cache` is now a pydantic private attribute, which still keeps it out of the saved file.
+- Tests: a new test imports the module, checks the cache is not saved, and does a save and load round trip.
+
 **Dec 7, 2026: Saving a session snapshot no longer fails on a first run**
 
 - `save_session_snapshot()` in `utils/file_io.py` (and the identical legacy `file_io.py`) tried to make its `session_snapshots` folder without making the data folder above it, so it raised "No such file or directory" when that folder did not exist yet. It now makes the folders it needs, the same as the other helpers in that file.
