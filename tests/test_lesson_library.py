@@ -140,7 +140,7 @@ def test_math_hall_learner_text_has_no_internal_material(lesson_id):
 
 def test_how_we_learn_lessons_load_and_show_every_section():
     lessons = ll.how_catalog()
-    assert [x.id for x in lessons] == ["how-we-learn-reading-feedback", "how-we-learn-prompt-build-test"]
+    assert [x.id for x in lessons] == ["how-we-learn-reading-feedback", "how-we-learn-prompt-build-test", "how-we-learn-missing-step"]
     assert all(x in ll.library() for x in lessons)
     for lesson in lessons:
         sec = ll.sections(lesson)

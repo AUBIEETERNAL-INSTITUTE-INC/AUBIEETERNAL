@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 13, 2026: Stuck? Find the Missing Step added to the portal Lesson Library**
+
+- As of Dec 13, 2026, the portal Lesson Library lists a third lesson in the How We Learn group: Stuck? Find the Missing Step (ages about 7 to 12, with a grown-up). It shows the reading for families, the worked examples, the grown-up guide, the family activity, the reflection question and the check questions. The lesson file is in the How We Learn lessons folder.
+- Tests: the How We Learn library test now expects three lessons. All tests in the tests folder pass.
+
 **Dec 13, 2026: Stuck? Find the Missing Step added to the public lesson videos page**
 
 - As of Dec 13, 2026, the How We Learn lesson Stuck? Find the Missing Step is on the public lesson videos page, with a short vertical reel and a poster. It is a made-up ladder story plus a place value example for adding decimals, and a family activity with paper and a pencil: when something feels hard, ask what the step underneath is, try one easy question there, then climb back up. The page is rebuilt from the lesson list in the videos folder.
