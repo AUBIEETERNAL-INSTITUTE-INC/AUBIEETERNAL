@@ -27,6 +27,10 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 13, 2026: Stuck? Find the Missing Step added to the public lesson videos page**
+
+- As of Dec 13, 2026, the How We Learn lesson Stuck? Find the Missing Step is on the public lesson videos page, with a short vertical reel and a poster. It is a made-up ladder story plus a place value example for adding decimals, and a family activity with paper and a pencil: when something feels hard, ask what the step underneath is, try one easy question there, then climb back up. The page is rebuilt from the lesson list in the videos folder.
+
 **Dec 13, 2026: Review markers cleared from lesson files**
 
 - As of Dec 13, 2026, the open review markers, including the longer notes that start with the same bracketed word, are cleared from 17 lesson files: the 5 lessons added in the weekly package (Spotting scams and fake messages, and four Open-Source Learning lessons) and 12 older lesson files (Run Your Own AI, What is Money, and Passwords and passkeys). Each marked line was either confirmed and cited (the capital of Alabama, from Encyclopedia of Alabama; pet names as weak password hints, from CISA; the invented book title, checked against Open Library), rewritten as a plain statement, or pointed to the tool's or app's own help page. The "Sources and review list" headings are now "Sources". A follow-up on the same day cleared two longer markers in What is Money Lessons 1 and 2: the Humphrey (1985) quote is now cited to the original article, page 48, and the Lesson 2 placement note now states what the curriculum tree holds. The Run Your Own AI Lesson 5 tip about password hints is now a passphrase and password-manager tip.
