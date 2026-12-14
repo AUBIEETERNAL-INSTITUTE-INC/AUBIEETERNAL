@@ -102,6 +102,8 @@ _HOW = (
      "AI Prompt Engineering: Build and Test"),
     ("how-we-learn-missing-step", 3, "lessons/how-we-learn/lesson-stuck-find-the-missing-step.md",
      "Stuck? Find the Missing Step"),
+    ("how-we-learn-reading-comprehension", 4, "lessons/how-we-learn/lesson-reading-comprehension-read-mark-say-it-short.md",
+     "Reading Comprehension: Read, Mark, Say It Short"),
 )
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
