@@ -27,6 +27,10 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 14, 2026: Reading Comprehension: Read, Mark, Say It Short added to the public lesson videos page**
+
+- As of Dec 14, 2026, the How We Learn lesson Reading Comprehension: Read, Mark, Say It Short is on the public lesson videos page, with a short vertical reel and a poster. It is a made-up story about a reader who could not say what a page was about, plus a made-up practice passage, and a family activity with paper and a pencil: read a small chunk, mark up to three key words, jot a short note, then close the page and say the main idea in your own words (ages about 11 and up). The page is rebuilt from the lesson list in the videos folder.
+
 **Dec 13, 2026: Stuck? Find the Missing Step added to the portal Lesson Library**
 
 - As of Dec 13, 2026, the portal Lesson Library lists a third lesson in the How We Learn group: Stuck? Find the Missing Step (ages about 7 to 12, with a grown-up). It shows the reading for families, the worked examples, the grown-up guide, the family activity, the reflection question and the check questions. The lesson file is in the How We Learn lessons folder.
