@@ -30,7 +30,7 @@ This is a made-up story and a made-up passage. Noor, 12, read a whole page for a
 
 Practice passage (made up): "Every Saturday morning, the neighbors on Maple Street set up a swap table in the park. Families bring books, puzzles and games they have finished with, and take home something that is new to them. Nobody pays. The table began with one shelf of paperbacks. Now it fills three tables, and a volunteer sorts everything into baskets by age. Because things are passed along instead of thrown away, neighbors say they spend less and meet more people."
 
-Marks and notes: in the first chunk, mark "swap table" and "nobody pays" and jot "free swap table, Saturdays." In the second chunk, mark "one shelf," "three tables," "spend less" and "meet more people" and jot "grew big, helps neighbors."
+Marks and notes: in the first chunk, mark "swap table" and "nobody pays" and jot "free swap table, Saturdays." In the second chunk, mark "one shelf to three tables," "spend less" and "meet more people" and jot "grew big, helps neighbors."
 
 Main idea: neighbors on Maple Street share things for free at a weekly swap table. Details: it grew from one shelf to three tables, a volunteer keeps it sorted, and neighbors say it saves money and brings people together.
 
