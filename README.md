@@ -27,6 +27,10 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 15, 2026: Everyday tech literacy and Systems thinking in everyday life added to the public lesson videos page**
+
+- As of Dec 15, 2026, two Open-Source Learning lessons are on the public lesson videos page, each with a short vertical reel and a poster. Everyday tech literacy looks at a digital tool as an in, remember, out path, with a family activity of drawing that path for one tool you already use. Systems thinking in everyday life uses a make-believe lemonade stand with pretend tokens to show how one change can ripple to other things, with a family activity of naming two ripple effects of one change at home. Both lessons were already in the portal Lesson Library. The page is rebuilt from the lesson list in the videos folder.
+
 **Dec 14, 2026: Reading Comprehension: Read, Mark, Say It Short added to the portal Lesson Library**
 
 - As of Dec 14, 2026, the portal Lesson Library lists a fourth lesson in the How We Learn group: Reading Comprehension: Read, Mark, Say It Short (ages about 11 and up, grown-up welcome to join). It shows the reading for families, the worked example with a made-up passage, the grown-up guide, the family activity, the reflection question and the check questions. The lesson file is in the How We Learn lessons folder.
