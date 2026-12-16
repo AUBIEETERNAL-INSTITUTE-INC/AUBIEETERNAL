@@ -71,6 +71,15 @@
         "markdown": "open-source-learning/lesson-systems-thinking.md",
         "allow_existing_pack": false,
         "videos": []
+      },
+      {
+        "key": "open-learning-emotional-intelligence",
+        "title": "Open-Source Learning: Emotional intelligence at home: listening well and asking better questions",
+        "age": "All ages",
+        "xp": 30,
+        "markdown": "open-source-learning/lesson-emotional-intelligence.md",
+        "allow_existing_pack": false,
+        "videos": []
       }
     ]
   }

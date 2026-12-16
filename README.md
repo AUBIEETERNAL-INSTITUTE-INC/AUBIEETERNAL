@@ -5,7 +5,7 @@
 
 **Free education for every family, every orphanage, every community on earth.**
 
-[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-407-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-408-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Tracks](https://img.shields.io/badge/Curriculum%20Map%20tracks-14-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Learning Paths](https://img.shields.io/badge/Learning%20Paths-6-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Reliability](https://img.shields.io/badge/Reliability-HermesBench%20Verified-00cfff?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
@@ -26,6 +26,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 ---
 
 ## What's new
+
+**Dec 16, 2026: Emotional intelligence at home added to the public lesson videos page and the portal Lesson Library**
+
+- As of Dec 16, 2026, the Open-Source Learning lesson Emotional intelligence at home: listening well and asking better questions is on the public lesson videos page, with a short vertical reel and a poster. It is a made-up story about Maya listening to her little brother, saying back what she heard and asking an open question, with a family activity, Listen, Say It Back, Ask, where family members take turns as talker and listener. The page is rebuilt from the lesson list in the videos folder.
+- The portal Lesson Library lists it as the fifth lesson in the Open-Source Learning group. The lesson file is in the Open-Source Learning lessons folder. The README lesson counts are updated to match the code: 408 lesson entries in the Family HUD catalog, and 73 lessons on the Curriculum Map.
 
 **Dec 15, 2026: Everyday tech literacy and Systems thinking in everyday life added to the public lesson videos page**
 
@@ -269,8 +274,8 @@ Two paths (Sovereign AI Researcher and Epistemic Civilization Builder) sit side 
 
 **Counts, checked 1 Dec 2026 against the code on `main` (commit `37dc34777`):**
 
-- **407** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
-- **14** tracks and **72** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
+- **408** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
+- **14** tracks and **73** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
 - The Family HUD catalog does not store a track name for each lesson, so this README does not give a track count for it.
 - The tables below are a hand-kept selection of tracks, not the full catalog.
 
@@ -434,7 +439,7 @@ Contact: [aubieeternal_institute@pm.me](mailto:aubieeternal_institute@pm.me) · 
 
 **War Eagle Eternal 🦅❤️**
 
-*407 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
+*408 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
 
 The learning program without tuition, paperwork, or gatekeepers.  
 The one that requires you to actually understand things.  

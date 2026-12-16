@@ -91,6 +91,8 @@ _OPEN = (
      "Everyday tech literacy"),
     ("open-learning-systems-thinking", 4, "lessons/open-source-learning/lesson-systems-thinking.md",
      "Systems thinking in everyday life"),
+    ("open-learning-emotional-intelligence", 5, "lessons/open-source-learning/lesson-emotional-intelligence.md",
+     "Emotional intelligence at home: listening well and asking better questions"),
 )
 # How We Learn daily lessons (approved Dec 13, 2026). Same layout as the Open-Source Learning lessons
 # (1 overview, 2 worked example, 3 adult coach, 4 activity, 5 reflection, 6 check questions); markdown pack only, no video.
