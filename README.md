@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 17, 2026: Spotting scams and fake messages and Choosing a learning tool together added to the public lesson videos page**
+
+- As of Dec 17, 2026, two lessons are added to the public lesson videos page, each with a short vertical reel and a poster. Digital Safety: Spotting scams and fake messages shows a calm habit for unexpected messages: stop, do not tap the link, tell a grown-up, then check using a different route, with a family activity of sorting pretend messages into "Pause" and "Check another way first." Open-Source Learning: Choosing a learning tool together offers three questions to ask before a family tries a learning tool: does it help us follow what we are learning, do our private details stay private, and is walking away simple. The page is rebuilt from the lesson list in the videos folder.
+- Both lessons were already in the portal Lesson Library and the Family HUD catalog, so no library or catalog entry changed. The README lesson counts stay the same: 408 lesson entries in the Family HUD catalog, and 73 lessons on the Curriculum Map.
+
 **Dec 16, 2026: Emotional intelligence at home added to the public lesson videos page and the portal Lesson Library**
 
 - As of Dec 16, 2026, the Open-Source Learning lesson Emotional intelligence at home: listening well and asking better questions is on the public lesson videos page, with a short vertical reel and a poster. It is a made-up story about Maya listening to her little brother, saying back what she heard and asking an open question, with a family activity, Listen, Say It Back, Ask, where family members take turns as talker and listener. The page is rebuilt from the lesson list in the videos folder.
