@@ -107,6 +107,14 @@ _HOW = (
     ("how-we-learn-reading-comprehension", 4, "lessons/how-we-learn/lesson-reading-comprehension-read-mark-say-it-short.md",
      "Reading Comprehension: Read, Mark, Say It Short"),
 )
+# Wonder daily lesson (Dec 21, 2026). Same layout as the How We Learn lessons
+# (1 overview, 2 worked example, 3 adult coach, 4 activity, 5 reflection, 6 check questions), with its reel.
+WONDER_SERIES = "Wonder"
+_WONDER = (
+    ("wonder-the-wonders-of-nature", 1, "lessons/wonder/lesson-the-wonders-of-nature.md",
+     "videos/wonder-the-wonders-of-nature/wonder-the-wonders-of-nature-final-1080x1920.mp4",
+     "The Wonders of Nature"),
+)
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
@@ -298,11 +306,26 @@ def how_catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def wonder_catalog(root: Path | None = None) -> list[Lesson]:
+    """The Wonder lessons: same layout as How We Learn, with the lesson reel. The header names audiences, not ages."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, video, title in _WONDER:
+        md_path, video_path = base / md, base / video
+        for needed in (md_path, video_path):
+            if not needed.is_file():
+                raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, WONDER_SERIES, number, title, md_path, video_path, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
+
 def library(root: Path | None = None) -> list[Lesson]:
     """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, Digital Safety,
-    then Open-Source Learning, then How We Learn."""
+    then Open-Source Learning, then How We Learn,
+    then Wonder."""
     return (catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
-            + how_catalog(root))
+            + how_catalog(root) + wonder_catalog(root))
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
@@ -409,7 +432,7 @@ def _safety_sections(lesson: Lesson, text: str) -> Sections:
 
 def sections(lesson: Lesson) -> Sections:
     text = _read(lesson.md_path)
-    if lesson.series in (SAFETY_SERIES, OPEN_SERIES, HOW_SERIES):
+    if lesson.series in (SAFETY_SERIES, OPEN_SERIES, HOW_SERIES, WONDER_SERIES):
         return _safety_sections(lesson, text)
     flow = _between(text, "\n## Family Co-Learning Flow", "\n## Appendix")
     if not flow.strip():

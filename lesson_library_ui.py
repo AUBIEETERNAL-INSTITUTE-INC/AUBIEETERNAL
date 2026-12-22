@@ -145,6 +145,8 @@ def _series_note(lesson: ll.Lesson) -> str:
         return NOTE_OPEN
     if lesson.series == ll.HOW_SERIES:
         return NOTE_HOW
+    if lesson.series == ll.WONDER_SERIES:
+        return NOTE_HOW
     return NOTE_CODING
 
 
