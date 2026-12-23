@@ -1,7 +1,7 @@
 # Family reel: Always Keep a Backup Plan
 
 **Lesson id:** feed-2026-W51
-**Sequence:** Family Skills, standalone feed lesson (not part of the What is Money series). Series name and placement are not confirmed yet.
+**Sequence:** Family Skills, standalone feed lesson (not part of the What is Money series).
 **Who it's for:** Families learning together. The learner layer is written in simple language for ages about 7 to 12. An optional stretch note is for the older end of that range. This lesson works best with a parent or other adult guide.
 **Money in this lesson:** None. No real money, no tokens needed.
 
@@ -136,10 +136,6 @@ After this lesson, learners should be able to:
 1. What is a backup plan?
 2. How many other ways should you think of for a favorite game?
 3. Why is a paper "things I like" card easy to keep with you?
-
-### Placement (proposal only)
-
-Nothing was added to the live curriculum tree. This lesson stands alone and does not depend on the What is Money lessons. It should be added to the lessons page and Lesson Library only after it is approved and posted.
 
 ### Sources
 
