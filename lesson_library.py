@@ -475,8 +475,65 @@ def _safety_sections(lesson: Lesson, text: str) -> Sections:
                     extra=_clean("\n\n".join(extra)), guides=clean["guides"], kid_title="Read: for the whole family")
 
 
+def _strip_rule(body: str) -> str:
+    """Drop a trailing markdown horizontal rule."""
+    lines = body.rstrip().splitlines()
+    while lines and (not lines[-1].strip() or lines[-1].strip() == "---"):
+        lines.pop()
+    return "\n".join(lines).strip()
+
+
+def _money_basics_sections(lesson: Lesson, text: str) -> Sections:
+    """Money Basics layout: 1 goal, 2 plain explanation, 3 worked pretend example, 4 try-it activity,
+    5 check questions, 6 guide note for the adult, 7 reflection question, 8 mark complete.
+    The lesson part (goal, explanation, worked example, check questions) comes first, so the worked example
+    appears before the try-it activity. Section 8 (mark complete) is dropped, and the answer key is never shown."""
+    flow = _between(text, "\n## Family Co-Learning Flow", "\n## Appendix")
+    parts: dict[str, str] = {}
+    kid_blocks = []
+    check = ""
+    for head, body in _split(flow, 3):
+        low = head.lower()
+        body = _strip_rule(body)
+        if low.startswith("1.") or low.startswith("2.") or low.startswith("3."):
+            kid_blocks.append(f"### {head}\n\n{body}")
+        elif low.startswith("4."):
+            parts["activity"] = f"## Try-it activity\n\n{body}"
+        elif low.startswith("5."):
+            check = body.split("**Answers**")[0].strip()          # the answers are never included
+        elif low.startswith("6."):
+            parts["adult"] = f"## Guide note for the adult\n\n{body}"
+        elif low.startswith("7.") or "reflection" in low:
+            parts["reflection"] = f"## Reflection question\n\n{body}"
+        # section 8 (mark complete) is intentionally dropped
+    if check:
+        kid_blocks.append(f"### 5. Check questions (explain in your own words)\n\n{check}")
+    if kid_blocks:
+        parts["kid"] = "## The lesson\n\n" + "\n\n".join(kid_blocks)
+    if not parts.get("kid"):
+        raise LessonLibraryError(f"{lesson.id}: Money Basics sections not found")
+    appendix = _between(text, "\n## Appendix", "\n## Institute version")
+    extra = []
+    for head, body in _split(appendix, 3):
+        low = head.lower()
+        if low.startswith("learning goals"):
+            extra.append(f"## Learning goals\n\n{_strip_rule(body)}")
+        elif low.startswith("three common mistakes"):
+            extra.append(f"## Common mistakes\n\n{_strip_rule(body)}")
+        elif low.startswith("check for understanding"):
+            questions = body.split("**Answers**")[0].strip()          # the answers are never included
+            extra.append(f"## Check for understanding\n\n{questions}")
+    return Sections(
+        kid=_clean(parts.get("kid", "")), adult=_clean(parts.get("adult", "")),
+        reflection=_clean(parts.get("reflection", "")), activity=_clean(parts.get("activity", "")),
+        extra=_clean("\n\n".join(extra)), kid_title="Read: the lesson",
+    )
+
+
 def sections(lesson: Lesson) -> Sections:
     text = _read(lesson.md_path)
+    if lesson.series == MONEY_BASICS_SERIES:
+        return _money_basics_sections(lesson, text)
     if lesson.series in (SAFETY_SERIES, OPEN_SERIES, HOW_SERIES, WONDER_SERIES):
         return _safety_sections(lesson, text)
     flow = _between(text, "\n## Family Co-Learning Flow", "\n## Appendix")
