@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 23, 2026: Tax Basics: Understand Your Pay Stub added to the public lesson videos page and the portal Lesson Library**
+
+- As of Dec 23, 2026, the Money Basics lesson Tax Basics: Understand Your Pay Stub is on the public lesson videos page, after The Wonders of Nature, with a short vertical reel and a poster. It explains how to read a pay stub: gross pay is what you earned, deductions such as taxes and a health plan come out, and net pay is what you take home. On one pretend stub, gross pay of 100 pretend tokens minus 25 in deductions leaves 75 in take-home pay. The try-it activity takes about 15 to 20 minutes: make your own pretend pay stub and check that it adds up. All amounts are pretend, and the lesson is general learning, not tax advice. The page is rebuilt from the lesson list in the videos folder.
+- The portal Lesson Library lists it as the first lesson in a new Money Basics group, with the same reel. The lesson file is in the new Money Basics lessons folder. It is not added to the Family HUD catalog, so the README lesson counts stay the same: 408 lesson entries in the Family HUD catalog, and 73 lessons on the Curriculum Map.
+
 **Dec 22, 2026: Always Keep a Backup Plan added to the public lesson videos page and the portal Lesson Library**
 
 - As of Dec 22, 2026, the family reel Always Keep a Backup Plan is on the public lesson videos page under More family reels, next to One Job, One Yes, with a short vertical reel and a poster. A backup plan is another way to do something you enjoy when the first way is not there. It offers two small habits: think of two other ways to play or do a favorite activity, and keep what matters on a paper card you can carry anywhere. The family activity takes about 10 to 15 minutes, with no money and nothing to buy. The page is rebuilt from the lesson list in the videos folder.

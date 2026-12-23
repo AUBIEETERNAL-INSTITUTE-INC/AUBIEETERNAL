@@ -123,6 +123,14 @@ _FAMILY_REELS = (
      "videos/always-keep-a-backup-plan/always-keep-a-backup-plan-final-1080x1920.mp4",
      "Always Keep a Backup Plan"),
 )
+# Money Basics lesson (Dec 23, 2026). Family Co-Learning Flow layout: goal, plain explanation, worked pretend
+# example, try-it activity, check questions, guide note for the adult, reflection question, with its reel.
+MONEY_BASICS_SERIES = "Money Basics"
+_MONEY_BASICS = (
+    ("money-basics-tax-basics", 1, "lessons/money-basics/lesson-tax-basics-pay-stub.md",
+     "videos/money-basics-tax-basics/money-basics-tax-basics-final-1080x1920.mp4",
+     "Tax Basics: Understand Your Pay Stub"),
+)
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
@@ -341,13 +349,28 @@ def family_reel_catalog(root: Path | None = None) -> list[Lesson]:
         lessons.append(Lesson(lid, FAMILY_REEL_SERIES, number, title, md_path, video_path, None, SAFETY_YOUNGER, SAFETY_OLDER))
     return lessons
 
+def money_basics_catalog(root: Path | None = None) -> list[Lesson]:
+    """The Money Basics lessons: Family Co-Learning Flow layout, with the reel. The header names audiences, not ages."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, video, title in _MONEY_BASICS:
+        md_path, video_path = base / md, base / video
+        for needed in (md_path, video_path):
+            if not needed.is_file():
+                raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, MONEY_BASICS_SERIES, number, title, md_path, video_path, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
+
 def library(root: Path | None = None) -> list[Lesson]:
     """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, Digital Safety,
     then Open-Source Learning, then How We Learn,
     then Wonder,
-    then Family reels."""
+    then Family reels,
+    then Money Basics."""
     return (catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
-            + how_catalog(root) + wonder_catalog(root) + family_reel_catalog(root))
+            + how_catalog(root) + wonder_catalog(root) + family_reel_catalog(root) + money_basics_catalog(root))
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
