@@ -270,6 +270,16 @@
       "orientation": "portrait",
       "summary": "Four plates on the table, and no forks. When everyone does every job, something gets missed. Give each person one job, and let a parent or caregiver say yes when the table is ready.",
       "try_it": "Set the table this way at your next meal: one person has plates, one has cups, one has forks, one has napkins. A parent or caregiver looks it over and says yes when it's ready."
+    },
+    {
+      "id": "always-keep-a-backup-plan",
+      "tag": "Family reel",
+      "title": "Always Keep a Backup Plan",
+      "video": "videos/always-keep-a-backup-plan/always-keep-a-backup-plan-final-1080x1920.mp4",
+      "poster": "videos/always-keep-a-backup-plan/poster.png",
+      "orientation": "portrait",
+      "summary": "Keep what matters somewhere you can carry it, and have a backup plan. Think of two other ways to enjoy a favorite game, and write a short \"things I like\" card on paper.",
+      "try_it": "Pick a favorite game or activity, write two other ways to do it, then each person writes a \"things I like\" card they can take anywhere."
     }
   ]
 }

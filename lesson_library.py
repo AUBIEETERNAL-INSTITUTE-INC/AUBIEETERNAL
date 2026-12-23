@@ -115,6 +115,14 @@ _WONDER = (
      "videos/wonder-the-wonders-of-nature/wonder-the-wonders-of-nature-final-1080x1920.mp4",
      "The Wonders of Nature"),
 )
+# Family reel (Dec 22, 2026). Family Co-Learning Flow layout: 1 learner explanation with the worked example,
+# 2 parent / caregiver note, 3 reflection question, 4 family activity, with its reel.
+FAMILY_REEL_SERIES = "Family reels"
+_FAMILY_REELS = (
+    ("always-keep-a-backup-plan", 1, "lessons/family-reels/lesson-always-keep-a-backup-plan.md",
+     "videos/always-keep-a-backup-plan/always-keep-a-backup-plan-final-1080x1920.mp4",
+     "Always Keep a Backup Plan"),
+)
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
@@ -320,12 +328,26 @@ def wonder_catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def family_reel_catalog(root: Path | None = None) -> list[Lesson]:
+    """The family reels: Family Co-Learning Flow layout, with the reel. The header names audiences, not ages."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, video, title in _FAMILY_REELS:
+        md_path, video_path = base / md, base / video
+        for needed in (md_path, video_path):
+            if not needed.is_file():
+                raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, FAMILY_REEL_SERIES, number, title, md_path, video_path, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
 def library(root: Path | None = None) -> list[Lesson]:
     """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, Digital Safety,
     then Open-Source Learning, then How We Learn,
-    then Wonder."""
+    then Wonder,
+    then Family reels."""
     return (catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
-            + how_catalog(root) + wonder_catalog(root))
+            + how_catalog(root) + wonder_catalog(root) + family_reel_catalog(root))
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:

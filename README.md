@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 22, 2026: Always Keep a Backup Plan added to the public lesson videos page and the portal Lesson Library**
+
+- As of Dec 22, 2026, the family reel Always Keep a Backup Plan is on the public lesson videos page under More family reels, next to One Job, One Yes, with a short vertical reel and a poster. A backup plan is another way to do something you enjoy when the first way is not there. It offers two small habits: think of two other ways to play or do a favorite activity, and keep what matters on a paper card you can carry anywhere. The family activity takes about 10 to 15 minutes, with no money and nothing to buy. The page is rebuilt from the lesson list in the videos folder.
+- The portal Lesson Library lists it as the first lesson in a new Family reels group, with the same reel. The lesson file is in the new family reels lessons folder. It is not added to the Family HUD catalog, so the README lesson counts stay the same: 408 lesson entries in the Family HUD catalog, and 73 lessons on the Curriculum Map.
+
 **Dec 21, 2026: The Wonders of Nature added to the public lesson videos page and the portal Lesson Library**
 
 - As of Dec 21, 2026, the Wonder lesson The Wonders of Nature is on the public lesson videos page, with a short vertical reel and a poster. It invites families to slow down and look closely: pick one small spot, about as big as a dinner plate, look once, then look again, and draw or write what you see and ask one "I wonder..." question. The family activity takes about 15 to 20 minutes in a yard, a park, or by a window, with a grown-up, and needs only a pencil and paper. The page is rebuilt from the lesson list in the videos folder.
