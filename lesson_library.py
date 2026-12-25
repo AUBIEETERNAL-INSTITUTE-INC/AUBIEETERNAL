@@ -53,6 +53,9 @@ _MATH = (
     ("math-hall-3", 3, "lessons/math-hall/lesson-03-fair-shares.md",
      "videos/math-hall-3-fair-shares/math-hall-3-fair-shares-final-1080x1920.mp4",
      "Fair Shares", "Younger learners (about ages 6 to 9)"),
+    ("math-hall-4", 4, "lessons/math-hall/lesson-04-subtraction-everyday-objects.md",
+     "videos/math-hall-4-subtraction-everyday-objects/math-hall-4-subtraction-everyday-objects-final-1080x1920.mp4",
+     "Subtraction with Everyday Objects", "Younger learners (about ages 6 to 9)"),
 )
 MATH_OLDER = "Older stretch notes"
 

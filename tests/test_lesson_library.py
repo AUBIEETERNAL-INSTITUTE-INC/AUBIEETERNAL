@@ -111,20 +111,20 @@ def test_lesson_two_was_copied_unchanged():
     assert ll.get("what-is-money-02").md_path.read_bytes() == source
 
 
-MATH_IDS = ["math-hall-1", "math-hall-2", "math-hall-3"]
+MATH_IDS = ["math-hall-1", "math-hall-2", "math-hall-3", "math-hall-4"]
 
 
-def test_math_hall_catalog_lists_three_posted_lessons_with_real_videos():
+def test_math_hall_catalog_lists_posted_lessons_with_real_videos():
     lessons = ll.math_catalog()
-    assert [x.id for x in lessons] == MATH_IDS and [x.number for x in lessons] == [1, 2, 3]
+    assert [x.id for x in lessons] == MATH_IDS and [x.number for x in lessons] == [1, 2, 3, 4]
     assert {x.series for x in lessons} == {"Math Hall"}
     ids = [x.id for x in ll.library()]
-    assert ids[ids.index("math-hall-1"):][:3] == MATH_IDS and ids.index("math-hall-1") == len(ll.catalog())   # right after What is Money
+    assert ids[ids.index("math-hall-1"):][:4] == MATH_IDS and ids.index("math-hall-1") == len(ll.catalog())   # right after What is Money
     for x in lessons:
         assert x.md_path.is_file() and x.video_path.is_file() and x.video_path.stat().st_size > 1_000_000
         assert ll.ROOT in x.md_path.parents and ll.ROOT in x.video_path.parents
         assert x.younger and x.older and "**" not in x.label
-    assert [x.label for x in lessons] == ["Lesson 1: Groups of Ten", "Lesson 2: Adding and Taking Away on a Number Line", "Lesson 3: Fair Shares"]
+    assert [x.label for x in lessons] == ["Lesson 1: Groups of Ten", "Lesson 2: Adding and Taking Away on a Number Line", "Lesson 3: Fair Shares", "Lesson 4: Subtraction with Everyday Objects"]
 
 
 @pytest.mark.parametrize("lesson_id", MATH_IDS)

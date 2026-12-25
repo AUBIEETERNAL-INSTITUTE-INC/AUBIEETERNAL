@@ -1,4 +1,4 @@
-"""Math Hall: the first three Family Co-Learning math packs and their wiring to the campus Math building."""
+"""Math Hall: the Family Co-Learning math packs and their wiring to the campus Math building."""
 import re
 from pathlib import Path
 
@@ -12,15 +12,15 @@ TRACK = next(t for t in lesson_packs.CATALOG if t["track_id"] == "math-hall")
 PACKS = [lesson_packs.LESSONS_DIR / les["markdown"] for les in TRACK["lessons"]]
 
 
-def test_track_has_three_lessons_with_existing_packs():
-    assert [les["key"] for les in TRACK["lessons"]] == ["math-hall-1", "math-hall-2", "math-hall-3"]
+def test_track_has_math_hall_lessons_with_existing_packs():
+    assert [les["key"] for les in TRACK["lessons"]] == ["math-hall-1", "math-hall-2", "math-hall-3", "math-hall-4"]
     for p in PACKS:
         assert p.is_file() and p.parent.name == "math-hall"
 
 
 def test_lessons_reach_the_curriculum_map_and_family_co_learning():
     tree = {t["track_id"]: t for t in lesson_packs.tracks_for_tree()}
-    assert [lv[0] for lv in tree["math-hall"]["levels"]] == ["math-hall-1", "math-hall-2", "math-hall-3"]
+    assert [lv[0] for lv in tree["math-hall"]["levels"]] == ["math-hall-1", "math-hall-2", "math-hall-3", "math-hall-4"]
     hud = lesson_packs.lessons_for_hud()
     for les in TRACK["lessons"]:
         e = hud[les["key"]]
@@ -32,11 +32,17 @@ def test_packs_follow_the_house_format():
     for p in PACKS:
         t = p.read_text(encoding="utf-8")
         # Approved on Dec 4, 2026: the DRAFT ONLY header and the age-range review-marker notes were removed.
-        for need in ("**Who it's for:** Families learning together", "**Suggested XP:**",
+        for need in ("**Who it's for:** Families learning together",
                      "Pretend tokens only. No real money.", "## Family Co-Learning Flow", "### 3. Reflection question",
                      "### 4. Practical family activity", "### Answer key", "### Check for understanding (3 questions)",
                      "## Sources"):
             assert need in t, (p.name, need)
+        # Lessons 1 to 3 carry the reward-points header. Lesson 4 and later leave it out,
+        # because the newer lesson hygiene rule allows no reward-points label.
+        if p.name in ("lesson-01-groups-of-ten.md", "lesson-02-number-line.md", "lesson-03-fair-shares.md"):
+            assert "**Suggested XP:**" in t, (p.name, "Suggested XP")
+        else:
+            assert "XP" not in t, (p.name, "XP")
         for gone in ("DRAFT ONLY", '[VER' + 'IFY]', "Needs human approval"):
             assert gone not in t, (p.name, gone)
 

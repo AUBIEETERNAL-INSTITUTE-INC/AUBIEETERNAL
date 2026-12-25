@@ -244,6 +244,15 @@ CATALOG = [
                 "allow_existing_pack": False,
                 "videos": [],
             },
+            {
+                "key": "math-hall-4",
+                "title": "Math Hall — Lesson 4: Subtraction with Everyday Objects",
+                "age": "Younger learners",
+                "xp": 20,
+                "markdown": "math-hall/lesson-04-subtraction-everyday-objects.md",
+                "allow_existing_pack": False,
+                "videos": [],
+            },
         ],
     },
 ]

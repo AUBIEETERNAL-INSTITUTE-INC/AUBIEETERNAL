@@ -5,7 +5,7 @@
 
 **Free education for every family, every orphanage, every community on earth.**
 
-[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-408-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-409-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Tracks](https://img.shields.io/badge/Curriculum%20Map%20tracks-14-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Learning Paths](https://img.shields.io/badge/Learning%20Paths-6-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Reliability](https://img.shields.io/badge/Reliability-HermesBench%20Verified-00cfff?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
@@ -26,6 +26,12 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 ---
 
 ## What's new
+
+**Dec 25, 2026: Subtraction with Everyday Objects added to Math Hall on the lessons page and Lesson Library**
+
+- As of Dec 25, 2026, Math Hall Lesson 4, Subtraction with Everyday Objects, is on the public lesson videos page, right after Math Hall Lesson 3, with a short vertical reel and a poster. Ten buttons sit in a row. Take four away and slide them to the side, then count what is left: six. So 10 - 4 = 6. Check it by adding back: 6 + 4 = 10. The try-it activity takes about 10 to 15 minutes, with a grown-up nearby, using buttons, spoons, blocks or beans. Pretend tokens only. No real money needed. The page is rebuilt from the lesson list in the videos folder.
+- The portal Lesson Library lists it as Math Hall Lesson 4, with the same reel. The lesson file is in the Math Hall lessons folder. It is also added to the Math Hall track on the Curriculum Map and the Family HUD catalog, so the README lesson counts are updated to match the code: 409 lesson entries in the Family HUD catalog, and 74 lessons on the Curriculum Map.
+
 
 **Dec 23, 2026: Tax Basics: Understand Your Pay Stub added to the public lesson videos page and the portal Lesson Library**
 
@@ -294,8 +300,8 @@ Two paths (Sovereign AI Researcher and Epistemic Civilization Builder) sit side 
 
 **Counts, checked 1 Dec 2026 against the code on `main` (commit `37dc34777`):**
 
-- **408** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
-- **14** tracks and **73** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
+- **409** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
+- **14** tracks and **74** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
 - The Family HUD catalog does not store a track name for each lesson, so this README does not give a track count for it.
 - The tables below are a hand-kept selection of tracks, not the full catalog.
 
@@ -459,7 +465,7 @@ Contact: [aubieeternal_institute@pm.me](mailto:aubieeternal_institute@pm.me) · 
 
 **War Eagle Eternal 🦅❤️**
 
-*408 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
+*409 lesson entries · 6 learning paths · 14 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
 
 The learning program without tuition, paperwork, or gatekeepers.  
 The one that requires you to actually understand things.  
