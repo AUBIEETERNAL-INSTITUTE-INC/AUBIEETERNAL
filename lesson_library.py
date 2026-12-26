@@ -134,6 +134,15 @@ _MONEY_BASICS = (
      "videos/money-basics-tax-basics/money-basics-tax-basics-final-1080x1920.mp4",
      "Tax Basics: Understand Your Pay Stub"),
 )
+# Core Reading and Writing lesson (Dec 26, 2026). Family Co-Learning Flow layout, the same as Money Basics:
+# goal, plain explanation, worked example, try-it activity, check questions, guide note for the adult,
+# reflection question, with its reel.
+CORE_RW_SERIES = "Core Reading and Writing"
+_CORE_RW = (
+    ("core-reading-writing-1", 1, "lessons/core-reading-writing/lesson-01-preview-predict-ponder.md",
+     "videos/core-reading-writing-1-preview-predict-ponder/core-reading-writing-1-preview-predict-ponder-final-1080x1920.mp4",
+     "Preview, Predict, Ponder: Reading and Writing Habits"),
+)
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
@@ -366,14 +375,30 @@ def money_basics_catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def core_reading_writing_catalog(root: Path | None = None) -> list[Lesson]:
+    """The Core Reading and Writing lessons: Family Co-Learning Flow layout, with the reel."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, video, title in _CORE_RW:
+        md_path, video_path = base / md, base / video
+        for needed in (md_path, video_path):
+            if not needed.is_file():
+                raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, CORE_RW_SERIES, number, title, md_path, video_path, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
+
 def library(root: Path | None = None) -> list[Lesson]:
     """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, Digital Safety,
     then Open-Source Learning, then How We Learn,
     then Wonder,
     then Family reels,
-    then Money Basics."""
+    then Money Basics,
+    then Core Reading and Writing."""
     return (catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
-            + how_catalog(root) + wonder_catalog(root) + family_reel_catalog(root) + money_basics_catalog(root))
+            + how_catalog(root) + wonder_catalog(root) + family_reel_catalog(root) + money_basics_catalog(root)
+            + core_reading_writing_catalog(root))
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
@@ -535,7 +560,7 @@ def _money_basics_sections(lesson: Lesson, text: str) -> Sections:
 
 def sections(lesson: Lesson) -> Sections:
     text = _read(lesson.md_path)
-    if lesson.series == MONEY_BASICS_SERIES:
+    if lesson.series in (MONEY_BASICS_SERIES, CORE_RW_SERIES):
         return _money_basics_sections(lesson, text)
     if lesson.series in (SAFETY_SERIES, OPEN_SERIES, HOW_SERIES, WONDER_SERIES):
         return _safety_sections(lesson, text)

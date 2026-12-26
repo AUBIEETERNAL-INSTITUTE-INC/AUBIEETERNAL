@@ -255,6 +255,22 @@ CATALOG = [
             },
         ],
     },
+    {
+        "track_id": "core-reading-writing",
+        "track": "Core Reading and Writing",
+        "color": "#3f7fbf",
+        "lessons": [
+            {
+                "key": "core-reading-writing-1",
+                "title": "Core Reading and Writing: Lesson 1: Preview, Predict, Ponder: Reading and Writing Habits",
+                "age": "Learners about 11 and up",
+                "xp": 20,
+                "markdown": "core-reading-writing/lesson-01-preview-predict-ponder.md",
+                "allow_existing_pack": False,
+                "videos": [],
+            },
+        ],
+    },
 ]
 
 

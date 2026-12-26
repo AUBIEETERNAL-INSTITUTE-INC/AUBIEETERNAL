@@ -147,3 +147,56 @@ def test_how_we_learn_lessons_load_and_show_every_section():
         assert sec.kid and sec.adult and sec.reflection and sec.activity and sec.extra
         assert "Check for understanding" in sec.extra
         assert "Master" not in lesson.title
+
+
+CORE_RW_ID = "core-reading-writing-1"
+CORE_RW_MD = ll.ROOT / "lessons" / "core-reading-writing" / "lesson-01-preview-predict-ponder.md"
+
+
+def test_core_reading_writing_catalog_lists_lesson_one_with_its_reel():
+    lessons = ll.core_reading_writing_catalog()
+    assert [x.id for x in lessons] == [CORE_RW_ID] and [x.number for x in lessons] == [1]
+    assert {x.series for x in lessons} == {"Core Reading and Writing"}
+    assert [x.label for x in lessons] == ["Lesson 1: Preview, Predict, Ponder: Reading and Writing Habits"]
+    ids = [x.id for x in ll.library()]
+    assert ids[-1] == CORE_RW_ID and ids[-2] == "money-basics-tax-basics"      # a new group, after Money Basics
+    assert len(ids) == len(set(ids))
+    for x in lessons:
+        assert x.md_path.is_file() and x.video_path.is_file() and x.video_path.stat().st_size > 1_000_000
+        assert ll.ROOT in x.md_path.parents and ll.ROOT in x.video_path.parents
+        assert x.younger and x.older and "**" not in x.label
+    poster = ll.ROOT / "videos" / "core-reading-writing-1-preview-predict-ponder" / "poster.png"
+    assert poster.is_file()
+
+
+def test_core_reading_writing_sections_parse_in_lesson_order_without_the_answer_key():
+    s = ll.sections(ll.get(CORE_RW_ID))
+    assert s.kid.startswith("## The lesson")
+    order = ["### 1. Goal", "### 2. Plain explanation", "### 3. Worked example", "### 5. Check questions"]
+    spots = [s.kid.find(h) for h in order]
+    assert all(i >= 0 for i in spots) and spots == sorted(spots), spots
+    assert "seed library" in s.kid.lower()
+    assert s.activity.startswith("## Try-it activity") and "Preview: look at the title" in s.activity
+    assert s.adult.startswith("## Guide note for the adult")
+    assert s.reflection.startswith("## Reflection question") and "For adults:" in s.reflection
+    assert "## Learning goals" in s.extra and "## Common mistakes" in s.extra
+    shown = s.reading + chr(10) + s.tutor_context
+    for gone in ("Answer key", "### Answer key", "Mark Complete", "## Appendix", "### Sources", "### Practice problems"):
+        assert gone not in shown, gone
+    assert "A good prediction uses the title" not in shown          # answer key wording never reaches the learner or tutor
+
+
+def test_core_reading_writing_lesson_file_is_clean_for_learners():
+    text = CORE_RW_MD.read_text(encoding="utf-8")
+    assert text == ll.get(CORE_RW_ID).md_path.read_text(encoding="utf-8")
+    low = text.lower()
+    for word in ("mas" + "ter", "deg" + "ree", "bach" + "elor", "univer" + "sity", "dip" + "loma",
+                 "sch" + "ool", "tea" + "cher", "stu" + "dent", "curric" + "ulum"):
+        assert word not in low, word
+    assert "XP" not in text and "Suggested" not in text
+    assert chr(0x2014) not in text and chr(0x2013) not in text
+    for internal in (*_NAMES, "DRAFT", "proposal", "placement", "[VER" + "IFY]", "Needs human approval", "Studio"):
+        assert internal not in text, internal
+    shown = ll.sections(ll.get(CORE_RW_ID))
+    joined = (shown.reading + chr(10) + shown.tutor_context).lower()
+    assert "mas" + "ter" not in joined and "XP" not in shown.reading
