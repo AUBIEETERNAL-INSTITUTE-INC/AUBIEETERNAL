@@ -159,7 +159,7 @@ def test_core_reading_writing_catalog_lists_lesson_one_with_its_reel():
     assert {x.series for x in lessons} == {"Core Reading and Writing"}
     assert [x.label for x in lessons] == ["Lesson 1: Preview, Predict, Ponder: Reading and Writing Habits"]
     ids = [x.id for x in ll.library()]
-    assert ids[-1] == CORE_RW_ID and ids[-2] == "money-basics-tax-basics"      # a new group, after Money Basics
+    assert CORE_RW_ID in ids and ids[ids.index(CORE_RW_ID) - 1] == "money-basics-tax-basics"   # a new group, after Money Basics
     assert len(ids) == len(set(ids))
     for x in lessons:
         assert x.md_path.is_file() and x.video_path.is_file() and x.video_path.stat().st_size > 1_000_000

@@ -271,6 +271,22 @@ CATALOG = [
             },
         ],
     },
+    {
+        "track_id": "quest-planning",
+        "track": "Quest Planning",
+        "color": "#c98a2e",
+        "lessons": [
+            {
+                "key": "quest-planning-1",
+                "title": "Quest Planning: Lesson 1: Plan Your Project: From Idea to Reality",
+                "age": "Learners about 11 and up",
+                "xp": 20,
+                "markdown": "quest-planning/lesson-01-plan-your-project.md",
+                "allow_existing_pack": False,
+                "videos": [],
+            },
+        ],
+    },
 ]
 
 

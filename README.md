@@ -5,8 +5,8 @@
 
 **Free education for every family, every orphanage, every community on earth.**
 
-[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-410-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
-[![Tracks](https://img.shields.io/badge/Curriculum%20Map%20tracks-15-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Lessons](https://img.shields.io/badge/Family%20HUD%20lessons-411-blue?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
+[![Tracks](https://img.shields.io/badge/Curriculum%20Map%20tracks-16-green?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Learning Paths](https://img.shields.io/badge/Learning%20Paths-6-purple?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![Reliability](https://img.shields.io/badge/Reliability-HermesBench%20Verified-00cfff?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
 [![License](https://img.shields.io/badge/License-CC0%20Public%20Domain-orange?style=flat-square)](https://github.com/AUBIEETERNAL-INSTITUTE-INC/AUBIEETERNAL)
@@ -26,6 +26,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 ---
 
 ## What's new
+
+**Dec 27, 2026: Plan Your Project: From Idea to Reality added as Quest Planning Lesson 1**
+
+- As of Dec 27, 2026, Quest Planning Lesson 1, Plan Your Project: From Idea to Reality, is on the public lesson videos page, after Core Reading and Writing Lesson 1, Preview, Predict, Ponder. It shows how to plan a small project in four steps: picture the finish, break it into small steps in order, do the steps one at a time and check as you go, then look back at what worked and what to change. The try-it activity takes about 15 to 20 minutes with a small project at home, with a grown-up nearby. The page is rebuilt from the lesson list in the videos folder.
+- The portal Lesson Library lists it as the first lesson in a new Quest Planning group, with the same reel. The lesson file is in the new Quest Planning lessons folder. It is also added as a new Quest Planning track on the Curriculum Map and the Family HUD catalog, so the README lesson counts are updated to match the code: 411 lesson entries in the Family HUD catalog, and 16 tracks and 76 lessons on the Curriculum Map.
 
 **Dec 26, 2026: Preview, Predict, Ponder: Reading and Writing Habits added as Core Reading and Writing Lesson 1**
 
@@ -305,8 +310,8 @@ Two paths (Sovereign AI Researcher and Epistemic Civilization Builder) sit side 
 
 **Counts, checked 1 Dec 2026 against the code on `main` (commit `37dc34777`):**
 
-- **410** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
-- **15** tracks and **75** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
+- **411** lesson entries in the Family HUD catalog (`len(family_hud.LESSONS)`, after the on-disk Family Co-Learning packs are merged in).
+- **16** tracks and **76** lessons on the Curriculum Map (`curriculum.track_names()` and `curriculum.total_lessons()`). This is the smaller, hand-maintained tree in `curriculum.py` (plus the on-disk packs).
 - The Family HUD catalog does not store a track name for each lesson, so this README does not give a track count for it.
 - The tables below are a hand-kept selection of tracks, not the full catalog.
 
@@ -470,7 +475,7 @@ Contact: [aubieeternal_institute@pm.me](mailto:aubieeternal_institute@pm.me) · 
 
 **War Eagle Eternal 🦅❤️**
 
-*410 lesson entries · 6 learning paths · 15 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
+*411 lesson entries · 6 learning paths · 16 Curriculum Map tracks · HermesBench verified · hash-sealed records (Bitcoin anchoring not live)*
 
 The learning program without tuition, paperwork, or gatekeepers.  
 The one that requires you to actually understand things.  

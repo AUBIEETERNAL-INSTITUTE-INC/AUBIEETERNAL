@@ -11,8 +11,8 @@ LESSON_ID = "core-reading-writing-1"
 def test_lessons_page_lists_core_reading_writing_one_after_money_basics():
     data = json.loads((ROOT / "videos" / "lessons.json").read_text(encoding="utf-8"))
     ids = [x["id"] for x in data["lessons"]]
-    assert ids[-1] == LESSON_ID and ids[-2] == "money-basics-tax-basics"
-    item = data["lessons"][-1]
+    assert ids[-2] == LESSON_ID and ids[-3] == "money-basics-tax-basics"   # Quest Planning Lesson 1 follows it
+    item = data["lessons"][-2]
     assert item["tag"] == "Core Reading and Writing · Lesson 1"
     assert item["title"] == "Preview, Predict, Ponder: Reading and Writing Habits"
     assert item["orientation"] == "portrait"
