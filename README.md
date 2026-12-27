@@ -27,6 +27,10 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 27, 2026: Quest Planning Lesson 1 marked as posted to Facebook and Instagram**
+
+- The lesson list in the videos folder now records that Quest Planning Lesson 1, Plan Your Project: From Idea to Reality, was posted to Facebook and Instagram on Dec 27, 2026, in the same way as Core Reading and Writing Lesson 1. No lesson counts change.
+
 **Dec 27, 2026: Plan Your Project: From Idea to Reality added as Quest Planning Lesson 1**
 
 - As of Dec 27, 2026, Quest Planning Lesson 1, Plan Your Project: From Idea to Reality, is on the public lesson videos page, after Core Reading and Writing Lesson 1, Preview, Predict, Ponder. It shows how to plan a small project in four steps: picture the finish, break it into small steps in order, do the steps one at a time and check as you go, then look back at what worked and what to change. The try-it activity takes about 15 to 20 minutes with a small project at home, with a grown-up nearby. The page is rebuilt from the lesson list in the videos folder.
