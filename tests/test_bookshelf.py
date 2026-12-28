@@ -189,3 +189,27 @@ def test_fallback_link_uses_page_colors():
     """Regression: the fallback message link was browser-default blue on the navy page (fuzz worker 4 screenshot)."""
     html = PAGE.read_text(encoding="utf-8")
     assert ".error a { color:var(--gold); }" in html
+
+
+def test_every_track_is_in_ascending_lesson_order():
+    """Regression: Digital Safety showed 1, 2, 4, 3 because the public list order was kept."""
+    shelf = _shelf()
+    for track in [t["name"] for t in shelf["tracks"]]:
+        numbers = [b["number"] for b in shelf["books"] if b["track"] == track]
+        assert numbers == sorted(numbers), (track, numbers)
+        assert all(a < b for a, b in zip(numbers, numbers[1:])), (track, numbers)
+    safety = [b["number"] for b in shelf["books"] if b["track"] == "Digital Safety"]
+    assert safety == [1, 2, 3, 4]
+    safety_ids = [b["id"] for b in shelf["books"] if b["track"] == "Digital Safety"]
+    assert safety_ids == ["digital-safety-pause", "digital-safety-passwords",
+                          "digital-safety-spotting-scams", "digital-safety-what-to-share"]
+
+
+def test_tracks_stay_grouped_in_track_order():
+    shelf = _shelf()
+    order = [t["name"] for t in shelf["tracks"]]
+    seen = []
+    for b in shelf["books"]:
+        if not seen or seen[-1] != b["track"]:
+            seen.append(b["track"])
+    assert seen == order

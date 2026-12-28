@@ -116,6 +116,11 @@ def build(data: dict, library_ages: dict[str, str]) -> dict:
         add(item, False)
     for item in data.get("more_reels") or []:
         add(item, True)
+    # Within each track, books stand in ascending lesson number. The public list
+    # order breaks ties, and tracks keep the order in which they first appear.
+    track_pos = {t["name"]: i for i, t in enumerate(tracks)}
+    books = [b for _, b in sorted(enumerate(books),
+                                  key=lambda pair: (track_pos[pair[1]["track"]], pair[1]["number"], pair[0]))]
     return {
         "title": "AUBIEETERNAL Institute Bookshelf",
         "tracks": tracks,
