@@ -126,6 +126,12 @@ _FAMILY_REELS = (
      "videos/always-keep-a-backup-plan/always-keep-a-backup-plan-final-1080x1920.mp4",
      "Always Keep a Backup Plan"),
 )
+# Family reel (Dec 28, 2026). Same Family Co-Learning Flow layout, with its reel. Ages 7 to 12.
+_FAMILY_REELS_SAFE = (
+    ("stick-to-the-safe-answer", 2, "lessons/family-reels/lesson-stick-to-the-safe-answer.md",
+     "videos/stick-to-the-safe-answer/stick-to-the-safe-answer-final-1080x1920.mp4",
+     "Stick to the Safe Answer"),
+)
 # Money Basics lesson (Dec 23, 2026). Family Co-Learning Flow layout: goal, plain explanation, worked pretend
 # example, try-it activity, check questions, guide note for the adult, reflection question, with its reel.
 MONEY_BASICS_SERIES = "Money Basics"
@@ -368,6 +374,13 @@ def family_reel_catalog(root: Path | None = None) -> list[Lesson]:
                 raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
         _read(md_path)
         lessons.append(Lesson(lid, FAMILY_REEL_SERIES, number, title, md_path, video_path, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    for lid, number, md, video, title in _FAMILY_REELS_SAFE:
+        md_path, video_path = base / md, base / video
+        for needed in (md_path, video_path):
+            if not needed.is_file():
+                raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, FAMILY_REEL_SERIES, number, title, md_path, video_path, None, "ages 7 to 12", ""))
     return lessons
 
 def money_basics_catalog(root: Path | None = None) -> list[Lesson]:

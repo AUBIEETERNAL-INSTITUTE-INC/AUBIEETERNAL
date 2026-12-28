@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 28, 2026: Stick to the Safe Answer added to the public lesson videos page, the Bookshelf and the portal Lesson Library**
+
+- As of Dec 28, 2026, the family reel Stick to the Safe Answer is on the public lesson videos page under More family reels, after Always Keep a Backup Plan, with a short vertical reel and a poster. It shows a simple habit with three parts: decide what is safe first, stick to the safe answer if someone keeps pushing, and ask a grown-up if the pushing keeps going. The family activity, the calm "no" game, takes about 10 minutes, with no money and nothing to buy. The page is rebuilt from the lesson list in the videos folder.
+- The Bookshelf lists it as the third family reel, and the portal Lesson Library lists it in the Family reels group, with the same reel and the age band ages 7 to 12. The lesson file is in the family reels lessons folder. It is not added to the Family HUD catalog, so the README lesson counts stay the same: 411 lesson entries in the Family HUD catalog, and 16 tracks and 76 lessons on the Curriculum Map.
+
 **Dec 28, 2026: Bookshelf page for browsing lessons and building a learning plan**
 
 - A new Bookshelf page, bookshelf.html, shows the 27 lessons on the public lesson videos page, in 9 tracks, plus the 2 family reels, as book spines on a shelf. Families can drag or scroll along the shelf, or use the Scroll left and Scroll right buttons, and pick a book to pull it out. The book card shows the track, the age band, a one line summary, the try it activity, and a link to the lesson video. Add to My Plan puts a book in a numbered learning plan, and Add whole track adds every book of one track. The plan can be reordered with Move up and Move down, and downloaded as a Markdown or JSON file with short notes for a family helper and for an AI helper. The plan is saved only in the browser on that device. A plain list below the shelf shows every book too. The page reads bookshelf/shelf.json, which is built from the lesson list in the videos folder by scripts/build_bookshelf.py. The home page and the lesson videos page link to the Bookshelf. No lesson counts change.

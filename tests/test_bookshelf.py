@@ -83,7 +83,7 @@ def test_shelf_counts_tracks_and_ids():
     lessons = [b for b in books if b["kind"] == "lesson"]
     reels = [b for b in books if b["kind"] == "reel"]
     assert len(lessons) == 27
-    assert len(reels) == 2
+    assert len(reels) == 3
     assert [t["name"] for t in shelf["tracks"]] == TRACKS
     assert len({b["track"] for b in lessons}) == 9
     ids = [b["id"] for b in books]
