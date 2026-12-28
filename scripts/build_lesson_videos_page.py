@@ -109,7 +109,7 @@ def build(data: dict) -> str:
 </head>
 <body>
 <header>
-  <nav class="top-nav"><a href="./">Home</a> · Lesson videos{extra_links}</nav>
+  <nav class="top-nav"><a href="./">Home</a> · Lesson videos · <a href="bookshelf.html">Bookshelf</a>{extra_links}</nav>
   <h1>{escape(page['heading'])}</h1>
   <p>{escape(page['subhead'])}</p>
 </header>

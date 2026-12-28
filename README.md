@@ -27,6 +27,10 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Dec 28, 2026: Bookshelf page for browsing lessons and building a learning plan**
+
+- A new Bookshelf page, bookshelf.html, shows the 27 lessons on the public lesson videos page, in 9 tracks, plus the 2 family reels, as book spines on a shelf. Families can drag or scroll along the shelf, or use the Scroll left and Scroll right buttons, and pick a book to pull it out. The book card shows the track, the age band, a one line summary, the try it activity, and a link to the lesson video. Add to My Plan puts a book in a numbered learning plan, and Add whole track adds every book of one track. The plan can be reordered with Move up and Move down, and downloaded as a Markdown or JSON file with short notes for a family helper and for an AI helper. The plan is saved only in the browser on that device. A plain list below the shelf shows every book too. The page reads bookshelf/shelf.json, which is built from the lesson list in the videos folder by scripts/build_bookshelf.py. The home page and the lesson videos page link to the Bookshelf. No lesson counts change.
+
 **Dec 27, 2026: Quest Planning Lesson 1 marked as posted to Facebook and Instagram**
 
 - The lesson list in the videos folder now records that Quest Planning Lesson 1, Plan Your Project: From Idea to Reality, was posted to Facebook and Instagram on Dec 27, 2026, in the same way as Core Reading and Writing Lesson 1. No lesson counts change.
