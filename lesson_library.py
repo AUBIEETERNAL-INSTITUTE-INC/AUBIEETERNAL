@@ -167,6 +167,15 @@ _STOIC_PRACTICE = (
      "videos/stoic-practice-1-what-you-can-control/stoic-practice-1-what-you-can-control-final-1080x1920.mp4",
      "What You Can Control"),
 )
+# Socratic Discussion lesson (Jan 1, 2027). Family Co-Learning Flow layout, the same as Stoic Practice:
+# goal, plain explanation, worked example, try-it activity, check questions, guide note for the adult,
+# reflection question, with its reel.
+SOCRATIC_DISCUSSION_SERIES = "Socratic Discussion"
+_SOCRATIC_DISCUSSION = (
+    ("socratic-discussion-1", 1, "lessons/socratic-discussion/lesson-01-give-the-other-side.md",
+     "videos/socratic-discussion-1-give-the-other-side/socratic-discussion-1-give-the-other-side-final-1080x1920.mp4",
+     "Give the Other Side Its Best Chance"),
+)
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
@@ -448,6 +457,20 @@ def stoic_practice_catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def socratic_discussion_catalog(root: Path | None = None) -> list[Lesson]:
+    """The Socratic Discussion lessons: Family Co-Learning Flow layout, with the reel."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, video, title in _SOCRATIC_DISCUSSION:
+        md_path, video_path = base / md, base / video
+        for needed in (md_path, video_path):
+            if not needed.is_file():
+                raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, SOCRATIC_DISCUSSION_SERIES, number, title, md_path, video_path, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
+
 def library(root: Path | None = None) -> list[Lesson]:
     """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, Digital Safety,
     then Open-Source Learning, then How We Learn,
@@ -456,12 +479,14 @@ def library(root: Path | None = None) -> list[Lesson]:
     then Money Basics,
     then Core Reading and Writing,
     then Quest Planning,
-    then Stoic Practice."""
+    then Stoic Practice,
+    then Socratic Discussion."""
     return (catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
             + how_catalog(root) + wonder_catalog(root) + family_reel_catalog(root) + money_basics_catalog(root)
             + core_reading_writing_catalog(root)
             + quest_planning_catalog(root)
-            + stoic_practice_catalog(root))
+            + stoic_practice_catalog(root)
+            + socratic_discussion_catalog(root))
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
@@ -623,7 +648,7 @@ def _money_basics_sections(lesson: Lesson, text: str) -> Sections:
 
 def sections(lesson: Lesson) -> Sections:
     text = _read(lesson.md_path)
-    if lesson.series in (MONEY_BASICS_SERIES, CORE_RW_SERIES, QUEST_PLANNING_SERIES, STOIC_PRACTICE_SERIES):
+    if lesson.series in (MONEY_BASICS_SERIES, CORE_RW_SERIES, QUEST_PLANNING_SERIES, STOIC_PRACTICE_SERIES, SOCRATIC_DISCUSSION_SERIES):
         return _money_basics_sections(lesson, text)
     if lesson.series in (SAFETY_SERIES, OPEN_SERIES, HOW_SERIES, WONDER_SERIES):
         return _safety_sections(lesson, text)

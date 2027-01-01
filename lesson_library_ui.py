@@ -157,6 +157,8 @@ def _series_note(lesson: ll.Lesson) -> str:
         return NOTE_HOW
     if lesson.series == ll.STOIC_PRACTICE_SERIES:
         return NOTE_HOW
+    if lesson.series == ll.SOCRATIC_DISCUSSION_SERIES:
+        return NOTE_HOW
     return NOTE_CODING
 
 

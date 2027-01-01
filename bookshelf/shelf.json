@@ -42,6 +42,10 @@
       "color": "#8fa3c4"
     },
     {
+      "name": "Socratic Discussion",
+      "color": "#b39bb8"
+    },
+    {
       "name": "Family Reels",
       "color": "#a9b4c4"
     }
@@ -408,6 +412,19 @@
       "try_it": "Make up a few situations and sort their parts into \"In my control,\" \"Partly in my control,\" and \"Not in my control.\" Explain why you put each one there. About 10 minutes.",
       "age": "Younger learners with an adult guide. Teens and adults.",
       "href": "aubie_ai_video.html#stoic-practice-1",
+      "sheet": "",
+      "kind": "lesson"
+    },
+    {
+      "id": "socratic-discussion-1",
+      "library_id": "socratic-discussion-1",
+      "track": "Socratic Discussion",
+      "number": 1,
+      "title": "Give the Other Side Its Best Chance",
+      "summary": "Listen to someone you disagree with, ask for their reasons, and say their view back as fairly as you can. Then check that you understood and respond. If you or someone else is being hurt, bullied or threatened, tell a trusted adult.",
+      "try_it": "Spend 10 minutes taking both sides of a made-up question, then switch. Explain the strongest reasons for each side.",
+      "age": "Younger learners with an adult guide. Teens and adults.",
+      "href": "aubie_ai_video.html#socratic-discussion-1",
       "sheet": "",
       "kind": "lesson"
     },

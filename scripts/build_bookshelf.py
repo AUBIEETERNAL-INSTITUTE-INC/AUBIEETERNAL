@@ -53,6 +53,7 @@ TRACK_COLORS = {
     "Core Reading and Writing": "#8fb8b0",
     "Quest Planning": "#d49a6a",
     "Stoic Practice": "#8fa3c4",
+    "Socratic Discussion": "#b39bb8",
     FAMILY_REELS: "#a9b4c4",
 }
 

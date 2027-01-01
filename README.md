@@ -27,6 +27,11 @@ Your completion record is saved with a SHA-256 hash on your own computer. Puttin
 
 ## What's new
 
+**Jan 1, 2027: Give the Other Side Its Best Chance, the first lesson in the new Socratic Discussion track, added to the public lesson videos page, the Bookshelf and the portal Lesson Library**
+
+- As of Jan 1, 2027, Give the Other Side Its Best Chance is on the public lesson videos page, the Bookshelf and the portal Lesson Library, with its full lesson, vertical reel and poster. It is Lesson 1 in the new Socratic Discussion track. Learners listen to someone they disagree with, ask for their reasons, say their view back fairly, and check that they understood before responding. If anyone is being hurt, bullied or threatened, the lesson says to tell a trusted adult. The reel is on Facebook and Instagram.
+- The family activity takes about 10 minutes, with no money and nothing to buy. Use paper and a pencil, or just talk. The lesson file is in the Socratic Discussion lessons folder. It is not added to the Family HUD catalog or the Curriculum Map, so those counts stay the same: 411 lesson entries in the Family HUD catalog, and 16 tracks and 76 lessons on the Curriculum Map.
+
 **Dec 31, 2026: What You Can Control, the first lesson in the new Stoic Practice track, added to the public lesson videos page, the Bookshelf and the portal Lesson Library**
 
 - As of Dec 31, 2026, What You Can Control is on the public lesson videos page, the Bookshelf and the portal Lesson Library, with its full lesson, vertical reel and poster. It is Lesson 1 in the new Stoic Practice track. Learners sort the parts of a situation into what is in their control, partly in their control, and not in their control, then choose a useful next step. If anyone is being hurt, the lesson says to tell a trusted adult.
