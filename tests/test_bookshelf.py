@@ -16,7 +16,7 @@ _PIECES = (("sch", "ool"), ("cla", "ss"), ("class", "room"), ("teach", "er"), ("
            ("gra", "de"), ("deg", "ree"), ("bache", "lor"), ("mas", "ter"), ("univer", "sity"), ("dip", "loma"))
 BANNED = tuple(a + b for a, b in _PIECES)
 TRACKS = ["What is Money", "Math Hall", "Digital Safety", "Open-Source Learning", "How We Learn",
-          "Wonder", "Money Basics", "Core Reading and Writing", "Quest Planning", "Family Reels"]
+          "Wonder", "Money Basics", "Core Reading and Writing", "Quest Planning", "Stoic Practice", "Family Reels"]
 
 
 def _load_builder():
@@ -82,10 +82,10 @@ def test_shelf_counts_tracks_and_ids():
     books = shelf["books"]
     lessons = [b for b in books if b["kind"] == "lesson"]
     reels = [b for b in books if b["kind"] == "reel"]
-    assert len(lessons) == 27
+    assert len(lessons) == 28
     assert len(reels) == 3
     assert [t["name"] for t in shelf["tracks"]] == TRACKS
-    assert len({b["track"] for b in lessons}) == 9
+    assert len({b["track"] for b in lessons}) == 10
     ids = [b["id"] for b in books]
     assert len(ids) == len(set(ids))
     page = (ROOT / "aubie_ai_video.html").read_text(encoding="utf-8")

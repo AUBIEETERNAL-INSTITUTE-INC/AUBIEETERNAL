@@ -38,6 +38,10 @@
       "color": "#d49a6a"
     },
     {
+      "name": "Stoic Practice",
+      "color": "#8fa3c4"
+    },
+    {
       "name": "Family Reels",
       "color": "#a9b4c4"
     }
@@ -391,6 +395,19 @@
       "try_it": "Choose a small project together. Picture the finish, write the steps and what you need, work for about 10 minutes, then look back. About 15 to 20 minutes.",
       "age": "Younger learners with an adult guide. Teens and adults.",
       "href": "aubie_ai_video.html#quest-planning-1",
+      "sheet": "",
+      "kind": "lesson"
+    },
+    {
+      "id": "stoic-practice-1",
+      "library_id": "stoic-practice-1",
+      "track": "Stoic Practice",
+      "number": 1,
+      "title": "What You Can Control",
+      "summary": "Sort the parts of a situation into what is in your control, partly in your control, and not in your control, then choose a useful next step. If you or someone else is being hurt, tell a trusted adult.",
+      "try_it": "Make up a few situations and sort their parts into \"In my control,\" \"Partly in my control,\" and \"Not in my control.\" Explain why you put each one there. About 10 minutes.",
+      "age": "Younger learners with an adult guide. Teens and adults.",
+      "href": "aubie_ai_video.html#stoic-practice-1",
       "sheet": "",
       "kind": "lesson"
     },

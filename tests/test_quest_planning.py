@@ -16,8 +16,8 @@ _NAMES = ("Mat" + "thew", "Gab" + "riela", "Van" + "horn")
 def test_lessons_page_lists_quest_planning_one_after_core_reading_writing():
     data = json.loads((ROOT / "videos" / "lessons.json").read_text(encoding="utf-8"))
     ids = [x["id"] for x in data["lessons"]]
-    assert ids[-1] == LESSON_ID and ids[-2] == "core-reading-writing-1"
-    item = data["lessons"][-1]
+    assert LESSON_ID in ids and ids[ids.index(LESSON_ID) - 1] == "core-reading-writing-1"
+    item = data["lessons"][ids.index(LESSON_ID)]
     assert item["tag"] == "Quest Planning · Lesson 1"
     assert item["title"] == "Plan Your Project: From Idea to Reality"
     assert item["orientation"] == "portrait"
@@ -37,7 +37,7 @@ def test_lesson_library_lists_quest_planning_in_its_own_group():
     assert {x.series for x in lessons} == {"Quest Planning"}
     assert [x.label for x in lessons] == ["Lesson 1: Plan Your Project: From Idea to Reality"]
     ids = [x.id for x in ll.library()]
-    assert ids[-1] == LESSON_ID and ids[-2] == "core-reading-writing-1"
+    assert LESSON_ID in ids and ids[ids.index(LESSON_ID) - 1] == "core-reading-writing-1"
     assert len(ids) == len(set(ids))
     for x in lessons:
         assert x.video_path.is_file() and x.video_path.stat().st_size > 1_000_000

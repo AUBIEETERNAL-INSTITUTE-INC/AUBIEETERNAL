@@ -158,6 +158,15 @@ _QUEST_PLANNING = (
      "videos/quest-planning-1-plan-your-project/quest-planning-1-plan-your-project-final-1080x1920.mp4",
      "Plan Your Project: From Idea to Reality"),
 )
+# Stoic Practice lesson (Dec 31, 2026). Family Co-Learning Flow layout, the same as Quest Planning:
+# goal, plain explanation, worked example, try-it activity, check questions, guide note for the adult,
+# reflection question, with its reel.
+STOIC_PRACTICE_SERIES = "Stoic Practice"
+_STOIC_PRACTICE = (
+    ("stoic-practice-1", 1, "lessons/stoic-practice/lesson-01-what-you-can-control.md",
+     "videos/stoic-practice-1-what-you-can-control/stoic-practice-1-what-you-can-control-final-1080x1920.mp4",
+     "What You Can Control"),
+)
 SAFETY_YOUNGER = "Younger learners with an adult guide"
 TUTOR_CONTEXT_MAX = 24000      # characters; about 6k tokens, inside the tutor's 8192-token window with the rules
 SAFETY_OLDER = "Teens and adults"
@@ -425,6 +434,20 @@ def quest_planning_catalog(root: Path | None = None) -> list[Lesson]:
     return lessons
 
 
+def stoic_practice_catalog(root: Path | None = None) -> list[Lesson]:
+    """The Stoic Practice lessons: Family Co-Learning Flow layout, with the reel."""
+    base = Path(root) if root else ROOT
+    lessons = []
+    for lid, number, md, video, title in _STOIC_PRACTICE:
+        md_path, video_path = base / md, base / video
+        for needed in (md_path, video_path):
+            if not needed.is_file():
+                raise LessonLibraryError(f"{lid}: missing {needed.relative_to(base)}")
+        _read(md_path)
+        lessons.append(Lesson(lid, STOIC_PRACTICE_SERIES, number, title, md_path, video_path, None, SAFETY_YOUNGER, SAFETY_OLDER))
+    return lessons
+
+
 def library(root: Path | None = None) -> list[Lesson]:
     """Everything the Lesson Library page lists: the phase-1 lessons, Math Hall, the coding lessons, Digital Safety,
     then Open-Source Learning, then How We Learn,
@@ -432,11 +455,13 @@ def library(root: Path | None = None) -> list[Lesson]:
     then Family reels,
     then Money Basics,
     then Core Reading and Writing,
-    then Quest Planning."""
+    then Quest Planning,
+    then Stoic Practice."""
     return (catalog(root) + math_catalog(root) + coding_catalog(root) + safety_catalog(root) + open_catalog(root)
             + how_catalog(root) + wonder_catalog(root) + family_reel_catalog(root) + money_basics_catalog(root)
             + core_reading_writing_catalog(root)
-            + quest_planning_catalog(root))
+            + quest_planning_catalog(root)
+            + stoic_practice_catalog(root))
 
 
 def get(lesson_id: str, root: Path | None = None) -> Lesson:
@@ -584,7 +609,7 @@ def _money_basics_sections(lesson: Lesson, text: str) -> Sections:
         low = head.lower()
         if low.startswith("learning goals"):
             extra.append(f"## Learning goals\n\n{_strip_rule(body)}")
-        elif low.startswith("three common mistakes"):
+        elif low.startswith(("three common mistakes", "common mistakes")):
             extra.append(f"## Common mistakes\n\n{_strip_rule(body)}")
         elif low.startswith("check for understanding"):
             questions = body.split("**Answers**")[0].strip()          # the answers are never included
@@ -598,7 +623,7 @@ def _money_basics_sections(lesson: Lesson, text: str) -> Sections:
 
 def sections(lesson: Lesson) -> Sections:
     text = _read(lesson.md_path)
-    if lesson.series in (MONEY_BASICS_SERIES, CORE_RW_SERIES, QUEST_PLANNING_SERIES):
+    if lesson.series in (MONEY_BASICS_SERIES, CORE_RW_SERIES, QUEST_PLANNING_SERIES, STOIC_PRACTICE_SERIES):
         return _money_basics_sections(lesson, text)
     if lesson.series in (SAFETY_SERIES, OPEN_SERIES, HOW_SERIES, WONDER_SERIES):
         return _safety_sections(lesson, text)

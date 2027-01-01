@@ -52,6 +52,7 @@ TRACK_COLORS = {
     "Money Basics": "#b8a06a",
     "Core Reading and Writing": "#8fb8b0",
     "Quest Planning": "#d49a6a",
+    "Stoic Practice": "#8fa3c4",
     FAMILY_REELS: "#a9b4c4",
 }
 
